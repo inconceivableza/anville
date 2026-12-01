@@ -377,6 +377,10 @@ The homepage (`/`):
 - The photo is as tall as the window on both pages, at a wide screen and at a tall one (over 900px high): no bare dark strip beneath it, whether at the top of the ratings or scrolled to their end, and the photo the same size and crop on page 2 as on page 1, never zoomed. At about 375px it sits above the page as before (fix-10).
 - Pressing Enter in an answer (with a rating's point focused, chosen or not, or a reason's card) does nothing: the page stays as it was, never "Not saved. No answer was sent." on a page of its own (fix-7).
 
+### 1 Dec: the onboarding's layout (rebuild the frontend first; sign up as someone new; no pathway reload needed)
+
+- **On a real iPad, in Safari, turned sideways** (this can't be tried in a desktop browser): on each page, "Log out" and the logo are in view at the top and "Credits" and "Privacy" at the foot, and dragging the page up doesn't slide it beneath the demo strip. "Welcome, [name]" doesn't scroll at all. Try it with several tabs open, so the tab bar shows.
+
 ### Ticket 83: Messages only after a press, and Before we begin's "Log out" (rebuild the frontend, load the pathway again, and use a participant started after that)
 
 - Page 1 of Before we begin, on arrival: no message under "Continue →", and the button is green, not grey. Press it with no reason chosen: "Choose what's bringing you to the course to continue." shows beneath it, alone (fix-2). Choose a reason and press "Continue →" straight away: page 2 opens.

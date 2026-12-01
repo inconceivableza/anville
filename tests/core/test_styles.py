@@ -139,3 +139,12 @@ def test_the_comparison_shows_the_participant_in_the_original_prototypes_green()
     text = re.search(r"(?m)^\.comparison-you\s*\{\s*color\s*:\s*var\((--[\w-]+)\)", css).group(1)
 
     assert _root_colours(css)[text] == "#1a7a4c"
+
+
+def test_the_wizard_is_never_held_taller_than_the_window_by_the_bodys_own_min_height():
+    """✨ A min-height outdoes a height, and on an iPad the body's 100vh is more than the window shows (1 Dec)."""
+    css = re.sub(r"/\*.*?\*/", "", STYLESHEET.read_text(), flags=re.S)
+    wizard = re.search(r"(?m)^body\.wizard\s*\{([^}]*)\}", css).group(1)
+
+    assert re.search(r"(?<![-\w])height:\s*100dvh;", wizard)
+    assert re.search(r"min-height:\s*0;", wizard)

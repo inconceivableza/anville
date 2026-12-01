@@ -522,12 +522,15 @@ a.pathway-nav-title:hover,
 /* ✨ The wizard fills the window beneath the demo strip, edge to edge, with no page footer (sprint-3c-r3-fix-4): its
    <main> takes the rest of the window and scrolls a long page (the ratings) itself, so nothing shows below the box and
    the photo, sticky inside it, can be sized to it (`cqh`). Under 900px, where the photo stacks above, the page scrolls
-   as any other. */
+   as any other.
+   The body's own min-height of 100vh is taken away, as it outdoes this height (1 Dec): on an iPad 100vh is the window
+   without Safari's toolbars, more than it shows, so the whole page scrolled up beneath the demo strip. */
 body.wizard {
   display: flex;
   flex-direction: column;
   height: 100vh;
   height: 100dvh;
+  min-height: 0;
   background: var(--brown);
 }
 
