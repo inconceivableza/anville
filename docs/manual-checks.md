@@ -172,6 +172,10 @@ Needs the Google pair set; any participant will do, with no need to load the pat
 - **No focus unasked.** Open `/` and then `/?stay=nonsense`: each opens at the top, with nothing in the box focused, and at about 375px no keyboard raised. Type an address, tick nothing and press "Sign up": "Tick what you'd like." shows under the button, and the cursor does not jump into the email field.
 - At about 375px, both links, from the form and from the thanks: the box is in view with the cursor in the email field (the keyboard rising is expected) and nothing scrolls sideways.
 
+### 1 Dec: Go further, the waitlist's question and the sign-up page's email (rebuild the frontend first, and `migrate`; wide screen and about 375px; no pathway reload or new participant needed)
+
+- "For churches" says "at least **95%**".
+
 ### Fix-5: The homepage's logo back in place, a calmer top bar, and the logo everywhere (rebuild the frontend first; wide screen and about 375px; no pathway reload needed)
 
 - The homepage (signed out): no bar stays at the top while you scroll. The new logo sits centred at the top of the hero, where the old mark and name were, light on the video, and scrolls away with it. Following "How it works" or another link in the page lands with no gap left for a bar.

@@ -538,3 +538,7 @@ Section 2 stays "Locked" until at least three of the people invited have answere
 - Once it is: "Opens once enough of the people you invited have answered." becomes **"Opens once at least 3 people you invite in *Five trusted voices* have answered."**
 - A participant who started before this change keeps the earlier wording.
 - When there is nothing else in the list to do, the hub now shows this note as a line in italics under Section 2's title, not only when "Locked" is pressed or the pointer rests on it. The same goes for whichever locked section is being waited on, such as Section 4 while the coach hasn't yet accepted. No words change for this.
+
+### Go further, the waitlist's question and the sign-up page (1 December)
+
+- **For churches:** "Most church members spend **95%** of their week outside the church building." becomes "Most church members spend **at least 95%** of their week outside the church building." (Only the figure is in bold on the page.)
