@@ -561,3 +561,9 @@ Section 2 stays "Locked" until at least three of the people invited have answere
   - **What's kept if someone doesn't agree:** "nothing you write in the pathway is stored, only your account". The privacy page lists what an account holds, and says no answers are stored until you agree, but not that the account is all that's kept if you don't.
   - **"You can agree later."**
   - **A version number** ("Version 3 of this text."). The site records the version each person agreed to, but the privacy page doesn't show a version or a date.
+
+### Hub: Sections 1 and 2 (1 December)
+
+- The rows under Section 1 (**"Strengths evaluation"**, "Activity", "About 7 minutes") and Section 2 (**"How others see you"** and its status) go, so each section is one row, as the others are. No words are added.
+- **They're still reached from** Section 1's page ("Open the strengths evaluation →", then "View my results →"), Section 2's "How others see you" card, and "Your pathway", which still lists both. Before the evaluation, the hub's next step opens Section 1's page, which leads to it; after a retake, it opens the evaluation itself. The next step offers the comparison only when nothing else comes first, such as walking with a coach. From the hub's list, the evaluation, the results and the comparison each take one more click than before.
+- **The evaluation's "About 7 minutes"** no longer shows beside Section 1. The hub's next step, Section 1's page and the welcome still say it.

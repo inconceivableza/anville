@@ -485,9 +485,9 @@ def _next_look(hub, coach_wait):
 
 
 def _hub_comparison(state):
-    """✨ The document's comparison signpost as the hub shows it, in a row and beside "Invite people" on the Five trusted
-    voices card (ticket 67b): its status and press as its section's card has them (`_comparison_signpost_shown`), with
-    its title, the section it is in and the part of that section holding its sort, after which its row is listed, or
+    """✨ The document's comparison signpost as the sidebar lists it and the hub shows it beside "Invite people" on the
+    Five trusted voices card (ticket 67b; the hub had a row for it too until 1 Dec): its status and press as its section's card has them (`_comparison_signpost_shown`), with
+    its title, the section it is in and the part of that section holding its sort, after which the sidebar lists it, or
     None where its sort is not in a part of that section, as in *Whatever You Do*'s Section 2, which lists it first
     (ticket 87), and whether the comparison is `locked`, shut with its section (fix-19), when nothing leads to it. None
     before there is a result, and for a pathway without one."""
@@ -3443,8 +3443,8 @@ def _comparison_signpost_shown(state, block):
     to the sort (29 Oct), in `COMPARISON_UNSORTED`'s words. That is while the sort's section, or the one it is part
     of, stays finished, as a retake leaves it; before the first sort it cannot be. Where the document puts the freeze
     warning beside the press, `warning` is that warning while a press would freeze answer collection, or None; and
-    `signpost` is the address of the signpost on its page, where a hub row or sidebar entry with no room for the
-    warning leads meanwhile (ticket 106)."""
+    `signpost` is the address of the signpost on its page, where the sidebar's entry and the voices card, with no room
+    for the warning, lead meanwhile (ticket 106)."""
     if block["type"] != "comparison_signpost":
         return None
     sort = block["sort"]

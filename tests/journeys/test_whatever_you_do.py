@@ -967,52 +967,43 @@ def test_once_the_evaluation_is_done_section_1_shows_no_results_and_section_2_th
     page = section_2(client)
     in_order = [page.index(f'id="block-{block_id}"') for block_id in in_section_2]
     assert in_order == sorted(in_order)
-    assert "hub-comparison" in hub_entry(client.get("/hub/").content.decode(), TITLES["others"])
+    assert f'href="{SECTION_2}"' in hub_entry(client.get("/hub/").content.decode(), TITLES["others"])
 
 
 COMPARISON_LINK = re.compile(r'(href|action)="/results/strengths-sort/comparison/')
-# ✨ Where an open row leads: the comparison, by its press or to its waiting page, or, while a press would freeze answer
+# ✨ Where an open entry leads: the comparison, by its press or to its waiting page, or, while a press would freeze answer
 # collection, Section 2's card for it, which has room for the warning beside the press (ticket 106).
 TO_THE_COMPARISON = re.compile(r'(href|action)="(/results/strengths-sort/comparison/|/sections/others/#block-how-)')
 
 
-def comparison_row(html, kind):
-    """✨ The comparison's row in the hub's or the sidebar's markup (`kind` "hub" or "pathway-nav"), and the markup
-    after Section 2's title and before Section 3's, which holds it when it is listed under Section 2."""
-    row = re.search(rf'<li class="[^"]*{kind}-comparison.*?</li>', html, re.S).group(0)
-    return row, html[html.index(TITLES["others"]) : html.index(TITLES["shape"])]
+def comparison_entry(sidebar):
+    """✨ The comparison's entry in the sidebar's markup, and the markup after Section 2's title and before Section 3's,
+    which holds it when it is listed under Section 2."""
+    entry = re.search(r'<li class="[^"]*pathway-nav-comparison.*?</li>', sidebar, re.S).group(0)
+    return entry, sidebar[sidebar.index(TITLES["others"]) : sidebar.index(TITLES["shape"])]
 
 
 @pytest.mark.django_db
-def test_the_comparisons_row_is_listed_under_section_2_and_locked_with_it(participant, settings):
-    """✨ Fix-19: on the hub and in the sidebar, the row is Section 2's, "Locked" with its lock note and leading nowhere
-    while Section 2 is locked, and so is every other way to the comparison; once open, the row leads to it (fix-16), or
-    while a press would freeze answer collection, to Section 2's card for it (ticket 106)."""
+def test_the_comparisons_entry_is_listed_under_section_2_and_locked_with_it(participant, settings):
+    """✨ Fix-19: in the sidebar, the entry is Section 2's, "Locked" with its lock note and leading nowhere while
+    Section 2 is locked, and so is every other way to the comparison, on the hub too; once open, the entry leads to it
+    (fix-16), or while a press would freeze answer collection, to Section 2's card for it (ticket 106)."""
     settings.ANVILLE_SIDEBAR = True
     answer_onboarding(participant)
     complete(participant, "onboarding")
     submit_the_sort(participant)  # ✨ which completes Section 1 (ticket 119), so Section 2 waits on answers alone
-    hub = main_of(participant.get("/hub/").content.decode())
+    assert not COMPARISON_LINK.search(main_of(participant.get("/hub/").content.decode()))
     sidebar = sidebar_of(participant.get("/sections/designed/").content.decode())
-    for html, kind in ((hub, "hub"), (sidebar, "pathway-nav")):
-        row, section_2 = comparison_row(html, kind)
-        assert row in section_2
-        assert "Locked" in row and section_2_note() in row
-        assert not COMPARISON_LINK.search(html)
+    entry, section_2 = comparison_entry(sidebar)
+    assert entry in section_2
+    assert "Locked" in entry and section_2_note() in entry
+    assert not COMPARISON_LINK.search(sidebar)
 
     people_answer(participant)
 
-    for html, kind in (
-        (main_of(participant.get("/hub/").content.decode()), "hub"),
-        (sidebar_of(participant.get("/sections/designed/").content.decode()), "pathway-nav"),
-    ):
-        row, section_2 = comparison_row(html, kind)
-        assert row in section_2
-        assert "Locked" not in row and TO_THE_COMPARISON.search(row)
-        # ✨ Fix-23: one control, the link or the press, and the arrow at the right like the other open rows
-        if kind == "hub":
-            assert 'class="srow-arrow"' in row
-            assert len(re.findall(r"<a |<button", row)) == 1
+    entry, section_2 = comparison_entry(sidebar_of(participant.get("/sections/designed/").content.decode()))
+    assert entry in section_2
+    assert "Locked" not in entry and TO_THE_COMPARISON.search(entry)
 
 
 @pytest.mark.django_db
@@ -1707,9 +1698,9 @@ def test_a_press_with_the_minimum_in_freezes_answer_collection_and_shows_the_com
 def test_while_a_press_would_freeze_answer_collection_the_hub_and_sidebar_offer_it_only_beside_the_warning(
     participant, settings
 ):
-    """✨ The next step's press carries the warning; the comparison's row, the sidebar's entry and the voices card, with
-    no room for it, lead to Section 2's card for the comparison instead, which carries it too. Once collection is
-    frozen there is nothing to warn of, and the row presses again."""
+    """✨ The next step's press carries the warning; the sidebar's entry and the voices card, with no room for it, lead
+    to Section 2's card for the comparison instead, which carries it too. Once collection is frozen there is nothing to
+    warn of, and the sidebar's entry presses again."""
     settings.ANVILLE_SIDEBAR = True
     nothing_else_open(participant, answered=minimum_observers(the_pathway()))
     warning = escape(FREEZE_WARNINGS["everyone"])  # ✨ the three invited have all answered
@@ -1722,8 +1713,8 @@ def test_while_a_press_would_freeze_answer_collection_the_hub_and_sidebar_offer_
 
     press_compare(participant)
 
-    row, _ = comparison_row(main_of(participant.get("/hub/").content.decode()), "hub")
-    assert VISIT in row
+    entry, _ = comparison_entry(sidebar_of(participant.get(SECTION_2).content.decode()))
+    assert VISIT in entry
 
 
 @pytest.mark.django_db

@@ -189,7 +189,8 @@ def _called(numbered):
 
 
 class OutlineEntry(NamedTuple):
-    """✨ One section as the hub and the sidebar list it, with the parts of it listed under it (ticket 41b)."""
+    """✨ One section as the hub and the sidebar list it, with the parts of it the sidebar lists under it (ticket 41b;
+    the hub listed them too until 1 Dec)."""
 
     section: SectionState
     parts: tuple
@@ -232,7 +233,7 @@ class Hub(NamedTuple):
     waiting_on_answers: SectionState | None = None
 
     def outline(self):
-        """✨ The sections as the hub and the sidebar list them, as `OutlineEntry`s, each with the parts listed under it.
+        """✨ The sections as the hub and the sidebar list them, as `OutlineEntry`s, each with its parts.
         A part of a section outside the track is listed on its own. A side card is not listed: it is drawn beside the
         list (ticket 49a)."""
         listed = {state.id for state in self.sections if state.part_of is None}

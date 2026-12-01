@@ -50,13 +50,15 @@ def test_a_part_offers_no_completion_of_its_own_even_once_its_gate_passes(signed
 
 
 @pytest.mark.django_db
-def test_the_hub_and_the_sidebar_list_a_part_within_its_sections_entry(signed_in):
+def test_the_sidebar_lists_a_part_within_its_sections_entry_and_the_hub_lists_the_section_alone(signed_in):
+    """✨ The hub listed it too until 1 Dec; its section's page leads to it."""
     page = signed_in.get("/hub/").content.decode()
     sidebar = re.search(r'<nav class="pathway-nav".*?</nav>', page, re.S).group(0)
+    rows = re.search(r'<ol class="slist">.*?</ol>', main_of(page), re.S).group(0)
 
-    assert listed_under_calling(main_of(page)) == [STRENGTHS]
     assert listed_under_calling(sidebar) == [STRENGTHS]
-    assert main_of(page).count(f'href="/sections/{STRENGTHS}/"') == 1
+    assert f'href="{CALLING}"' in rows
+    assert f'href="/sections/{STRENGTHS}/"' not in rows
 
 
 @pytest.mark.django_db

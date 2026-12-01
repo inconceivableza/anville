@@ -1643,7 +1643,7 @@ main > .hub ~ .hub-consent {
 }
 
 /* ✨ On a phone the title's column is too narrow for it (a few words a line at 375px), so it reaches under "Locked" to
-   the row's right edge, as the parts do. A one-line title above it is made as tall as the plain pill (a line of
+   the row's right edge. A one-line title above it is made as tall as the plain pill (a line of
    --text-xs at the body's line height, and its padding), so the line starts below the pill, not beside it. */
 @media (max-width: 560px) {
   .srow-body > .lock-reason {
@@ -1657,51 +1657,6 @@ main > .hub ~ .hub-consent {
 
 .srow.locked h3 a {
   color: var(--muted);
-}
-
-/* ✨ A part of a section (the Strengths assessment within Section 1), on a line of its own within that section's entry,
-   indented and quieter than a section of its own (ticket 41b) */
-.hub-parts {
-  list-style: none;
-  margin-top: var(--space-sm);
-  padding-left: var(--space-lg);
-  /* ✨ Out to the section's right edge, so a part's pill ends where its section's does (fix-6); the part row's own
-     right padding is drawn out too, so its pill and arrow line up with the section row's (sprint-3c-r3-fix-1) */
-  margin-right: calc(-1 * (var(--hub-pill-column) + var(--hub-arrow-column) + 2 * var(--space-md) + var(--space-2xs)));
-}
-
-.hub-parts .srow {
-  grid-template-columns: minmax(0, 1fr) var(--hub-pill-column) var(--hub-arrow-column);
-  gap: var(--space-sm) var(--space-md);
-  padding: var(--space-md) var(--space-2xs);
-  border-top: 1px solid var(--cream-2);
-}
-
-.hub-parts .srow > .srow-arrow {
-  grid-column: 3;
-}
-
-.hub-parts .hub-part:first-child {
-  border-top: 0;
-}
-
-.row-kind {
-  display: block;
-  margin-top: var(--space-2xs);
-  color: var(--muted);
-  font-size: var(--text-xs);
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.hub-part .tag,
-.hub-part > .lock {
-  align-self: start;
-}
-
-.hub-parts .srow h3 {
-  font-size: var(--text-md);
 }
 
 .tag {
@@ -1763,10 +1718,8 @@ main > .hub ~ .hub-consent {
   color: var(--green-ink);
 }
 
-/* ✨ Every row's pill ends at the same right edge (ticket 89, fix-6). A row's pill column is one fixed width, so a
-   part's row, which sits within its section's body, is drawn out to the section's right edge by `.hub-parts`'s negative
-   margin (the pill's column, the arrow's, and their two gaps) and its pill ends where its section's does. The arrow's
-   column is kept on a locked row too, where it is empty, so a locked pill ends there as well. */
+/* ✨ Every row's pill ends at the same right edge (ticket 89, fix-6): its column is one fixed width, and the arrow's
+   column is kept on a locked row too, where it is empty. */
 .slist {
   --hub-pill-column: 7.5rem;
   --hub-arrow-column: 1rem;
@@ -1792,27 +1745,18 @@ main > .hub ~ .hub-consent {
 
 /* ✨ An open row is one link (fix-6): its title's link is stretched over the row, so the whole row is clickable, with
    a hover state and a small arrow at its right. The title stays the only link (the arrow is decoration), and a locked
-   row has none, holding the "Locked" button instead. A part's row is above its section's stretched link, so its own
-   link is what its area reaches. */
+   row has none, holding the "Locked" button instead. */
 .srow {
   position: relative;
 }
 
-.hub-parts {
-  position: relative;
-}
-
-/* ✨ The comparison's row (fix-23) is the same, its title being the press: a form's button, stretched as the link is
-   (the form, the heading and the button are not positioned, so the stretch reaches the row), and the link below the
-   minimum. While its section is locked its title is neither, so it has no stretch, wash or arrow. */
-.srow h3 a.hub-section-title::after,
-.srow h3 button.hub-section-title::after {
+.srow h3 a.hub-section-title::after {
   content: "";
   position: absolute;
   inset: 0;
 }
 
-.srow:has(> .srow-body :is(h3 > a, h3 > button).hub-section-title):hover:not(:has(.hub-parts:hover)) {
+.srow:has(> .srow-body h3 > a.hub-section-title):hover {
   /* ✨ A faint warm neutral, not the green wash (fix-12): the arrow below darkens and nudges right. */
   background: var(--cream-2);
 }
@@ -1829,7 +1773,7 @@ main > .hub ~ .hub-consent {
     color 0.15s ease;
 }
 
-.srow:has(> .srow-body :is(h3 > a, h3 > button).hub-section-title):hover:not(:has(.hub-parts:hover)) > .srow-arrow {
+.srow:has(> .srow-body h3 > a.hub-section-title):hover > .srow-arrow {
   color: var(--ink);
   transform: translateX(4px);
 }
@@ -1839,7 +1783,7 @@ main > .hub ~ .hub-consent {
     transition: none;
   }
 
-  .srow:has(> .srow-body :is(h3 > a, h3 > button).hub-section-title):hover:not(:has(.hub-parts:hover)) > .srow-arrow {
+  .srow:has(> .srow-body h3 > a.hub-section-title):hover > .srow-arrow {
     transform: none;
   }
 }
@@ -2011,28 +1955,6 @@ main > .hub ~ .hub-consent {
   background: none;
   color: var(--on-dark);
   box-shadow: inset 0 0 0 1px var(--on-dark-55);
-}
-
-/* ✨ The comparison's row on the hub (ticket 67b): its title is a button, the press, drawn as the other rows' title
-   links are. */
-.hub-comparison h3 button {
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  letter-spacing: inherit;
-  color: var(--ink);
-  text-align: left;
-  cursor: pointer;
-}
-
-.hub-comparison h3 button:hover {
-  color: var(--green-deep);
-}
-
-.hub-comparison h3 button:focus-visible {
-  outline: 2px solid var(--green-deep);
-  outline-offset: 2px;
 }
 
 .meter {

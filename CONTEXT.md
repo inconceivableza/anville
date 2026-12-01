@@ -55,7 +55,7 @@ A top-level division of a pathway, presented to the participant as one unit of w
 _Avoid_: pillar, chapter, step, module.
 
 **Part** (of a section):
-A section that belongs within another, as the strengths evaluation belongs within Section 1. It is listed under that section, has no completion of its own (it is complete once its gate passes), and leads back to that section.
+A section that belongs within another, as the strengths evaluation belongs within Section 1. The sidebar lists it under that section and the hub doesn't list it. It has no completion of its own (it is complete once its gate passes), and leads back to that section.
 _Avoid_: subsection, child section.
 
 **Track**:

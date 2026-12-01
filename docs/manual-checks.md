@@ -364,7 +364,7 @@ The homepage (`/`):
 - **A coach's page after accepting** (the coach's link, in a private window, then "Accept →"): below the green "Thank you — … will be told" box (and its "What happens next"), "Withdraw my data" is a small grey line, quieter than the box's text, as in the feedback's picture of 30 October but no longer full size; it leads to "Withdraw your data" as before. Once the participant shares the results, it is the last line of the page, below them.
 - **Five trusted voices:** above the first row, a small grey line, "Adding someone doesn't email them: send each person their link yourself.", the size and colour of "Five is a good number, but you can add more." below the rows. At phone width it wraps within the card.
 - **The sidebar** ("Your pathway"), with Section 1 finished and enough people answered: the links below the entries read "Your results", "How others see you", "Five trusted voices" and "Walk with a coach", each opening the page it names, the comparison headed "How others see you" since sprint-3d-r1-fix-1 ("How others experience you" before). In the faithful port (load it again): "Your results", "How others experience you" and "Invite others to assess you", as before.
-- **The time** (a new participant): the welcome at the end of Before we begin and the hub's next step say the strengths evaluation takes about 7 minutes, and the Strengths evaluation's row on the hub reads "About 7 minutes"; Section 1's card says "in two quick rounds", with nothing about fine-tuning.
+- **The time** (a new participant): the welcome at the end of Before we begin and the hub's next step say the strengths evaluation takes about 7 minutes, (the hub had a row for it reading "About 7 minutes" until 1 Dec); Section 1's card says "in two quick rounds", with nothing about fine-tuning.
 - **Consent** (`/consent/`; the entry page showed it too until 1 Dec): under "Who sees what", "You see everything you write, except your letter to your future self once you seal it: …", wrapping as one paragraph. Someone who agreed before this is not asked to agree again.
 - **The privacy page** (`/privacy/`): "If someone asks you to rate them" ends its second paragraph with what a retake does.
 
@@ -376,6 +376,14 @@ The homepage (`/`):
 - Phone width: the photo sits above the page, the ratings fit without scrolling sideways.
 - The photo is as tall as the window on both pages, at a wide screen and at a tall one (over 900px high): no bare dark strip beneath it, whether at the top of the ratings or scrolled to their end, and the photo the same size and crop on page 2 as on page 1, never zoomed. At about 375px it sits above the page as before (fix-10).
 - Pressing Enter in an answer (with a rating's point focused, chosen or not, or a reason's card) does nothing: the page stays as it was, never "Not saved. No answer was sent." on a page of its own (fix-7).
+
+### 1 Dec: the hub lists sections alone (rebuild the frontend first; no pathway reload needed; wide screen and about 375px)
+
+This replaces every earlier check of the hub's "Strengths evaluation" and "How others see you" rows. Their entries in "Your pathway" are as they were.
+
+- On the hub, nothing is listed under "01 How you've been designed – your strengths" or "02 Your gifts, seen together": each is one row, as Sections 3 to 6 are, with its pill and arrow in line with theirs. Hovering anywhere on an open row washes the whole row and moves its arrow. "Your pathway" still lists "Strengths evaluation" under Section 1 and, once the evaluation is done, "How others see you" under Section 2.
+- The ways to each: before the evaluation, the hub's next step opens Section 1, whose "Open the strengths evaluation →" leads to it; after it, Section 1's "View my results →"; and once Section 2 is open, its "How others see you" card, the Five trusted voices card and, when nothing else comes first (such as walking with a coach), the hub's next step.
+- After "Delete and retake", with no cards placed: Sections 1 and 2 still read "Complete", and the hub's next step is "Strengths evaluation", leading to the sort. In "Your pathway", "How others see you" reads "Finish your evaluation first" and leads there too.
 
 ### 1 Dec: the onboarding's layout (rebuild the frontend first; sign up as someone new; no pathway reload needed)
 

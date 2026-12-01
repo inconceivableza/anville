@@ -26,7 +26,8 @@ from tests.journeys.test_coach_link import (
     with_a_coach_and_contacts,
     with_a_coach_card,
 )
-from tests.journeys.test_comparison_on_the_hub import ACTION, hub_row, with_the_card_on_the_hub
+from tests.journeys.test_comparison_on_the_hub import ACTION, with_the_card_on_the_hub
+from tests.journeys.test_comparison_signpost import card
 from tests.journeys.test_contact_list import JO, PRIYA, save_contacts
 from tests.journeys.test_hub import CALLING_NOTE, PEOPLE, add_people_with_links, answer_through, lock_button
 from tests.journeys.test_hub import signed_in_client  # noqa: F401  (a fixture, used by name)
@@ -323,38 +324,47 @@ def sidebar_entries(sidebar):
     )
 
 
+# ✨ What the sidebar lists within a section, and the hub doesn't (1 Dec).
+WITHIN_A_SECTION = ("Strengths assessment", "How others see you")
+
+
 @pytest.mark.django_db
 def test_the_sidebar_lists_what_the_hub_lists_in_its_order_with_its_statuses_and_locks(listing):
+    """✨ And, within a section, its part and the comparison, which the hub no longer lists (1 Dec)."""
+
     def both():
         page = listing.get("/hub/").content.decode()
         return hub_entries(page), sidebar_entries(sidebar_of(page))
 
+    def without_what_is_within(entries):
+        return [entry for entry in entries if entry[0] not in WITHIN_A_SECTION]
+
     hub, sidebar = both()
-    assert sidebar == hub
+    assert without_what_is_within(sidebar) == hub
     assert any(locked for _, _, locked in hub)
 
     started(listing)
     hub, sidebar = both()
-    assert sidebar == hub
-    assert "How others see you" in [title for title, _, _ in hub]
+    assert without_what_is_within(sidebar) == hub
+    assert [title for title, _, _ in sidebar if title in WITHIN_A_SECTION] == list(WITHIN_A_SECTION)
 
     # ✨ The coach's card tagged by their answer, and Five trusted voices by its own tag (ticket 95).
     reissued = listing.post(coach_link_action(listing, "issue", section="walk-with-a-coach"), follow=True)
     link = re.search(r"http://testserver(/coaching/[A-Za-z0-9_-]+/)", reissued.content.decode()).group(1)
     answer_as_coach(Client(), link, "decline")
     hub, sidebar = both()
-    assert sidebar == hub
+    assert without_what_is_within(sidebar) == hub
     assert ("Walk with a coach", "Declined", False) in hub
 
     answer_through(*listing.links)
     press_compare(listing)
     hub, sidebar = both()
-    assert sidebar == hub
-    assert ("How others see you", COMPARISON_STATUSES["viewed"], False) in hub
+    assert without_what_is_within(sidebar) == hub
+    assert ("How others see you", COMPARISON_STATUSES["viewed"], False) in sidebar
 
 
 @pytest.mark.django_db
-def test_how_others_see_you_is_listed_within_section_1_after_the_assessment_as_the_hubs_press(listing):
+def test_how_others_see_you_is_listed_within_section_1_after_the_assessment_as_its_cards_press(listing):
     listing.post("/sections/onboarding/complete/")
     assert "How others see you" not in sidebar_of(listing.get("/hub/").content.decode())
 
@@ -364,7 +374,7 @@ def test_how_others_see_you_is_listed_within_section_1_after_the_assessment_as_t
     parts = re.search(r'<ol class="pathway-nav-parts">.*?</ol>', sidebar, re.S).group(0)
 
     assert parts.index("Strengths assessment") < parts.index("How others see you")
-    assert ACTION.search(parts).group(1) == ACTION.search(hub_row(listing)).group(1)
+    assert ACTION.search(parts).group(1) == ACTION.search(card(listing)).group(1)
     assert f'href="/results/{SORT}/comparison/"' not in parts
 
 

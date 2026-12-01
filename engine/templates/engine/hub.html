@@ -106,7 +106,7 @@
           {% endif %}
           <ol class="slist">
             {% for entry in hub.outline %}
-              {% include "engine/hub_section.html" with section=entry.section parts=entry.parts %}
+              {% include "engine/hub_section.html" with section=entry.section %}
             {% endfor %}
           </ol>
           <aside class="side">
