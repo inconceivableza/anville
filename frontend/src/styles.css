@@ -955,29 +955,47 @@ html:not([data-javascript="loaded"]) .ob-main .way-on > .page-save + .pill {
 
   .ob {
     grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
   }
 
+  /* ✨ At most a quarter of the window, whatever its size (1 Dec), so what the page is for comes into view with it. Of
+     the window with a phone's toolbars showing (svh), so it doesn't change size as they come and go. */
   .ob-photo {
     position: relative;
     top: auto;
-    height: auto;
-    min-height: 240px;
+    height: min(25vh, 240px);
+    height: min(25svh, 240px);
+    min-height: 0;
+    padding: clamp(10px, 2.5vh, 24px) clamp(20px, 3vw, 36px);
   }
 
-  .ob-form {
-    min-height: 540px;
+  /* ✨ Sized by the window's height as well as its width, to fit all of the longest verse in that quarter. */
+  .ob-photo .q {
+    max-width: 60ch;
+    font-size: clamp(13px, min(2.6vh, 4.6vw), 24px);
+  }
+
+  .ob-photo .q cite {
+    margin-top: var(--space-xs);
+  }
+}
+
+/* ✨ No room in a quarter of the window for the word beneath the verse, and in a phone's on its side, for the
+   reference on a line of its own. */
+@media (max-width: 900px) and (max-height: 800px) {
+  .ob-photo .sc {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) and (max-height: 440px) {
+  .ob-photo .q cite {
+    display: inline;
+    margin-left: var(--space-xs);
   }
 }
 
 @media (max-width: 560px) {
-  .ob-photo {
-    min-height: 180px;
-  }
-
-  .ob-photo .q {
-    font-size: var(--text-lg);
-  }
-
   .ob-photo .sc {
     display: none;
   }

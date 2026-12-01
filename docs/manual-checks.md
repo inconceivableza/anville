@@ -380,6 +380,7 @@ The homepage (`/`):
 ### 1 Dec: the onboarding's layout (rebuild the frontend first; sign up as someone new; no pathway reload needed)
 
 - **On a real iPad, in Safari, turned sideways** (this can't be tried in a desktop browser): on each page, "Log out" and the logo are in view at the top and "Credits" and "Privacy" at the foot, and dragging the page up doesn't slide it beneath the demo strip. "Welcome, [name]" doesn't scroll at all. Try it with several tabs open, so the tab bar shows.
+- **Below 900px wide**, on each page: the photo is never more than a quarter of the window's height (Chrome's iPhone SE, 375 x 667, is the one first tried), with all of its verse and reference inside it and the box straight beneath it. On a tablet held upright the word ("Begin") is under the verse; it isn't in a window 800px high or less, or at phone width. On a phone on its side the reference follows the verse on its line.
 
 ### Ticket 83: Messages only after a press, and Before we begin's "Log out" (rebuild the frontend, load the pathway again, and use a participant started after that)
 
