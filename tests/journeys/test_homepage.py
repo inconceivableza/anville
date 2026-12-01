@@ -6,6 +6,7 @@
 import json
 import re
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
@@ -330,6 +331,21 @@ def test_for_churches_has_the_new_copy_and_a_waitlist_button_and_the_articles_ar
 
 
 @pytest.mark.django_db
+def test_go_further_follows_stay_in_touch_and_its_enquiry_opens_an_email_with_its_subject(client):
+    """✨ The content owner, 1 Dec."""
+    page = client.get("/").content.decode()
+    further = section(page, r'<section class="panel further"')
+
+    assert page.index('id="stay-in-touch"') < page.index('class="panel further"') < page.index('class="panel meet"')
+    enquire = re.search(r'<a\s[^>]*href="([^"]*)"[^>]*>\s*Enquire about spiritual direction', further)
+    assert enquire, "no enquiry link"
+    mailto = urlsplit(enquire.group(1))
+    assert (mailto.scheme, mailto.path) == ("mailto", "Mikegarf@hotmail.com")
+    assert "+" not in mailto.query, "an email program would show it as a plus"
+    assert parse_qs(mailto.query) == {"subject": ["Referral from Whatever you Do"]}
+
+
+@pytest.mark.django_db
 def test_the_testimonial_is_labelled_impact_and_keeps_its_words(client):
     page = client.get("/").content.decode()
     story = section(page, r'<section class="panel story-sec"')
@@ -436,7 +452,9 @@ def test_nothing_on_the_homepage_loads_from_another_site(client):
     hero_files = re.findall(r'\b(?:src|poster)="([^"]*)"', page[page.index(video) : page.index("</video>")])
 
     assert addresses(page)
-    assert not [address for address in addresses(page) if re.match(r"(?:[a-z]+:|//)", address, re.I)]
+    # ✨ A mailto: link loads nothing: it opens the visitor's own email (the spiritual direction enquiry, 1 Dec).
+    loaded = [address for address in addresses(page) if not address.startswith("mailto:")]
+    assert not [address for address in loaded if re.match(r"(?:[a-z]+:|//)", address, re.I)]
     assert len(hero_files) == 2, "the video and its still frame"
     assert all(address.startswith("/static/") for address in hero_files)
 

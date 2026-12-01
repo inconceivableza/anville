@@ -542,3 +542,4 @@ Section 2 stays "Locked" until at least three of the people invited have answere
 ### Go further, the waitlist's question and the sign-up page (1 December)
 
 - **For churches:** "Most church members spend **95%** of their week outside the church building." becomes "Most church members spend **at least 95%** of their week outside the church building." (Only the figure is in bold on the page.)
+- **A new "Go further" panel** on the homepage, after "Stay in touch", in your words: "One-to-one spiritual direction" and its three paragraphs on the left, and "What to expect" with its four points on the right, above the button **"Enquire about spiritual direction"**. On a phone, one is above the other. The button opens an email in the visitor's own email program, to Mikegarf@hotmail.com, with the subject **"Referral from Whatever you Do"**. The site doesn't send the email or keep anything from it.

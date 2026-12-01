@@ -175,6 +175,7 @@ Needs the Google pair set; any participant will do, with no need to load the pat
 ### 1 Dec: Go further, the waitlist's question and the sign-up page's email (rebuild the frontend first, and `migrate`; wide screen and about 375px; no pathway reload or new participant needed)
 
 - "For churches" says "at least **95%**".
+- After "Stay in touch", before the green callings: a pale "Go further" panel, "One-to-one spiritual direction" and three paragraphs beside a card, "What to expect", with four points, each with its picture, then "Enquire about spiritual direction". At about 375px the card is below the paragraphs, and nothing is cut off or scrolls sideways. The button opens a new email to Mikegarf@hotmail.com with the subject "Referral from Whatever you Do" (spaces, not plus signs).
 
 ### Fix-5: The homepage's logo back in place, a calmer top bar, and the logo everywhere (rebuild the frontend first; wide screen and about 375px; no pathway reload needed)
 
