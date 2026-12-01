@@ -854,6 +854,82 @@ body.wizard > main.container {
   display: none;
 }
 
+/* ✨ Beside its photo, the ratings page takes the width there is, up to where its longest statement fits on one line,
+   rather than the step's 600px, at which four of the five wrapped; and what the ends of the scale mean sits at its
+   ends, not on a line of its own. So all five fit a large screen, or a large iPad on its side, without scrolling
+   (1 Dec). Its edges are the header's. */
+@media (min-width: 901px) {
+  .ob-main:has(.baseline-q) {
+    padding-inline: clamp(20px, 4vw, 48px);
+  }
+
+  .ob-main .step:has(.baseline-q) {
+    max-width: 1060px;
+  }
+
+  .ob-main .baseline-q {
+    padding-top: var(--space-sm);
+  }
+
+  .ob-main .baseline-q fieldset {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--space-sm);
+  }
+
+  .ob-main .baseline-scale {
+    display: contents;
+  }
+
+  .ob-main .baseline-anchor:last-child {
+    order: 1;
+  }
+}
+
+/* ✨ Closer still in a shorter window, such as a large iPad's on its side. */
+@media (min-width: 901px) and (max-height: 930px) {
+  .ob-main:has(.baseline-q) {
+    padding-block: 0 var(--space-2xs);
+  }
+
+  .ob-form:has(.baseline-q) .ob-top {
+    padding-block: var(--space-sm);
+  }
+
+  .ob-main .step:has(.baseline-q) {
+    gap: var(--space-xs);
+  }
+
+  .ob-main .baseline-q {
+    padding-top: var(--space-xs);
+  }
+}
+
+/* ✨ And smaller, in one shorter again, such as a smaller iPad's. */
+@media (min-width: 901px) and (max-height: 840px) {
+  .ob-main .step:has(.baseline-q) h1 {
+    font-size: var(--text-2xl);
+  }
+
+  .ob-main .step:has(.baseline-q) .rich-text {
+    font-size: var(--text-sm);
+  }
+
+  .ob-main .baseline-label {
+    margin-bottom: var(--space-2xs);
+    font-size: 17px;
+  }
+
+  .ob-main .scale-val {
+    font-size: var(--text-xl);
+  }
+
+  .ob-main .rate-point {
+    height: 32px;
+  }
+}
+
 /* ✨ A wizard's welcome, as v3's "Welcome, Alex" (sprint-3c-r3-fix-7): centred, its greeting large. */
 .ob-main .step:has(.welcome) {
   align-self: center;
