@@ -727,18 +727,35 @@ body.wizard > main.container {
   background: var(--green-deep);
 }
 
+/* ✨ Its spaces are small, and grow only into height left over, so they never make a page scroll, or scroll further
+   (1 Dec). What is left over is shared out: most of it above and below the step, which keeps it in the middle, and
+   about a ninth of it within the step, spread evenly between its parts. A page with none left over has the gaps alone. */
 .ob-main {
-  display: grid;
-  align-content: center;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
-  padding: var(--space-xl) clamp(20px, 6vw, 76px) var(--space-2xl);
+  padding: var(--space-xs) clamp(20px, 6vw, 76px) var(--space-md);
+}
+
+.ob-main::before,
+.ob-main::after {
+  flex: 1 0 0;
+  content: "";
 }
 
 .ob-main .step {
-  display: grid;
-  gap: var(--space-xl);
+  display: flex;
+  flex: 0.25 0 auto;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-md);
   max-width: 600px;
   animation: onboarding-enter 0.35s ease both;
+}
+
+/* ✨ The page's form shows nothing, so it is no part of the step, whose gap it doubled under the heading (1 Dec). */
+.ob-main .step > #page-answers {
+  display: contents;
 }
 
 /* ✨ v3's choices (sprint-3c-r3-fix-4): two columns of cards, each a radio, or a checkbox where many may be chosen
@@ -814,11 +831,13 @@ body.wizard > main.container {
   }
 }
 
-/* ✨ v3's ratings page (sprint-3c-r3-fix-4): its statements spaced by the page's gap rather than their own margin. */
+/* ✨ v3's ratings page (sprint-3c-r3-fix-4): its words and its statements spaced by the page's gap rather than their own
+   margin. */
 .ob-main .step:has(.baseline-q) {
-  gap: 18px;
+  gap: var(--space-sm);
 }
 
+.ob-main .rich-text,
 .ob-main .baseline-q {
   margin: 0;
 }
@@ -837,13 +856,16 @@ body.wizard > main.container {
 
 /* ✨ A wizard's welcome, as v3's "Welcome, Alex" (sprint-3c-r3-fix-7): centred, its greeting large. */
 .ob-main .step:has(.welcome) {
-  justify-self: center;
+  align-self: center;
 }
 
 .ob-main .welcome {
-  display: grid;
-  gap: var(--space-lg);
-  justify-items: center;
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-md);
+  align-items: center;
   text-align: center;
 }
 
@@ -911,12 +933,16 @@ html:not([data-javascript="loaded"]) .ob-main .way-on > .page-save + .pill {
   margin: 0;
   font-size: clamp(36px, 4.6vw, 56px);
   font-weight: 300;
+  line-height: 1.15;
 }
 
 /* ✨ The entry page (ADR 0021), its classes still named first-page: v3's field and its tick boxes, each refusal under what it refuses */
 .first-page {
-  display: grid;
-  gap: var(--space-lg);
+  display: flex;
+  flex: 0.8 0 auto; /* ✨ four of the step's five spaces are within it, so it takes four fifths of what they share (1 Dec) */
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-md);
   max-width: 560px;
 }
 
@@ -1059,7 +1085,7 @@ html:not([data-javascript="loaded"]) .ob-main .way-on > .page-save + .pill {
   }
 
   .ob-main {
-    padding: var(--space-lg) var(--space-md) var(--space-xl);
+    padding: 0 var(--space-md) var(--space-xs);
   }
 }
 
