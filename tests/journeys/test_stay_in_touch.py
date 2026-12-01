@@ -3,7 +3,8 @@
 
 """✨ The homepage's "Stay in touch" list (ticket 74, ADR 0023): one email field, its addresses kept in the app and
 exported from the admin. Since ticket 111 (ADR 0027) it asks what the visitor wants, at least one of their church on the
-waitlist, news by email and to be contacted, and keeps each choice with when it was ticked."""
+waitlist, news by email and to be contacted, and keeps each choice with when it was ticked. Since 1 Dec the waitlist
+also asks what best describes the visitor."""
 
 import csv
 import io
@@ -13,7 +14,7 @@ import pytest
 from django.utils import timezone
 
 from engine.models import SignUp, SignUpChoice
-from engine.stay_in_touch import NO_ADDRESS, NO_CHOICE, NOT_AN_ADDRESS, TRAP, WORDING_VERSION
+from engine.stay_in_touch import NO_ADDRESS, NO_CHOICE, NO_ROLE, NOT_AN_ADDRESS, TRAP, WORDING_VERSION
 
 HTMX = {"HTTP_HX_REQUEST": "true"}
 CHOICES = ["waitlist", "news", "contact"]
@@ -31,6 +32,13 @@ def ticked(section):
     boxes = re.findall(r'<input\b[^>]*\bname="choice"[^>]*>', section)
     assert boxes, "no choices in the form"
     return {re.search(r'\bvalue="([^"]*)"', box).group(1) for box in boxes if re.search(r"\bchecked\b", box)}
+
+
+def role_picked(section):
+    """✨ The roles the section's form shows picked."""
+    buttons = re.findall(r'<input\b[^>]*\bname="role"[^>]*>', section)
+    assert len(buttons) == len(SignUp.Role.values), "not a button for each role"
+    return [re.search(r'\bvalue="([^"]*)"', button).group(1) for button in buttons if re.search(r"\bchecked\b", button)]
 
 
 def takes_the_focus(section):
@@ -52,13 +60,16 @@ def test_each_choice_ticked_is_stored_with_the_address_its_time_and_the_wordings
 ):
     before = timezone.now()
 
-    response = client.post("/", {"email": " sam@example.com ", "choice": ["waitlist", "contact", "spam"]}, **headers)
+    response = client.post(
+        "/", {"email": " sam@example.com ", "choice": ["waitlist", "contact", "spam"], "role": "leader"}, **headers
+    )
 
     assert response.status_code == 200
     sign_up = SignUp.objects.get()
     assert sign_up.email == "sam@example.com"
     assert before <= sign_up.signed_up_at <= timezone.now()
     assert sign_up.wording_version == WORDING_VERSION
+    assert sign_up.role == "leader"
     assert stored() == {("sam@example.com", "waitlist"), ("sam@example.com", "contact")}, "only the three are kept"
     for choice in SignUpChoice.objects.all():
         assert before <= choice.chosen_at <= timezone.now()
@@ -79,7 +90,7 @@ def test_a_repeat_address_in_any_case_adds_the_choices_it_had_not_made_and_never
     first = SignUp.objects.get()
     news = SignUpChoice.objects.get()
 
-    again = client.post("/", {"email": "Sam@Example.com", "choice": ["waitlist"]}, **HTMX)
+    again = client.post("/", {"email": "Sam@Example.com", "choice": ["waitlist"], "role": "member"}, **HTMX)
     client.post("/", {"email": "SAM@example.com", "choice": ["news", "contact"]}, **HTMX)
 
     assert again.status_code == 200
@@ -110,6 +121,56 @@ def test_a_press_with_no_choice_is_refused_beside_the_button_storing_nothing_and
     assert ticked(shown) == set()
     assert not SignUp.objects.exists()
     assert not SignUpChoice.objects.exists()
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("posted", [{}, {"role": "spam"}], ids=["none picked", "none of those offered"])
+@pytest.mark.parametrize("headers", [{}, HTMX], ids=["without JavaScript", "with htmx"])
+def test_the_waitlist_without_a_role_is_refused_storing_nothing_and_keeping_what_was_typed_and_ticked(
+    client, posted, headers
+):
+    response = client.post("/", {"email": "sam@example.com", "choice": ["waitlist"], **posted}, **headers)
+
+    assert response.status_code == 400
+    shown = stay_in_touch(response.content.decode())
+    assert NO_ROLE in shown
+    assert 'value="sam@example.com"' in shown
+    assert ticked(shown) == {"waitlist"}
+    assert role_picked(shown) == []
+    assert not SignUp.objects.exists()
+
+
+@pytest.mark.django_db
+def test_a_role_picked_is_kept_in_the_form_when_something_else_is_refused(client):
+    response = client.post("/", {"email": "sam@", "choice": ["waitlist"], "role": "senior"}, **HTMX)
+
+    shown = stay_in_touch(response.content.decode())
+    assert NOT_AN_ADDRESS in shown
+    assert NO_ROLE not in shown
+    assert role_picked(shown) == ["senior"]
+
+
+@pytest.mark.django_db
+def test_without_the_waitlist_no_role_is_asked_for_or_kept(client):
+    """✨ One picked before the waitlist was unticked is hidden by then, but the browser still sends it."""
+    client.post("/", {"email": "sam@example.com", "choice": ["news"]})
+    client.post("/", {"email": "ada@example.com", "choice": ["news"], "role": "senior"})
+
+    assert dict(SignUp.objects.values_list("email", "role")) == {"sam@example.com": "", "ada@example.com": ""}
+
+
+@pytest.mark.django_db
+def test_a_repeat_address_gives_a_role_where_none_was_kept_and_never_replaces_one(client):
+    """✨ As with the choices (ADR 0027): anyone can type anyone's address. One already on the waitlist from before the
+    role was asked for (wording version 2) can give theirs."""
+    sign_up = SignUp.objects.create(email="sam@example.com", wording_version=2)
+    SignUpChoice.objects.create(sign_up=sign_up, choice="waitlist", wording_version=2)
+
+    for role in ("leader", "senior"):
+        client.post("/", {"email": "Sam@example.com", "choice": ["waitlist"], "role": role}, **HTMX)
+
+        assert SignUp.objects.get().role == "leader"
+    assert SignUpChoice.objects.get().wording_version == 2
 
 
 @pytest.mark.django_db
@@ -217,7 +278,7 @@ def test_the_admin_lists_the_sign_ups_with_their_choices_and_exports_them_with_n
     one mail can carry. A sign-up kept before there were choices (wording version 1, on staging) has none, and still
     lists and exports."""
     before = SignUp.objects.create(email="early@example.com", wording_version=1)
-    client.post("/", {"email": "sam@example.com", "choice": ["waitlist", "contact"]})
+    client.post("/", {"email": "sam@example.com", "choice": ["waitlist", "contact"], "role": "leader"})
     client.post("/", {"email": "=1+1@example.com", "choice": ["news"]})
     client.force_login(admin_user)
 
@@ -232,13 +293,14 @@ def test_the_admin_lists_the_sign_ups_with_their_choices_and_exports_them_with_n
     assert exported["Content-Type"].startswith("text/csv")
     header, *rows = list(csv.reader(io.StringIO(exported.content.decode())))
     assert header[:3] == ["Email address", "Signed up at", "Wording version"]
-    assert len(header) == 3 + len(CHOICES)
+    assert len(header) == 3 + len(CHOICES) + 1, "a column for each choice, then the role"
     by_address = {row[0]: row for row in rows}
     assert set(by_address) == {"early@example.com", "sam@example.com", "'=1+1@example.com"}
-    assert by_address["early@example.com"][1:] == [before.signed_up_at.isoformat(), "1", "", "", ""]
+    assert by_address["early@example.com"][1:] == [before.signed_up_at.isoformat(), "1", "", "", "", ""]
     for address, choices in (("sam@example.com", {"waitlist", "contact"}), ("=1+1@example.com", {"news"})):
         row = by_address[address if address[0] != "=" else "'" + address]
         assert row[2] == str(WORDING_VERSION)
         made = {made.choice: made for made in SignUpChoice.objects.filter(sign_up__email=address)}
         assert set(made) == choices
-        assert row[3:] == [made[choice].chosen_at.isoformat() if choice in made else "" for choice in CHOICES]
+        assert row[3:-1] == [made[choice].chosen_at.isoformat() if choice in made else "" for choice in CHOICES]
+        assert row[-1] == (SignUp.Role.LEADER.label if "waitlist" in choices else "")

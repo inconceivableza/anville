@@ -915,11 +915,19 @@ class SignUp(models.Model):
     newsletter, contact and the churches' waitlist, kept here for the operator to export from the admin, and nothing
     sent from the app. Kept with when it was first left and the version of the form's wording it was left under, and
     since ticket 111 with what it asked for (`SignUpChoice`, ADR 0027). Belongs to no account. One row per address,
-    whatever its case, so a repeat address adds only the choices it had not made."""
+    whatever its case, so a repeat address adds only the choices it had not made. Since 1 Dec, joining the waitlist
+    also asks what best describes the person in their church (`role`); blank for anyone not asked."""
+
+    class Role(models.TextChoices):
+        # ✨ In the form's order and words, which the admin and its export use too.
+        MEMBER = "member", "A member"
+        LEADER = "leader", "A group or ministry leader"
+        SENIOR = "senior", "A senior leader"
 
     email = models.EmailField(max_length=EMAIL_MAX_LENGTH)
     signed_up_at = models.DateTimeField(default=timezone.now)
     wording_version = models.PositiveSmallIntegerField()
+    role = models.CharField(max_length=6, choices=Role.choices, blank=True, default="")
 
     class Meta:
         ordering = ["-signed_up_at"]

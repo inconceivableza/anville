@@ -543,3 +543,10 @@ Section 2 stays "Locked" until at least three of the people invited have answere
 
 - **For churches:** "Most church members spend **95%** of their week outside the church building." becomes "Most church members spend **at least 95%** of their week outside the church building." (Only the figure is in bold on the page.)
 - **A new "Go further" panel** on the homepage, after "Stay in touch", in your words: "One-to-one spiritual direction" and its three paragraphs on the left, and "What to expect" with its four points on the right, above the button **"Enquire about spiritual direction"**. On a phone, one is above the other. The button opens an email in the visitor's own email program, to Mikegarf@hotmail.com, with the subject **"Referral from Whatever you Do"**. The site doesn't send the email or keep anything from it.
+- **"Stay in touch":** ticking "Put my church on the waitlist" now shows a question under it, **"What best describes you?"**, with **"A member"**, **"A group or ministry leader"** and **"A senior leader"** to choose from. Unticking the box hides it.
+  - Anyone joining the waitlist has to choose one. If they haven't, it says beside the button **"Choose what best describes you."** Nobody else is asked.
+  - The answer is in the admin's list, which can be filtered by it, and in the last column of the copied-out list ("Role"). It is empty for anyone who joined the waitlist before this change. If they sign up for the waitlist again, their answer is added. An answer already given is never replaced.
+- **The privacy page**, under "If you leave your email address on the homepage":
+  - New, after what we keep: **"If you put your church on the waitlist, we also keep which best describes you: a member, a group or ministry leader, or a senior leader."**
+  - "Your church on the waitlist: we email you about next steps for your church." becomes **"Your church on the waitlist: we email you about next steps for your church, and use what best describes you only for this."**
+  - New, after "we add anything new you tick and keep what you ticked before.": **"If you have already told us what best describes you, we keep your first answer."**

@@ -23,3 +23,5 @@ status: accepted
 - Nothing is sent from the app (ADR 0023), so someone asking to be contacted waits on the operator reading the list: the thanks promises an email, not when.
 - Taking off one choice alone is not offered in the admin: someone who asks to stop one is deleted from the list, as anyone asking to be removed is, and can sign up again for the rest.
 - The privacy page says what each choice leads to, and the thanks says what happens next for each one ticked.
+
+Note, 1 Dec: the waitlist also asks what best describes the visitor (a member, a group or ministry leader, or a senior leader), required with it and not asked for otherwise (the content owner). It describes the person and is not something they asked for, so it is kept on the sign-up (`SignUp.role`), not as a choice. A repeat address gives one where none was kept and never replaces one, for the same reason as the choices. The form's wording is version 3; the export's last column is the role, and the privacy page says it is kept.

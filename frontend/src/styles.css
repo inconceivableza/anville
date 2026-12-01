@@ -6863,6 +6863,22 @@ body > svg[aria-hidden="true"] {
   accent-color: var(--green);
 }
 
+/* ✨ What best describes the visitor (1 Dec), set in under the waitlist's box and shown only while it is ticked. A
+   browser without :has() leaves this rule out, so it always shows there. */
+.stay-role {
+  display: grid;
+  gap: 6px;
+  margin: 2px 0 6px 8px;
+  border: 0;
+  border-left: 1px solid var(--on-dark-22);
+  padding: 0 0 0 19px;
+  min-width: 0;
+}
+
+.stay-choices label:has(input[value="waitlist"]:not(:checked)) + .stay-role {
+  display: none;
+}
+
 .stay-send {
   display: flex;
   align-items: center;

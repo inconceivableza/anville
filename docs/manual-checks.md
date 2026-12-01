@@ -174,8 +174,13 @@ Needs the Google pair set; any participant will do, with no need to load the pat
 
 ### 1 Dec: Go further, the waitlist's question and the sign-up page's email (rebuild the frontend first, and `migrate`; wide screen and about 375px; no pathway reload or new participant needed)
 
+- In ticket 74's and 111's checks above, choose what best describes you wherever the waitlist is ticked. New sign-ups and choices now have wording version 3, and the export has a last column, "Role".
 - "For churches" says "at least **95%**".
 - After "Stay in touch", before the green callings: a pale "Go further" panel, "One-to-one spiritual direction" and three paragraphs beside a card, "What to expect", with four points, each with its picture, then "Enquire about spiritual direction". At about 375px the card is below the paragraphs, and nothing is cut off or scrolls sideways. The button opens a new email to Mikegarf@hotmail.com with the subject "Referral from Whatever you Do" (spaces, not plus signs).
+- "Stay in touch": "What best describes you?" is hidden on arrival, shows under "Put my church on the waitlist" when that is ticked, and hides when it is unticked. It shows too after "Join the waitlist", from the form and from the thanks, and with JavaScript blocked. Tab and the arrow keys reach and choose each answer.
+- With the waitlist ticked, nothing chosen and the field empty, press "Sign up": "Choose what best describes you." then "Add your email address.", each once. Choose one and press again: only the second shows, and your choice is kept. Add an address and press: the thanks. In the admin, "Sign ups" shows the role, filters by it, and exports it.
+- Sign up the same address for the waitlist again with another answer: the admin still shows the first. Tick the waitlist, choose an answer, untick it, tick the news and sign up another address: no role.
+- `/privacy/`, "If you leave your email address on the homepage": says the answer is kept, what it is used for, and that the first answer is kept.
 
 ### Fix-5: The homepage's logo back in place, a calmer top bar, and the logo everywhere (rebuild the frontend first; wide screen and about 375px; no pathway reload needed)
 

@@ -5,8 +5,10 @@
   with JavaScript the press goes in the background and this section comes back in its own place, thanks or refusal, so
   the page neither reloads nor moves; without, the homepage comes back opened here, by the action's fragment.
   It asks what the visitor wants, at least one of three (ticket 111, ADR 0027), each choice's value one of
-  SignUpChoice.Choice's, and the thanks says what happens next for each one ticked. "Join the waitlist" and the
-  footer's "Contact us" lead here, naming their own choice for the server to tick (`stay` in the query), and the
+  SignUpChoice.Choice's, and the thanks says what happens next for each one ticked. Under the waitlist's box, and shown
+  only while it is ticked, is what best describes the visitor (the content owner, 1 Dec), required with the waitlist:
+  the stylesheet alone shows and hides it, so it works without JavaScript and when main.js ticks the box.
+  "Join the waitlist" and the footer's "Contact us" lead here, naming their own choice for the server to tick (`stay` in the query), and the
   address takes the focus, by `autofocus`, only in a form a link opened that way (stay.focus_email): a plain visit
   does not take the focus, and a refusal leaves it on the button pressed (sprint-3d-r1-fix-4). The links carry no
   fragment: a browser applies no `autofocus` on a page whose address has a fragment naming an element (the HTML
@@ -44,6 +46,15 @@
             <input type="checkbox" name="choice" value="waitlist"{% if "waitlist" in stay.chosen %} checked{% endif %}>
             Put my church on the waitlist
           </label>
+          <fieldset class="stay-role"{% if stay.role_refusal %} aria-describedby="stayRoleRefusal"{% endif %}>
+            <legend>What best describes you?</legend>
+            {% for value, label in stay.roles %}
+              <label>
+                <input type="radio" name="role" value="{{ value }}"{% if value == stay.role %} checked{% endif %}>
+                {{ label }}
+              </label>
+            {% endfor %}
+          </fieldset>
           <label>
             <input type="checkbox" name="choice" value="news"{% if "news" in stay.chosen %} checked{% endif %}>
             Send me occasional writing and news by email
@@ -69,6 +80,7 @@
         {# ✨ Each refusal once, in the order of the fields it is about. #}
         <div class="stay-refusal" role="alert">
           {% if stay.choice_refusal %}<p id="stayChoiceRefusal">{{ stay.choice_refusal }}</p>{% endif %}
+          {% if stay.role_refusal %}<p id="stayRoleRefusal">{{ stay.role_refusal }}</p>{% endif %}
           {% if stay.address_refusal %}<p id="stayRefusal">{{ stay.address_refusal }}</p>{% endif %}
         </div>
       {% endif %}
