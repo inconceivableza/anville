@@ -3,9 +3,9 @@
 {% extends "engine/wizard.html" %}
 {% comment %}
   ✨ The entry page (ADR 0021), the engine's own and in the wizard's layout: the first name, "I am 18 or over"
-  and the consent tick, with "What this means" opening to the consent text, without JavaScript too. Each refusal sits
-  under what it refuses and shows only after Continue is pressed. Its photo is the wizard's first, the stylesheet's, so
-  it waits for nothing.
+  and the consent tick, whose "privacy notice" says what it agrees to; the consent text, which says the same more
+  briefly, is on the consent page alone (1 Dec). Each refusal sits under what it refuses and shows only after Continue
+  is pressed. Its photo is the wizard's first, the stylesheet's, so it waits for nothing.
 {% endcomment %}
 {% block page_title %}About you{% endblock page_title %}
 

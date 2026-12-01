@@ -103,20 +103,19 @@ def test_the_consent_page_offers_agreeing_and_declining_as_separate_choices(with
 
 
 @pytest.mark.django_db
-def test_the_consent_text_is_still_marked_as_a_draft_here_and_on_the_entry_page(signed_up):
-    assert "Draft wording" in signed_up.get(ENTRY_PAGE).content.decode()
+def test_the_consent_text_and_the_privacy_notice_the_entry_page_agrees_to_are_still_marked_as_drafts(signed_up):
+    assert "Draft wording" in signed_up.get("/privacy/").content.decode()
     give_consent(signed_up)
     assert "Draft wording" in signed_up.get(CONSENT).content.decode()
 
 
 @pytest.mark.django_db
-def test_the_withdrawal_sentence_is_the_same_here_and_on_the_entry_page_and_the_text_stays_version_3(signed_up):
-    """✨ It names where to withdraw, true on either page (fix-3). Version 3 was never deployed, so its rewording asks
-    nobody again."""
+def test_the_withdrawal_sentence_is_on_the_consent_page_and_the_text_stays_version_3(signed_up):
+    """✨ It names where to withdraw (fix-3). Version 3 was never deployed, so its rewording asks nobody again, and nor
+    does the entry page no longer showing the text (1 Dec), which changes nothing agreed to."""
     shared = render_to_string("access/consent_text.html")
     sentence = re.search(r"You can withdraw[^.]*\.", " ".join(shared.split())).group(0)
 
-    assert sentence in " ".join(signed_up.get(ENTRY_PAGE).content.decode().split())
     give_consent(signed_up)
     assert sentence in " ".join(signed_up.get(CONSENT).content.decode().split())
     assert current_text_version() == 3

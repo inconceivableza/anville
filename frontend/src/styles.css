@@ -938,28 +938,6 @@ html:not([data-javascript="loaded"]) .ob-main .way-on > .page-save + .pill {
   font-size: var(--text-sm);
 }
 
-/* ✨ "What this means": the consent text, closed until asked for, its words under the tick's rather than its box */
-.first-page-details {
-  margin: var(--space-sm) 0 0 calc(18px + var(--space-sm));
-  font-size: var(--text-sm);
-  color: var(--ink-light);
-}
-
-.first-page-details > summary {
-  cursor: pointer;
-  color: var(--green-deep);
-  font-weight: 600;
-}
-
-.first-page-details h2 {
-  font-size: var(--text-md);
-  margin: var(--space-md) 0 var(--space-xs);
-}
-
-.first-page-details .hint-box {
-  margin: var(--space-sm) 0 0;
-}
-
 @media (max-width: 900px) {
   body.wizard {
     height: auto;

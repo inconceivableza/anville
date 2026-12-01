@@ -11,9 +11,11 @@ from django.utils import timezone
 
 from access.models import Account, Consent
 
-# ✨ The version of the text in templates/access/consent_text.html. Raise it whenever a change alters what a
-# participant agrees to (not for a typo), and everyone is asked again before they continue. Version 3 leaves out
-# group admins while no organisation is set up (ADR 0021).
+# ✨ The version of what a participant agrees to: the text in templates/access/consent_text.html, on the consent page,
+# and the privacy notice, which says the same and which the entry page's tick agrees to (ADR 0021's note of 1 Dec).
+# Raise it whenever a change to either alters what is agreed to (not for a typo), change the other to match, and
+# everyone is asked again before they continue. Version 3 leaves out group admins while no organisation is set up
+# (ADR 0021).
 CONSENT_TEXT_VERSION = 3
 
 

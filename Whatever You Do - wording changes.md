@@ -551,3 +551,13 @@ Section 2 stays "Locked" until at least three of the people invited have answere
   - "Your church on the waitlist: we email you about next steps for your church." becomes **"Your church on the waitlist: we email you about next steps for your church, and use what best describes you only for this."**
   - New, after "we add anything new you tick and keep what you ticked before.": **"If you have already told us what best describes you, we keep your first answer."**
 - **The sign-up page**, when the email address can't be used, such as one with "/" in place of ".": **"We can't sign you up with this email address. It should look like name@example.org: after the @, use only letters, numbers, hyphens and at least one dot."** It shows above the email box and stays until the address is corrected, and nothing typed is lost. Before, most mistakes showed only the browser's own message, which soon goes and differs between browsers. An address the browser accepts but the site can't use, such as "sam@example", gets the same words once the form is sent, in place of "Enter a valid email address."; the passwords then need typing again, as after any other mistake the site finds.
+
+### Onboarding: "What this means" (1 December)
+
+- **"About you":** the "What this means" box under the consent tick goes, as it repeated the privacy notice, which the tick links to. The tick's words are unchanged, and nobody who has agreed is asked again. The same text stays on the "Your consent" page.
+- **If what's agreed to changes while someone has "About you" open**, it says **"What you're agreeing to has changed since you opened this page. Please read the privacy notice again."** ("privacy notice" is a link), in place of "The text has changed since you opened this page. Please read it again."
+- **For you to decide:** "What this means" also said four things the privacy page doesn't. Should any be added to it?
+  - **"Agreeing is up to you."** The privacy page doesn't say it's a choice.
+  - **What's kept if someone doesn't agree:** "nothing you write in the pathway is stored, only your account". The privacy page lists what an account holds, and says no answers are stored until you agree, but not that the account is all that's kept if you don't.
+  - **"You can agree later."**
+  - **A version number** ("Version 3 of this text."). The site records the version each person agreed to, but the privacy page doesn't show a version or a date.

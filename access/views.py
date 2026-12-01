@@ -63,12 +63,12 @@ def consent(request):
 @require_http_methods(["GET", "POST"])
 def entry_page(request):
     """✨ The entry page, the engine's and authored by no pathway (ADR 0021): the first name, filled in from the
-    account and changeable, "I am 18 or over", and the consent tick, with the consent text beside it. It comes before
-    the track's first wizard, in its layout, as step 1 of its steps.
+    account and changeable, "I am 18 or over", and the consent tick, which agrees to the privacy notice it links to. It
+    comes before the track's first wizard, in its layout, as step 1 of its steps.
 
     Continue is refused, storing nothing, unless all three are given, the refusals shown only after the press. Passing
-    it keeps the name, when 18 or over was ticked and consent to the text the page showed, then goes on as agreeing on
-    the consent page does. Once passed it is never asked again: the hub leads on, and the consent page asks again after
+    it keeps the name, when 18 or over was ticked and consent to the version current when the page was drawn, then goes
+    on as agreeing on the consent page does. Once passed it is never asked again: the hub leads on, and the consent page asks again after
     a withdrawal or a change to the text.
 
     With htmx (fix-2), a refusal sends back the form alone, to take its own place, and passing tells htmx where to go.
