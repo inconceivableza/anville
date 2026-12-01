@@ -13,6 +13,7 @@ from django.utils.html import escape
 
 from engine.hub import HERO_VIDEO_CREDIT, WIZARD_PHOTOS, WizardStep
 from engine.views import SITE_PHOTO_CREDITS
+from tests.core.test_styles import STYLESHEET
 from tests.journeys.test_credits import linked, links
 from tests.journeys.test_hub import signed_in_client  # noqa: F401  (a fixture, used by name)
 from tests.journeys.test_onboarding_wizard import (  # noqa: F401  (participant is a fixture, used by name)
@@ -30,7 +31,8 @@ from tests.journeys.test_onboarding_wizard import (  # noqa: F401  (participant 
 
 def _photo_of(page):
     """✨ The photo a wizard page's panel shows, read from the document."""
-    return re.search(r'<aside class="ob-photo"[^>]*>\s*<img src="([^"]+)"', page).group(1)
+    frame = r'<aside class="ob-photo"[^>]*>\s*<span class="ob-photo-frame"><img src="([^"]+)"'
+    return re.search(frame, page).group(1)
 
 
 @pytest.mark.django_db
@@ -55,6 +57,16 @@ def test_the_steps_photos_differ_one_after_another_and_wrap_within_the_photos_th
 
     assert all(a != b for a, b in zip(photos, photos[1:]))
     assert set(photos) <= set(WIZARD_PHOTOS)
+
+
+def test_each_of_the_steps_photos_has_a_focal_line_of_its_own_in_the_stylesheet():
+    """✨ It is found by the photo's file name, so a photo changed without one would be drawn about its middle (1 Dec)."""
+    stylesheet = STYLESHEET.read_text(encoding="utf-8")
+
+    for photo in WIZARD_PHOTOS:
+        name = photo.file.removesuffix(".jpg")
+        rule = rf'\.ob-photo-frame > img\[src\*="{name}"\] \{{\s*--focal-line: 0\.\d+;'
+        assert len(re.findall(rule, stylesheet)) == 1, photo.file
 
 
 @pytest.mark.django_db

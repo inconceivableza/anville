@@ -599,13 +599,51 @@ body.wizard > main.container {
 /* ✨ A different photo for each page of a wizard, the page's own image (`WIZARD_PHOTOS` names each), filling the panel
    as v3's does, beneath the shade above, which keeps the verse readable on any of them; it is drawn without JavaScript
    or a sign-in. */
-.ob-photo > img {
+.ob-photo > .ob-photo-frame {
   position: absolute;
   inset: 0;
   z-index: 0;
+  container-type: size;
+}
+
+/* ✨ Each photo has a focal line, how far down it what matters is (1 Dec), which is kept in the middle of what shows of
+   it, as near as it can be with the panel still filled. object-position can't: its 35% sets a point 35% down the photo
+   35% down the panel, not at its middle. The photo is scaled first, to the panel's width, or to its height where that
+   leaves it short, and only then moved: here 100% is its own height once scaled, and 100cqh the panel's. Where the
+   panel is the taller shape, as beside the page, all of its height shows, and nothing moves. */
+.ob-photo-frame > img {
+  --focal-line: 0.5;
+  display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  min-height: 100%;
   object-fit: cover;
+  transform: translateY(clamp(100cqh - 100%, 50cqh - var(--focal-line) * 100%, 0px));
+}
+
+/* The head, low enough to leave the sun, too bright for the verse, above what shows of it. */
+.ob-photo-frame > img[src*="facing-sun"] {
+  --focal-line: 0.49;
+}
+
+/* The hand, and the grass it passes through. */
+.ob-photo-frame > img[src*="grass"] {
+  --focal-line: 0.55;
+}
+
+/* Both faces, and the violin. */
+.ob-photo-frame > img[src*="musicians-in-wheat"] {
+  --focal-line: 0.33;
+}
+
+/* The cup and the notebook. */
+.ob-photo-frame > img[src*="notebook"] {
+  --focal-line: 0.42;
+}
+
+/* The figure, beneath the horizon. */
+.ob-photo-frame > img[src*="hero-landscape-poster"] {
+  --focal-line: 0.56;
 }
 
 .ob-photo .q {
@@ -977,6 +1015,11 @@ html:not([data-javascript="loaded"]) .ob-main .way-on > .page-save + .pill {
 
   .ob-photo .q cite {
     margin-top: var(--space-xs);
+  }
+
+  /* ✨ The verse reaches past the shade's clear middle here, so the shade is the same all the way down. */
+  .ob-photo::after {
+    background: var(--menu-shade);
   }
 }
 

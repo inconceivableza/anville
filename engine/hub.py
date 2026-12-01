@@ -281,7 +281,8 @@ COMMONS_PAGE = (
 
 # ✨ The wizard's photos, one for each step in order: in *Whatever You Do*, "About you", the reason, the ratings and the
 # welcome, the fifth for a longer wizard. Changing a step's photo is changing its line here, with the file in
-# `frontend/img`: the page and the credits page both read it. They are static files, so the entry page shows one before
+# `frontend/img`: the page and the credits page both read it. Its focal line, for where little of its height shows, is
+# in the stylesheet, by the file's name (`--focal-line`, 1 Dec). They are static files, so the entry page shows one before
 # consent, unlike the pathway's own photos. For now, the hackathon prototype's five (ticket 101) but for two
 # (sprint-3d-r1-fix-5): the ratings step's, a photo from Wikimedia Commons, under CC BY-SA 4.0, so its credit is
 # required and the file is as Commons gives it, unedited (the page may crop it for display); and the fifth, the homepage
