@@ -3805,6 +3805,7 @@ body:not(.framed) .question-card > p + form {
   color: var(--red-text);
   font-size: var(--text-sm);
   margin-bottom: 8px;
+  scroll-margin: var(--space-lg); /* ✨ clear of the window's edge when main.js brings one into view (1 Dec) */
 }
 
 /* ✨ The "New group" form's type: a legend set like the other labels, then the radio buttons side by side. */

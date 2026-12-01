@@ -13,6 +13,7 @@ from django.contrib.auth import get_user
 from django.utils.html import escape
 
 from access.adapter import SocialAccountAdapter
+from access.forms import NOT_AN_ADDRESS
 from engine.models import Publication, Response
 from tests.documents import pathway_document
 from tests.journeys.pages import loads_the_built_stylesheet
@@ -255,6 +256,21 @@ def test_an_email_already_in_use_is_refused_whatever_its_capitals(client, settin
 
     assert not get_user(client).is_authenticated
     assert django_user_model.objects.count() == 1
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("typed", ["sam@example/com", "sam@example"])
+def test_an_email_that_is_not_one_is_refused_saying_why(client, settings, django_user_model, typed):
+    """✨ The content owner, 1 Dec. The browser refuses the first itself and lets the second through, so the arriving
+    page carries the same words, for main.js to show in place of the browser's."""
+    require_the_code(settings)
+    arrival = client.get("/accounts/signup/").content.decode()
+
+    page = sign_up(client, email=typed).content.decode()
+
+    assert f'data-refusal="{escape(NOT_AN_ADDRESS)}"' in arrival
+    assert f"<li>{escape(NOT_AN_ADDRESS)}</li>" in page
+    assert not django_user_model.objects.exists()
 
 
 @pytest.mark.django_db

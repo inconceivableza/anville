@@ -181,6 +181,7 @@ Needs the Google pair set; any participant will do, with no need to load the pat
 - With the waitlist ticked, nothing chosen and the field empty, press "Sign up": "Choose what best describes you." then "Add your email address.", each once. Choose one and press again: only the second shows, and your choice is kept. Add an address and press: the thanks. In the admin, "Sign ups" shows the role, filters by it, and exports it.
 - Sign up the same address for the waitlist again with another answer: the admin still shows the first. Tick the waitlist, choose an answer, untick it, tick the news and sign up another address: no role.
 - `/privacy/`, "If you leave your email address on the homepage": says the answer is kept, what it is used for, and that the first answer is kept.
+- Sign up (`/accounts/signup/`): fill in every field, with "sam@example/com" as the email, and press "Sign Up": above the email box, "We can't sign you up with this email address. It should look like name@example.org: …", in view, with no browser bubble, the cursor in the box and the passwords still there. Press again: it shows once. Correct the address and press Tab: it goes. Check in Safari and on a phone too. With "sam@example": the page reloads with the same words. With JavaScript blocked, "sam@example/com" shows the browser's own bubble.
 
 ### Fix-5: The homepage's logo back in place, a calmer top bar, and the logo everywhere (rebuild the frontend first; wide screen and about 375px; no pathway reload needed)
 

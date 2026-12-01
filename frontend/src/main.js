@@ -459,6 +459,38 @@ document.addEventListener("click", (event) => {
     .catch(() => window.location.assign(link.href)); // ✨ as without JavaScript
 });
 
+// --- Sign-up: why an email address can't be used, on the page (1 Dec) ---
+// ✨ The browser refuses an address such as "sam@example/com" before the server sees it, and says so only in a bubble of
+// its own, in its own words, that soon goes. In its place, the server's words (`data-refusal`) are shown where the
+// server's own refusal would be, and stay until the field is left with an address the browser accepts; nothing typed is
+// lost. An empty field keeps the browser's bubble, as the form's others do. Without JavaScript, so does every refusal.
+(() => {
+  const address = document.querySelector('input[type="email"][data-refusal]');
+  if (!address) return;
+  const id = `${address.id}_error`; // ✨ as Django names its own
+  address.addEventListener("invalid", (event) => {
+    if (!address.validity.typeMismatch) return;
+    event.preventDefault();
+    document.getElementById(id)?.remove();
+    const refusal = document.createElement("div");
+    refusal.id = id;
+    refusal.className = "errorlist";
+    refusal.setAttribute("role", "alert");
+    refusal.textContent = address.dataset.refusal;
+    address.closest("p").before(refusal);
+    address.setAttribute("aria-invalid", "true");
+    address.setAttribute("aria-describedby", id);
+    address.focus({ preventScroll: true });
+    refusal.scrollIntoView({ block: "nearest" });
+  });
+  address.addEventListener("change", () => {
+    if (address.validity.typeMismatch) return;
+    document.getElementById(id)?.remove();
+    address.removeAttribute("aria-invalid");
+    address.removeAttribute("aria-describedby");
+  });
+})();
+
 // --- "The difference it makes": each figure and its bar count up from 0 as it scrolls into view, as v3's do ---
 // ✨ The page holds the final figures, so with JavaScript off, with reduced motion, or in a browser without
 // IntersectionObserver nothing here runs and they show at once.
