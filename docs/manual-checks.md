@@ -561,6 +561,12 @@ This replaces every earlier check of the hub's "Strengths evaluation" and "How o
 - With Section 4 already open when Sam withdraws, it stays open on the hub, in the sidebar and at its address, and after another coach is chosen. On the comparison, the coach card says nothing of Sam.
 - Phone width: the withdrawal page's button fills the card's width, and its text wraps within it; the coach page's amber card and its two buttons wrap within it.
 
+### 18 Dec: the way on after choosing a coach, and the coach's way to the homepage (tickets 133 and 134; rebuild the frontend first; wide screen and about 375px)
+
+- Walk with a coach, with a coach just saved: under the button row and "Lost the link? …", the card says "Once you've sent [name] the link, that's all for now. [name]'s answer will show here and on the hub, and you can carry on from there while you wait.", then a green "Back to the hub →" on a line of its own, which leads to the hub. The button row is still "Make a new link", "Choose someone else" and "Remove" alone. It shows whether or not "Copy" was pressed, and with JavaScript off.
+- Once the coach accepts or declines, the sentence and its button are gone; the page's top "← Back to the hub" is as it was.
+- The coach's link, in a private window: under the opening paragraph and above "What you'd be agreeing to", a quiet underlined "Find out more about Whatever You Do (opens in a new tab)". It opens the homepage in a new tab and the coach's page stays open. After "Accept →" it sits under the page's message, just above "Withdraw my data"; after declining, under "That's a good answer".
+
 ## The coach sees the results and comparison (ticket 27)
 
 - After accepting, the coach's link shows "What happens next" in a pale box within the gold card, "Sam finishes the strengths evaluation and sends it to you. You'll get the results, how others rate the same strengths, and a short guide to that conversation — what it's for, what to ask, what to watch for. They'll appear on this page, so keep the link." It promises no email.
@@ -989,6 +995,10 @@ Rebuild the frontend, `migrate` and load *Whatever You Do* again; then a partici
 - Someone who sent with every card in "Haven't seen this" before the change: after `migrate`, their own link shows the new thanks, with no "Withdraw my answers", and their participant's warning counts them as replied.
 - Last, Hana's link expired (in `python manage.py shell`: `from django.utils import timezone; from engine.models import Invitation; Invitation.objects.filter(contact__name="Hana").update(expires_at=timezone.now())`): her own link shows **"This link does not work"**, as for someone who never sent, not "This link has expired" with "withdraw my data" in it. Ada's "· 1 couldn’t answer" stays (code review of 23 Nov).
 - Phone width: the sentence and "Send that I couldn’t answer →" fit the card, and the hub card's Answered line fits, with no sideways scroll.
+
+### 18 Dec: the observer's way to the homepage (ticket 134; rebuild the frontend first)
+
+- After sending, under "Thank you" and above "Withdraw my answers": "Find out more about Whatever You Do (opens in a new tab)", quiet and underlined, opening the homepage in a new tab. The same line shows under the thanks for someone who sent that they couldn't answer. It does not show while the sort is still to do, nor on "You've been invited".
 
 ## Answer collection freezes (after `migrate`; three observers answered, at least one more person invited)
 

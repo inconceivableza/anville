@@ -418,14 +418,15 @@ def test_saving_keeps_the_coachs_name_alone_and_nothing_from_the_checklist(parti
 
 @pytest.mark.django_db
 @pytest.mark.parametrize("htmx", [True, False], ids=["htmx", "no javascript"])
-def test_saving_shows_the_coach_chosen_with_no_second_way_back_to_the_hub(participant, htmx):
-    """✨ Ticket 94: the chosen screen follows the verdict card on the same page. Fix-13: its lower row no longer holds
-    "Back to the hub" (it asserted that link), since the page's top button leads there."""
+def test_saving_shows_the_coach_chosen_with_one_way_on_to_the_hub(participant, htmx):
+    """✨ Ticket 94: the chosen screen follows the verdict card on the same page. Fix-13 took "Back to the hub" out of
+    its lower row, since the page's top button leads there; ticket 133 gives it one way on of its own while the coach
+    hasn't answered, as the content owner found the top button wasn't enough (24–26 Nov)."""
     saved = choose(participant, htmx=htmx)
 
     page = saved.content.decode() if htmx else shown(participant, ONBOARDING)
     assert screen(page) == "chosen"
-    assert 'href="/hub/"' not in checklist_of(page)
+    assert checklist_of(page).count('href="/hub/"') == 1
 
 
 @pytest.mark.django_db

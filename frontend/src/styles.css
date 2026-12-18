@@ -2304,6 +2304,16 @@ button.page-back {
   color: inherit;
 }
 
+/* ✨ The way to the homepage for an observer or a coach (ticket 134): quiet, as the withdraw line it sits above. */
+.find-out-more {
+  margin: var(--space-lg) 0 0;
+  font-size: var(--text-sm);
+}
+
+.find-out-more + .withdraw-line {
+  margin-top: var(--space-sm);
+}
+
 .withdraw-line a:hover {
   color: var(--green-deep);
 }
@@ -2813,6 +2823,17 @@ body:not(.framed) .question-card > p + form {
 }
 
 .coach-buttons + .invitation-status {
+  margin-top: var(--space-sm);
+}
+
+/* ✨ The way on while the coach hasn't answered (ticket 133): a sentence, then its button on a line of its own. */
+.coach-way-on {
+  margin: var(--space-lg) 0 0;
+}
+
+.coach-way-on .pill {
+  display: flex;
+  width: fit-content;
   margin-top: var(--space-sm);
 }
 

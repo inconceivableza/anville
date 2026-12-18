@@ -130,6 +130,12 @@
       {# ✨ While waiting only: after an answer a new link takes that answer with it, so it isn't offered as a fix. #}
       {% if checklist.link.answer == "waiting" %}
         <p class="invitation-status">Lost the link? Make a new one; the old one stops working.</p>
+        {% comment %}
+          ✨ The way on (ticket 133): with the link sent there is nothing more to do here, and it wasn't clear that the
+          hub is where to go. Its own line under the row, which stays the link's own buttons (fix-13). A plain link,
+          outside no form's press, so it works without JavaScript and whether or not the link was copied.
+        {% endcomment %}
+        <p class="coach-way-on">Once you've sent {{ checklist.coach.name }} the link, that's all for now. {{ checklist.coach.name }}'s answer will show here and on the hub, and you can carry on from there while you wait. <a class="pill" href="{% url 'hub' %}">Back to the hub →</a></p>
       {% endif %}
     </div>
 

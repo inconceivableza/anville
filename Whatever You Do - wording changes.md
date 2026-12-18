@@ -567,3 +567,12 @@ Section 2 stays "Locked" until at least three of the people invited have answere
 - The rows under Section 1 (**"Strengths evaluation"**, "Activity", "About 7 minutes") and Section 2 (**"How others see you"** and its status) go, so each section is one row, as the others are. No words are added.
 - **They're still reached from** Section 1's page ("Open the strengths evaluation →", then "View my results →"), Section 2's "How others see you" card, and "Your pathway", which still lists both. Before the evaluation, the hub's next step opens Section 1's page, which leads to it; after a retake, it opens the evaluation itself. The next step offers the comparison only when nothing else comes first, such as walking with a coach. From the hub's list, the evaluation, the results and the comparison each take one more click than before.
 - **The evaluation's "About 7 minutes"** no longer shows beside Section 1. The hub's next step, Section 1's page and the welcome still say it.
+
+### After choosing a coach, and a way to the homepage (18 December)
+
+From your feedback of 24–26 November. These words are ours, for you to change.
+
+- **Walk with a coach, once a coach is chosen and until they answer:** a new line at the bottom of the card, **"Once you've sent [name] the link, that's all for now. [name]'s answer will show here and on the hub, and you can carry on from there while you wait."**, with a green button under it, **"Back to the hub →"**. The button at the top of the page is unchanged. Once the coach accepts or declines, the line and its button go.
+- **For someone asked to be a coach:** a new link, **"Find out more about Whatever You Do (opens in a new tab)"**, to the homepage. Before they answer it is under the opening paragraph, above "What you'd be agreeing to"; afterwards it is under the page's message.
+- **For someone asked to rate a participant:** the same link under "Thank you", once they have sent their evaluation or sent that they couldn't answer. It isn't shown before then, so nothing leads them away from answering.
+- Both links open in a new tab, so the person's own link stays open.

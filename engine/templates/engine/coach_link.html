@@ -58,6 +58,7 @@
         {% include "engine/comparison_body.html" with comparison=shared.comparison for_coach=True %}
       </section>
     {% endif %}
+    {% include "engine/find_out_more.html" %}
     {% comment %}
       ✨ As easy to take back as it was to give (ADR 0024): the page it leads to asks before anything is deleted. A
       quiet line below the page's message (ticket 109), there to find but not competing with the thanks.
@@ -68,6 +69,7 @@
       <h2>That's a good answer</h2>
       {{ text.coach_declined|linebreaks }}
     </div>
+    {% include "engine/find_out_more.html" %}
   {% endif %}
   {% if refusal %}<p class="coach-refusal" role="alert">{{ refusal }}</p>{% endif %}
 
@@ -75,6 +77,8 @@
     <div class="section-header">
       <h2>{{ name }} has asked you to be their coach</h2>
       {{ text.coach_invitation|linebreaks }}
+      {# ✨ Before the commitments, as context for someone who has never seen the site (ticket 134). #}
+      {% include "engine/find_out_more.html" %}
     </div>
     <form method="post" action="{% url 'answer_coaching' token %}" class="question-card coach-commitments">
       {% csrf_token %}
