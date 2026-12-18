@@ -120,10 +120,10 @@ def test_a_demos_notice_carries_the_way_to_the_demo_shortcuts_hidden_until_a_pag
     for path in ("/", "/accounts/signup/"):
         page = client.get(path).content.decode()
 
-        assert 'data-demo-reveal-hint hidden' in page
-        assert "data-demo-reveal-press" in page
+        assert 'data-demo-shortcuts-hint hidden' in page
+        assert "data-demo-shortcuts-press" in page
 
 
 @pytest.mark.django_db
 def test_with_no_notice_set_nothing_says_how_to_find_demo_shortcuts(client):
-    assert "data-demo-reveal" not in client.get("/").content.decode()
+    assert "data-demo-shortcuts" not in client.get("/").content.decode()

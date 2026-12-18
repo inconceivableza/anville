@@ -338,9 +338,9 @@ document.addEventListener("change", (event) => {
 
   // ✨ The demo notice says how (ticket 142): its sentence shows only here, where there is something to reveal, and
   // its press reveals it, for a tablet, a phone or a keyboard, then takes the focus to what it showed.
-  document.querySelectorAll("[data-demo-reveal-hint]").forEach((hint) => (hint.hidden = false));
+  document.querySelectorAll("[data-demo-shortcuts-hint]").forEach((hint) => (hint.hidden = false));
   document.addEventListener("click", (event) => {
-    if (!event.target.closest?.("[data-demo-reveal-press]")) return;
+    if (!event.target.closest?.("[data-demo-shortcuts-press]")) return;
     event.stopPropagation();
     show(true);
     const first = hidden[0];
