@@ -98,6 +98,10 @@ class Response(models.Model):
     # card's completion is, so a section once open stays open whatever later happens to its conditions, such as the
     # coach's link revoked. Empty on a response from before opening conditions, whose sections carry none.
     sections_opened = models.JSONField(default=dict)
+    # ✨ Whether the ratings a section ends in may be analysed, by section: {section: {"shared": bool, "at": when}}
+    # (ticket 144). Set by which of the two presses finished the section; "Save my answers" is the participant's
+    # consent, and anything else, or nothing, is not. Stopped from "Your consent", which sets every one to false.
+    ratings_shared = models.JSONField(default=dict)
     # ✨ That the participant's coach withdrew their acceptance (ADR 0024), and nothing about that coach: they are
     # deleted as they withdraw. Kept so the participant is told, until they choose a coach again.
     coach_withdrew = models.BooleanField(default=False)
@@ -144,6 +148,22 @@ class Response(models.Model):
         with transaction.atomic():
             Result.objects.create(response=self, block_id=block_id, scores=scores)
             self.save_answer(block_id, sort)
+
+    def share_ratings(self, section_id, shared):
+        """✨ Record whether the ratings `section_id` ends in may be analysed, and when that was said, in one UPDATE."""
+        said = {section_id: {"shared": bool(shared), "at": timezone.now().isoformat()}}
+        Response.objects.filter(pk=self.pk).update(
+            ratings_shared=_MergeJson(F("ratings_shared"), Value(said, output_field=models.JSONField()))
+        )
+
+    def stop_sharing_ratings(self):
+        """✨ Take back the consent to analysis for every section's ratings (ticket 144), keeping when."""
+        stopped = {section: {"shared": False, "at": timezone.now().isoformat()} for section in self.ratings_shared}
+        Response.objects.filter(pk=self.pk).update(ratings_shared=stopped)
+
+    @property
+    def shares_any_ratings(self):
+        return any(said.get("shared") for said in self.ratings_shared.values())
 
     def complete_section(self, section_id, fixed_block_ids=()):
         """✨ Record that the participant completed a section, and fix the answers to `fixed_block_ids`, in one UPDATE.

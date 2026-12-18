@@ -4075,6 +4075,14 @@ body:not(.framed) .question-card > p + form {
   gap: var(--space-sm);
 }
 
+/* ✨ What sharing ratings means, above the two presses that finish a rating screen (ticket 144). */
+.share-note {
+  flex: 1 0 100%;
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
 /* ✨ The starting ratings beside the closing ones (ticket 56): the question, then a number under each heading. */
 .ratings-pairs {
   width: 100%;

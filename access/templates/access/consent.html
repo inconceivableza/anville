@@ -60,6 +60,18 @@
     </form>
   {% endif %}
 
+  {% if shares_ratings %}
+    {# ✨ The consent to analysis given by "Save my answers" on a rating screen (ticket 144), taken back here. #}
+    <form method="post" action="{% url 'consent' %}" class="consent-choices">
+      {% csrf_token %}
+      <p>
+        <strong>Sharing your ratings.</strong> You chose to share your ratings, without your name, so we can report
+        on how well the journey works. You can stop that at any time.
+      </p>
+      <button type="submit" name="decision" value="stop-sharing" class="pill ghost full">Stop sharing my ratings</button>
+    </form>
+  {% endif %}
+
   <p>
     <strong>Withdrawing</strong> deletes everything you have written, what other people sent about you, and your
     account. It can’t be undone.

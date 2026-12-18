@@ -38,6 +38,11 @@
         "once_only": true,
         "estimate": "About 10 minutes",
         "complete_label": "Continue →",
+        "shares_ratings": {
+          "note": "Sharing these ratings with Whatever You Do is done anonymously and allows us to report on how effective the process is.",
+          "share_label": "Save my answers",
+          "private_label": "Save my answers privately"
+        },
         "wizard_steps": [
           {
             "verse": "For we are his workmanship, created in Christ Jesus for good works, which God prepared beforehand, that we should walk in them.",
@@ -361,6 +366,12 @@
         "estimate": "About 15 minutes",
         "requires": ["growth"],
         "complete_label": "I've finished this section",
+        "shares_ratings": {
+          "note": "Sharing these ratings with Whatever You Do is done anonymously and allows us to report on how effective the process is.",
+          "share_label": "Save my answers",
+          "private_label": "Save my answers privately",
+          "seal_note": "When you save your answers here, your letter will be sealed and no longer visible to you until the date you picked, when we'll email you that it's ready to open."
+        },
         "blocks": [
           {
             "id": "lt-task",

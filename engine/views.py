@@ -935,6 +935,9 @@ def complete_section(request, section_id):
     with transaction.atomic():
         participant_response = state.stored_response(request.user)
         participant_response.complete_section(section_id, fixed_block_ids=fixed_block_ids)
+        if "shares_ratings" in section:
+            # ✨ Only the press that says so shares them (ticket 144): any other press, or none, keeps them private.
+            participant_response.share_ratings(section_id, request.POST.get("ratings") == "shared")
         if letter is not None:
             SealedLetter.seal(participant_response, letter["id"], opens_on)
     if letter is not None:
@@ -3338,6 +3341,12 @@ def _section_page(state, section, page=1, issued=None, demo=None, rows_back=None
             "complete_label": press["label"] if press else _complete_label(section),
             # ✨ The line above the finish, such as when to come back and press it (ticket 106), or None.
             "complete_note": text_for(section["complete_note"], "participant") if "complete_note" in section else None,
+            # ✨ Its finish as two presses, one sharing its ratings for analysis and one not (ticket 144), or None.
+            "shares_ratings": (
+                {part: text_for(text, "participant") for part, text in section["shares_ratings"].items()}
+                if "shares_ratings" in section
+                else None
+            ),
             "is_part": "part_of" in section,
             # ✨ On a part's last page, the finish of the section it is the last thing in, if it is (ticket 88).
             "finish": _finish_of(state, section) if is_last else None,

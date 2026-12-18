@@ -54,6 +54,11 @@ def consent(request):
             return render(request, "access/consent.html", page, status=400)
         Consent.objects.create(participant=request.user, text_version=version)
         return _see_other(after or "start")
+    if decision == "stop-sharing":
+        # ✨ Taking back the consent to analysis of one's ratings (ticket 144), as easily as it was given.
+        for response in Response.objects.filter(participant=request.user):
+            response.stop_sharing_ratings()
+        return _see_other("consent")
     if given is not None and decision == "pause":
         pause(request.user)
         return _see_other("consent")
@@ -161,6 +166,8 @@ def _page(participant, version, given, after, *, text_changed=False):
         "version": version,
         "given": given,
         "previous": previous,
+        # ✨ Whether any of their ratings are shared for analysis (ticket 144), which this page can stop.
+        "shares_ratings": any(r.shares_any_ratings for r in Response.objects.filter(participant=participant)),
         # ✨ Paused with the text as it was agreed to: resuming is one press, with no text to read again.
         "paused": not text_changed and given is None and _paused_as_agreed(previous, version),
         "next": after,

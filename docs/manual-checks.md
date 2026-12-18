@@ -488,6 +488,14 @@ This replaces every earlier check of the hub's "Strengths evaluation" and "How o
 - Without a photo of its own from the pathway, a step is drawn over the stylesheet's photo for it (sprint-3c-r3-fix-8).
 - Phone width: the photo fills the panel without stretching, and the words stay readable.
 
+### 18 Dec: rating screens end with two buttons (ticket 144; `migrate`, load the pathway again and rebuild the frontend first; someone new)
+
+- Before we begin, "Where are you coming from?": in place of "Continue →", a grey line, "Sharing these ratings with Whatever You Do is done anonymously and allows us to report on how effective the process is.", then "Save my answers privately" (outlined) and "Save my answers" (green), side by side on a wide screen. With a rating missing, either press is refused as "Continue →" was. Either leads on to the welcome.
+- Section 6, "Where are you now?": the same line and buttons in place of "Save my answers and seal my letter", with a line above them: "When you save your answers here, your letter will be sealed and no longer visible to you until the date you picked, when we'll email you that it's ready to open." Either press seals the letter.
+- "Your consent" after "Save my answers" on either screen: a paragraph "Sharing your ratings." and "Stop sharing my ratings". Pressing it removes both. After "Save my answers privately" on both, neither shows.
+- `/privacy/`, "Why we are allowed to use it": the second point says ratings are shared only by "Save my answers", without a name, and can be stopped from "Your consent".
+- With JavaScript off both buttons work, and Enter in a field presses "Save", never either of them.
+
 ### 18 Dec: the starting and closing ratings side by side (ticket 56; load the pathway again and rebuild the frontend first; a participant with all six sections complete)
 
 - The finished hub has a link above "Email us your feedback": "If you're interested, have a look at how you answered the questions about calling at the beginning and end of this process". It opens "Where you were, and where you are now": a table of the five questions, each with its number "At the start" and "At the end", and "← Back to the hub".

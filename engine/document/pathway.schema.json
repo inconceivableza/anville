@@ -741,6 +741,18 @@
           "description": "A line shown just above the button that completes the section, until it is complete, such as when to come back and press it.",
           "$ref": "#/$defs/text"
         },
+        "shares_ratings": {
+          "description": "For a section that ends in ratings (ticket 144): its finish is two presses in place of one. One lets the ratings be analysed, without the participant's name, and is their consent to it; the other keeps them out. A press that says neither keeps them out.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["note", "share_label", "private_label"],
+          "properties": {
+            "note": { "description": "What sharing means, said just above the two presses.", "$ref": "#/$defs/text" },
+            "share_label": { "description": "The press that finishes the section and lets the ratings be analysed.", "$ref": "#/$defs/text" },
+            "private_label": { "description": "The press that finishes the section and keeps the ratings out of analysis.", "$ref": "#/$defs/text" },
+            "seal_note": { "description": "Said above them where the press also seals a letter, since neither press's words say so.", "$ref": "#/$defs/text" }
+          }
+        },
         "to_finish": {
           "description": "What finishing this section takes, as the hub's note under a section requiring it says it after 'Opens once you've', such as 'added at least {min} people in {title}'. {title} is the section's title, in italics; {section} is what the hub calls it, such as 'Section 1'; {min} is the minimum of the section's own links_issued clause, of which it must have exactly one. Unfinished sections sharing one are named together, as 'completed Sections 1 and 2'. Without one, the note says 'finished' and the title.",
           "$ref": "#/$defs/text"

@@ -706,3 +706,16 @@ From your reply of 18 December. Shown only once all six sections are complete, s
 
 - **On the finished hub**, a new link in your words: **"If you're interested, have a look at how you answered the questions about calling at the beginning and end of this process"**.
 - **The page it opens** (ours): heading **"Where you were, and where you are now"**; under it **"The five questions you answered before you began, beside your answers at the end. 1 is "Strongly disagree" and 10 is "Strongly agree"."**; then a table of the five questions with two columns, **"At the start"** and **"At the end"**, each a number.
+
+### Rating screens end with two buttons (18 December)
+
+From the developer's instruction of 18 December. It is how a participant agrees, or not, to their ratings being used to report on how well the journey works.
+
+- **Before we begin, "Where are you coming from?"**: the button "Continue →" becomes a line and two buttons:
+  - **"Sharing these ratings with Whatever You Do is done anonymously and allows us to report on how effective the process is."**
+  - **"Save my answers privately"**, which keeps the ratings out of any report.
+  - **"Save my answers"**, which lets them be used, without the person's name, and counts as their consent to that.
+- **Section 6, "Where are you now?"**: the button "Save my answers and seal my letter" becomes the same line and two buttons, with a new line above them: **"When you save your answers here, your letter will be sealed and no longer visible to you until the date you picked, when we'll email you that it's ready to open."** You gave us "…until it is sent to you on the planned date"; the letter is never sent, it opens on its page and an email says so, so we worded it that way. Say if you would rather have yours.
+- **"Your consent"**, for someone who pressed "Save my answers": **"Sharing your ratings. You chose to share your ratings, without your name, so we can report on how well the journey works. You can stop that at any time."** and a button, **"Stop sharing my ratings"**.
+- **The privacy page**, in "Why we are allowed to use it", a new point: **"Your ratings at the start and at the end, to see how well the journey works: your consent, given by pressing "Save my answers" on those pages; "Save my answers privately" keeps them out. Where you share them, we use them without your name, with how long the journey took, how many of the people you asked answered, and whether a coach accepted. You can stop sharing at any time from "Your consent"."**
+- Nothing is reported or copied out yet: this only records each person's choice.

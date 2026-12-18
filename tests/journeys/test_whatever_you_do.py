@@ -704,6 +704,7 @@ def without_what_finishing_takes(document):
     sections by title, and its Section 1 and letter have the engine's own button."""
     for section in document["content"]["sections"]:
         section.pop("to_finish", None)
+        section.pop("shares_ratings", None)  # ✨ and so are the two presses that end its rating screens (ticket 144)
         if section["id"] in ("designed", "letter"):
             section.pop("complete_label")
     return document

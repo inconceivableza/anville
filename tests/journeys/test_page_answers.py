@@ -78,12 +78,12 @@ def test_without_javascript_the_pages_one_save_stores_every_rating_chosen_on_it(
 
 @pytest.mark.django_db
 def test_without_javascript_finishing_stores_the_ratings_sent_and_lists_only_what_is_still_missing(participant):
-    """✨ "Continue →" on Before we begin's ratings page finishes it. The ratings it sends are stored before the gate is
+    """✨ "Save my answers" (ticket 144; "Continue →" until then) on Before we begin's ratings page finishes it. The ratings it sends are stored before the gate is
     checked, so its refusal lists only what is still missing, and nothing chosen is lost."""
     through_the_first_page(participant)
     chosen = dict.fromkeys(RATINGS[:3], "7")
 
-    refused = press(participant, RATINGS_PAGE, "Continue →", chosen)
+    refused = press(participant, RATINGS_PAGE, "Save my answers", chosen)
 
     assert refused.status_code == 400
     assert {rating: stored().get(rating) for rating in RATINGS} == {
@@ -101,9 +101,9 @@ def test_a_press_sending_an_answer_it_cannot_store_stores_the_rest_and_names_it_
     through_the_first_page(participant)
     chosen = {**dict.fromkeys(RATINGS[:4], "7"), RATINGS[4]: "11"}
     page = participant.get(RATINGS_PAGE).content.decode()
-    anchor = address_of(page, "Continue →").partition("#")[2]
+    anchor = address_of(page, "Save my answers").partition("#")[2]
 
-    refused = press(participant, RATINGS_PAGE, "Continue →", chosen)
+    refused = press(participant, RATINGS_PAGE, "Save my answers", chosen)
 
     assert refused.status_code == 400
     assert {rating: stored().get(rating) for rating in RATINGS} == {**dict.fromkeys(RATINGS[:4], 7), RATINGS[4]: None}

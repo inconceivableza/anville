@@ -99,10 +99,31 @@
     <div class="way-on"{% if not seal and refused or not seal and not_saved %} id="refused"{% endif %}>
       {% if not seal %}{% include "engine/previous_page.html" %}{% endif %}
       {% include "engine/page_save.html" %}
+      {% if section.shares_ratings %}
+        {% comment %}
+          ✨ A section that ends in ratings finishes by one of two presses (ticket 144; the developer, 18 Dec): the
+          second lets the ratings be analysed, and is the participant's consent to that; the first keeps them out.
+          Each sends which it is, so a press that says neither shares nothing. Where the press also seals a letter,
+          a line above says so, as neither press's words do.
+        {% endcomment %}
+        {% if seal and section.shares_ratings.seal_note %}<p class="share-note">{{ section.shares_ratings.seal_note }}</p>{% endif %}
+        <p class="share-note">{{ section.shares_ratings.note }}</p>
+        <button type="submit" form="page-answers" formaction="{{ complete }}#refused" class="pill ghost full"
+          name="ratings" value="private"
+          {% if messages_after_a_press %}hx-post="{{ complete }}" hx-target="#gate-refusal"
+          {% elif unmet %}disabled{% endif %}
+          >{{ section.shares_ratings.private_label }}</button>
+        <button type="submit" form="page-answers" formaction="{{ complete }}#refused" class="pill full"
+          name="ratings" value="shared"
+          {% if messages_after_a_press %}hx-post="{{ complete }}" hx-target="#gate-refusal"
+          {% elif unmet %}disabled{% endif %}
+          >{{ section.shares_ratings.share_label }}</button>
+      {% else %}
       <button type="submit" form="page-answers" formaction="{{ complete }}#refused" class="pill full"
         {% if messages_after_a_press %}hx-post="{{ complete }}" hx-target="#gate-refusal"
         {% elif unmet %}disabled{% endif %}
         >{{ section.complete_label }}</button>
+      {% endif %}
       {% if seal %}
         {# ✨ After the seal, so the press Enter in an answer makes is the Save's, never this (sprint-3d-r1-fix-3). #}
         {% include "engine/previous_page.html" with keeps_date=seal %}
