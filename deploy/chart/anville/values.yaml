@@ -105,7 +105,8 @@ reminders:
 
 letters:
   # Whether a participant is emailed, at their own address, that their sealed letter has reached its date and is ready
-  # (send_letter_emails, run daily). Needs a hostname and EMAIL_URL, as reminders do. Waits on ticket 62.
-  enabled: false
+  # (send_letter_emails, run daily). Needs a hostname and EMAIL_URL, as reminders do. On by default (the developer, 18
+  # Dec): it emails only the participant, at their own address, about their own letter. Set false to switch it off.
+  enabled: true
   # When the daily run goes, in UTC: morning in the UK, after the reminders.
   schedule: "15 8 * * *"
