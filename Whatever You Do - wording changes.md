@@ -729,3 +729,14 @@ From your feedback of 24–26 November and the answers of 18 December.
   - Until a coach has been asked, it is "Walk with a coach", as now.
   - Once a coach has been asked and five people have answered, it is **"Your gifts, seen together"**, ahead of "The shape of your life".
   - With three or four answers in, it is as before: whatever else is open comes first, since looking at the comparison stops any more answers being added.
+
+### The privacy page, as the bases were settled, and what is kept from Google (18 December, later)
+
+From the developer's answers in ticket 139. The adviser has still to confirm them.
+
+- **Signing in with Google:** we no longer keep Google's copy of the person's name or their profile picture. "If you take the journey" now reads: **"Google tells us who you are there, your email address and your name. We use your first name once, to start your account with it, which you can then change, and keep only who you are at Google and your address: not Google's copy of your name, and not your profile picture."**
+- **"Why we are allowed to use it":**
+  - **Your account** now covers three things that had points of their own or none: that you said you are 18 or over, the record of what you agreed to and when, and who you are at Google. All rest on giving you the service: **"without an account, and without being an adult, you can't take the journey."**
+  - A new point: **"The emails we send you about your account and your journey: your consent, given by asking for them: a password reset when you ask for one, and one email on the day you pick for your letter, saying it is ready."**
+  - **What someone you asked sends about you** now rests on two consents: theirs, **"and yours: by inviting someone to rate you, you consent to us keeping what they send about you and showing it to you as this notice describes. If they ask to have their own link emailed to them, that is sent by their consent too."**
+  - **"Stay in touch"** adds: **"nothing is ticked for you unless you pressed a link that says what it is for, such as "Join the waitlist"."**

@@ -4,7 +4,7 @@ status: proposed
 
 # The legal basis for each use of personal data
 
-Each use of personal data rests on one named basis, said in the privacy notice (Article 13). Legal advice of 18 Dec set out the main ones; the rest are proposed here and, at the developer's word (18 Dec), stated in the notice as they stand while the adviser's view of them is asked. This ADR is proposed, not accepted, until then, and until the controller is named (ticket 62).
+Each use of personal data rests on one named basis, said in the privacy notice (Article 13). Legal advice of 18 Dec set out the main ones; the rest were set by the developer the same day and are stated in the notice, the adviser's view of them still to come. This ADR is proposed, not accepted, until then, and until the controller is named (ticket 62).
 
 > ✨ Drafted with AI assistance.
 
@@ -16,14 +16,18 @@ Each use of personal data rests on one named basis, said in the privacy notice (
 - **"News by email":** consent, as it is marketing.
 - **The raters' names and email addresses, the coach's name, and the reminder emails to raters:** legitimate interests. The participant gives these, so they cannot rest on the other person's consent.
 
-## Proposed, to be confirmed
+## Set by the developer, for the adviser to confirm
 
-- **The account, the emails about it and the journey, and what Google sends for a sign-in:** contract (Article 6(1)(b)). Nobody can take the journey without an account.
-- **"I am 18 or over" and when it was ticked:** legitimate interests, in keeping the service to adults.
-- **The record of consent:** legal obligation (Article 6(1)(c)), since Article 7(1) asks that consent can be shown. ADR 0028 deletes it with the account on withdrawal; whether any record should survive is asked of the adviser (ticket 138).
-- **What a rater sends about the participant:** the rater's consent, given by choosing to answer after the notice, withdrawable through their link (ADRs 0005, 0026).
-- **The waitlist, with what describes the visitor and their church, and "To be contacted":** consent, each by its own tick (ADR 0027).
-- **An observer's own link emailed at their asking** (ticket 135), and **the people who run the service reaching what is stored:** legitimate interests.
+As the developer set them on 18 Dec:
+
+- **The account:** contract (Article 6(1)(b)). It includes the name, address and password, sign-in times, "I am 18 or over" and when it was ticked, the record of consent, and for a Google sign-in who the account is at Google and its address. Nobody can take the journey without an account or without being an adult. ADR 0028 deletes the record of consent with the account on withdrawal; whether any record should survive is asked of the adviser (ticket 138).
+- **What Google sends:** only who the account is there and its address are kept. Google's given name starts the account's own first name, which the participant can change, and Google's copy of the name and the profile picture are never stored; a migration removed them from accounts made earlier.
+- **What a rater sends about the participant:** two consents. The rater's, given by choosing to answer after the notice, withdrawable through their link (ADRs 0005, 0026); and the participant's, given by inviting them, which the notice says.
+- **The waitlist, with what describes the visitor and their church, and "To be contacted":** consent, each by its own tick, opted into (ADR 0027).
+- **Emails about the account and the journey** (a password reset, the letter's email) and **an observer's own link emailed to them** (ticket 135): consent, given by asking for them.
+- **The people who run the service reaching what is stored:** legitimate interests.
+
+Two things for the adviser beyond the bases themselves. "Join the waitlist" opens the form with the waitlist's box already ticked: the press is the person's own act, but a box that arrives ticked is what recital 32 warns of, so it may need to arrive unticked. And the letter's email is sent to everyone who seals a letter, told on the page that it will be, with no way to seal without it: if that is to rest on consent it may need its own choice.
 
 Each option weighed is in ticket 139, under "Decision Required".
 

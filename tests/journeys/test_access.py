@@ -572,6 +572,25 @@ def test_a_google_sign_up_takes_googles_given_name_else_its_full_name_else_the_e
 
 
 @pytest.mark.django_db
+def test_of_what_google_sends_only_who_it_is_and_their_address_is_kept_at_sign_up_and_at_each_sign_in(client, settings):
+    """✨ Ticket 139 (the developer, 18 Dec): Google's copy of the name, and the picture, are not kept. The given
+    name starts the account's first name, which is the participant's own to change, and nothing else is stored."""
+    from allauth.socialaccount.models import SocialAccount
+
+    leave_the_code_off(settings)
+    give_google_a_client(settings)
+    profile = {"given_name": "Sam", "name": "Sam Okafor", "family_name": "Okafor", "picture": "https://example.com/sam.png"}
+
+    client.get(come_back_from_google(client, **profile).url)
+
+    assert get_user(client).account.display_name == "Sam"
+    assert set(SocialAccount.objects.get().extra_data) <= {"sub", "email", "email_verified"}
+    client.logout()
+    come_back_from_google(client, **profile)
+    assert set(SocialAccount.objects.get().extra_data) <= {"sub", "email", "email_verified"}
+
+
+@pytest.mark.django_db
 def test_where_the_code_is_required_a_google_sign_up_asks_only_for_the_code_then_lands_on_the_entry_page(
     client, settings, load_pathway
 ):

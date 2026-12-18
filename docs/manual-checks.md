@@ -796,6 +796,12 @@ In every check in this document, read "I've finished Section N" as "I've finishe
 - The ICO link opens ico.org.uk's complaint page.
 - At about 375px, it reads in order, the lists indented, nothing cut off or scrolling sideways.
 
+### 18 Dec: what is kept from Google, and the bases as answered (ticket 139; `migrate` first)
+
+- Sign up with Google, with a Google account that has a name and a picture: "About you" offers the Google first name, which can be changed. In the admin, the account's social account holds only `sub`, `email` and `email_verified`. Sign out and in again with Google: still only those.
+- `/privacy/`, "If you take the journey": Google "tells us who you are there, your email address and your name", the first name is used once, and the picture and Google's copy of the name are not kept.
+- `/privacy/`, "Why we are allowed to use it": the account's point now includes being 18 or over and the record of what was agreed; a point on emails says they are sent by consent, on asking; what a rater sends rests on their consent "and yours: by inviting someone to rate you…"; "Stay in touch" says nothing is ticked for you unless you pressed a link that says what it is for.
+
 ### 18 Dec: the privacy page's legal bases, suppliers and rights (ticket 139)
 
 - `/privacy/` has three new parts, in this order after "What we send by email": "Why we are allowed to use it", a list of nine uses each with what allows it, the unconfirmed ones marked "to be confirmed with our adviser" as the page's other placeholders are; "Who else handles it", naming Hetzner and Mailjet, a placeholder for the mailing tool, Google apart from them, and "Outside the UK"; and, after "How to withdraw", "Your rights", a list of five with how to use them.

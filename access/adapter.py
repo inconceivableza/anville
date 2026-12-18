@@ -41,6 +41,16 @@ class AccountAdapter(DefaultAccountAdapter):
         user_username(user, user_email(user))
 
 
+# ✨ What is kept of what Google sends (ticket 139; the developer, 18 Dec): who the account is at Google, and its
+# address. Not its copy of the name, nor the picture, nor anything else: the given name starts the account's own
+# first name, which the participant can change, and is then let go.
+KEPT_FROM_GOOGLE = ("sub", "email", "email_verified")
+
+
+def kept_from_google(claims):
+    return {claim: claims[claim] for claim in KEPT_FROM_GOOGLE if claim in claims}
+
+
 class SocialAccountAdapter(DefaultSocialAccountAdapter):
     # ✨ Nothing connects a Google account to an existing one, so in place of allauth's "sign in to that account first,
     # then connect", the refusal sends the person to sign in with their password (ticket 77). The Google sign-up form
@@ -71,12 +81,22 @@ class SocialAccountAdapter(DefaultSocialAccountAdapter):
         """✨ Names the new account from Google (ADR 0021): its given name, else its full name, else the part of the
         email before the @, the fallback the spec already uses for an account without a name. The participant can
         change it on the entry page."""
-        user = super().save_user(request, sociallogin, form=form)
         claims = sociallogin.account.extra_data
+        # ✨ Before the account is saved, so Google's name and picture are never stored (ticket 139).
+        sociallogin.account.extra_data = kept_from_google(claims)
+        user = super().save_user(request, sociallogin, form=form)
         name = (claims.get("given_name") or "").strip() or (claims.get("name") or "").strip()
         name = name or user.email.partition("@")[0]
         Account.objects.create(participant=user, display_name=name[:DISPLAY_NAME_MAX_LENGTH])
         return user
+
+    def pre_social_login(self, request, sociallogin):
+        """✨ At each sign-in allauth stores afresh everything Google sent. Keep only what is needed again (ticket 139)."""
+        super().pre_social_login(request, sociallogin)
+        account = sociallogin.account
+        if account.pk and account.extra_data != kept_from_google(account.extra_data):
+            account.extra_data = kept_from_google(account.extra_data)
+            account.save(update_fields=["extra_data"])
 
     def list_apps(self, request, provider=None, client_id=None):
         """✨ Google's client comes only from the environment's pair (ticket 28b), read on each request, and never
