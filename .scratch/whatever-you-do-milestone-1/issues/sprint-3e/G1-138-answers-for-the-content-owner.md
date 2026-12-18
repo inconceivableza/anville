@@ -1,0 +1,41 @@
+# 138: Answers for the content owner, and the questions back
+
+**What to build:** Seven points of the 24–26 November feedback ask how something works rather than for a change. Each is answered to the content owner in one go, with the decisions tickets 129 to 137 and 139 to 141 wait on put to them at the same time, and each reply recorded where the work that needs it will find it.
+
+**Blocked by:** None (can start immediately)
+
+**Status:** ready-for-human
+
+**Sprint:** 3e (end not yet set)
+
+**Spec:** Sprint 3e: the 24–26 November feedback and the legal advice
+
+- [ ] The content owner has the answers under Context, and has said of each whether it stands; any change asked for is a ticket
+- [ ] The developer's double-check of the quick check and the tie-break coming up one after the other (comment of 1 Dec on the feedback document) is done, and its result told
+- [ ] What the content owner wants to analyse from onboarding's and other answers, and who may see it, is answered, and the work ticketed (see below)
+- [ ] Each "Decision Required" of tickets 129 to 137 and 139 to 141 is put to whoever it names, the reply written into that ticket, and its status moved on from `needs-info`
+- [ ] The content owner has seen the 1 December wording changes, and the checklist's "24-26 Nov feedback" section is ticked to match
+
+**Carried from 127**
+
+- [ ] Onboarding's four pages are checked on a real iPad, upright and on its side, with Safari's toolbars showing and hidden: none slides under the demo strip, and "Where are you coming from?" shows all five statements without scrolling
+
+**Context**
+
+The answers, as the build stands on `feedback-1-dec`:
+
+- **A back door through stages 2 to 5** (feedback: "It's a right faff to test stages 2 through 5"). It exists on the demo site (ticket 113): on the hub, hold Alt (Option) alone for a second, or press and hold the page's title on a tablet or phone, then "Open a section (demo only)" and "Complete what it needs". To ask: is that easy enough to find, or should it show without the hold on the demo site?
+- **The matched-pairs check never comes up for trusted contacts.** By design: the quick check is for the participant's own sort only. To ask: should people rating someone get it too?
+- **"Which is more true of you?" after the matched-pairs check** (image 58). They are two different things. The quick check shows pairs of the participant's own answers that sit far apart, to change if they look wrong. The tie-break comes after scoring, when the top results are too close to call. Both can come up in one evaluation. To do first: the developer's double-check.
+- **Section 3 stays locked after the evaluation** (image 59). Deliberate: it opens once the coach has accepted, not once one is invited (ADR 0019). To ask: "are we happy with that?"
+- **How people know to come back for their letter** (image 69). On the day they picked, an email to their own address says it is ready; the email never carries the letter (ticket 104). The daily job that sends it was off on staging until 18 Dec, when the developer switched it on in staging's settings; it sends from the next deploy, each morning, and not to addresses at example domains.
+- **Whether the closing questions show the starting scores** (image 70). No: they start empty, and the screenshot shows the tester's own new answers. Ticket 56 (before-and-after ratings, untriaged) would show the two side by side, after answering; to ask whether that is still wanted, and triage 56 to match.
+- **Where "Before we begin" and other data goes** ("I don't know where this (or any other) data goes, in terms of being able to access and analyse it later?"). It is in the app's database, reachable only by the people who run the service, and only directly: the admin lists and copies out the "Stay in touch" sign-ups and nothing else, so nothing a participant answers is copied out or analysed today. Any analysis is a new use of the data, so it belongs in the privacy notice and the DPIA (tickets 139 and 141) before it is built.
+
+## Decision Required
+
+- **Is the demo shortcut's hold-to-reveal acceptable for the first testers?** _To be answered by the content owner._
+- **Should people rating someone get the quick check?** _To be answered by the content owner._
+- **Is Section 3 waiting for the coach's acceptance still right?** _To be answered by the content owner._
+- **Should the starting and closing ratings ever be shown side by side (ticket 56)?** _To be answered by the content owner._
+- **What should be analysable, by whom, and in what form** (a copied-out list, counts only, with or without names)? _To be answered by the content owner, with the developer; then checked against the legal advice._
