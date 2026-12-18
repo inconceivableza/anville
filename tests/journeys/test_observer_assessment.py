@@ -20,7 +20,7 @@ from engine.models import Contact, Invitation, ObserverAssessments, ObserverResp
 from tests.documents import complete_sort, sort_pathway
 from tests.journeys.test_coach_checklist import choose
 from tests.journeys.test_coach_link import issue_coach_link, with_a_coach_and_contacts, withdraw_in_the_sentence
-from tests.journeys.test_consent import give_consent, withdraw_consent
+from tests.journeys.test_consent import give_consent, pause_consent
 from tests.journeys.test_contact_list import CHRIS, JO, PRIYA, save_contacts, take_off_the_list
 from tests.journeys.test_hub import signed_in_client  # noqa: F401  (a fixture, used by name)
 from tests.journeys.test_invitations import (  # noqa: F401  (observer is a fixture, used by name)
@@ -374,7 +374,7 @@ def test_after_sending_the_claimed_link_offers_only_the_thanks_and_a_way_to_with
 
 def copy_box(page):
     """✨ The own link the page offers to copy, or None."""
-    found = re.search(r'<input type="text" id="own-link" value="http://testserver([^"]+)" readonly>', page)
+    found = re.search(r'<input type="text" id="own-link"[^>]*\bvalue="http://testserver([^"]+)"[^>]*\breadonly', page)
     return found and found.group(1)
 
 
@@ -399,8 +399,10 @@ def test_the_own_link_always_offers_itself_to_copy(participant, observer, sent):
     page = Client().get(own_link).content.decode()
 
     assert copy_box(page) == own_link
-    assert "The one you were sent no longer works" in page
-    assert "withdraw your answers later" in page  # ✨ the other reason to keep it (the developer, 29 Oct)
+    # ✨ The other reason to keep it (the developer, 29 Oct). Before sending it is a line under the sort (ticket 135),
+    # which says so in fewer words; once sent, the box above the thanks, as before.
+    assert "withdraw your answers" in page
+    assert ("The one you were sent no longer works" in page) == sent
     assert "only this once" not in page
 
 
@@ -421,7 +423,7 @@ def test_the_observers_page_by_cookie_takes_them_to_their_own_link(participant, 
 @pytest.mark.parametrize("through", ["cookie", "own link"])
 def test_while_the_participant_has_withdrawn_no_assessment_is_sent_or_stored(participant, observer, through):  # noqa: F811
     own_link = claim(observer, issue_link(participant, "Jo"))
-    withdraw_consent(participant)
+    pause_consent(participant)
 
     refused = send(observer, complete_sort()) if through == "cookie" else send(Client(), complete_sort(), own_link)
 
@@ -436,7 +438,7 @@ def test_while_the_participant_has_withdrawn_an_observer_can_still_withdraw_thei
 ):
     own_link = claim(observer, issue_link(participant, "Jo"))
     send(observer, complete_sort())
-    withdraw_consent(participant)
+    pause_consent(participant)
 
     opened = observer.get("/observe/withdraw/" if through == "cookie" else f"{own_link}withdraw/")
     withdrawn = withdraw(observer) if through == "cookie" else withdraw(Client(), own_link)
@@ -452,7 +454,7 @@ def test_consenting_again_opens_every_observers_link_as_it_was(participant, obse
     own_link = claim(observer, issue_link(participant, "Jo"))
     send(observer, complete_sort())
     expiries = list(Invitation.objects.order_by("pk").values_list("expires_at", flat=True))
-    withdraw_consent(participant)
+    pause_consent(participant)
 
     give_consent(participant)
 
@@ -674,13 +676,13 @@ def test_with_the_minimum_in_the_comparisons_address_shows_no_observers_numbers_
 
 
 @pytest.mark.django_db
-def test_with_consent_withdrawn_and_collection_frozen_an_observers_link_gets_the_dead_link_refusal(
+def test_with_pathway_paused_and_collection_frozen_an_observers_link_gets_the_dead_link_refusal(
     participant, three_answered
 ):
     save_contacts(participant, ("Kim", "kim@example.com"))
     unclaimed = issue_link(participant, "Kim")
     freeze(participant)
-    withdraw_consent(participant)
+    pause_consent(participant)
 
     for refused in (
         Client().get(unclaimed),

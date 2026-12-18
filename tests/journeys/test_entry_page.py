@@ -13,7 +13,7 @@ from django.contrib.auth import get_user_model
 from django.shortcuts import resolve_url
 from django.utils import timezone
 
-from access.consent import current_text_version, withdraw
+from access.consent import current_text_version, pause
 from access.forms import EntryPageForm
 from access.models import Account, Consent
 from tests.documents import pathway_document
@@ -111,11 +111,24 @@ def test_a_refused_continue_comes_back_in_place_with_javascript_and_at_the_form_
 
 
 @pytest.mark.django_db
-def test_a_new_text_version_is_refused_rather_than_agreed_to_unread(signed_up):
+def test_a_new_text_version_is_refused_rather_than_agreed_to_unread_and_leads_to_the_privacy_notice(signed_up):
     refused = pass_the_entry_page(signed_up, version=str(current_text_version() - 1))
 
     assert refused.status_code == 400
+    refusal_shown = re.search(r'<p class="consent-changed" role="alert">(.*?)</p>', refused.content.decode(), re.S)
+    assert 'href="/privacy/"' in refusal_shown.group(1)
     assert not Consent.objects.exists()
+
+
+@pytest.mark.django_db
+def test_it_leaves_the_consent_text_to_the_privacy_notice_and_the_consent_page(signed_up):
+    """✨ "What this means" repeated the privacy notice, which the tick agrees to and links to (1 Dec)."""
+    heading = "<h2>Who sees what</h2>"
+    assert heading not in signed_up.get(ENTRY_PAGE).content.decode()
+
+    pass_the_entry_page(signed_up)
+
+    assert heading in signed_up.get(CONSENT).content.decode()
 
 
 @pytest.mark.django_db
@@ -136,11 +149,11 @@ def passed(signed_up):
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize("how", ["withdrawn", "out of date"])
+@pytest.mark.parametrize("how", ["paused", "out of date"])
 def test_once_passed_consent_is_asked_again_on_the_consent_page_and_never_the_entry_page(passed, how):
     participant = get_user_model().objects.get()
-    if how == "withdrawn":
-        withdraw(participant)
+    if how == "paused":
+        pause(participant)
     else:
         Consent.objects.update(text_version=current_text_version() - 1)
 

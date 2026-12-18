@@ -20,7 +20,7 @@ Including another URLconf
 
 from django.contrib import admin
 from django.urls import include, path
-from access.views import consent, entry_page
+from access.views import consent, entry_page, withdraw_consent
 from config.health import healthz
 from engine.views import (
     another_row,
@@ -43,10 +43,13 @@ from engine.views import (
     issue_invitation,
     letter_date,
     move_past_page,
+    email_own_link,
     observe,
     observer,
     photo,
     privacy,
+    ratings,
+    spiritual_direction_enquiry,
     reopen_section,
     results,
     retake,
@@ -70,6 +73,7 @@ urlpatterns = [
     path("healthz", healthz, name="healthz"),
     path("accounts/", include("allauth.urls")),
     path("consent/", consent, name="consent"),
+    path("consent/withdraw/", withdraw_consent, name="withdraw_consent"),
     path("about-you/", entry_page, name="entry_page"),
     path("start/", start, name="start"),
     path("answers/<slug:block_id>/", save_answer, name="save_answer"),
@@ -102,6 +106,7 @@ urlpatterns = [
     path("observe/<str:token>/start/", start_observing, name="start_observing"),
     path("observe/<str:token>/assessment/", send_assessment, name="send_assessment_by_link"),
     path("observe/<str:token>/withdraw/", withdrawal, name="withdrawal_by_link"),
+    path("observe/<str:token>/email-link/", email_own_link, name="email_own_link"),
     # ✨ A reminder's stop link (ticket 43a), which works whatever has happened to the observer's own link.
     path("reminders/stop/<str:signed>/", stop_reminders, name="stop_reminders"),
     # ✨ A reminder's button, which gives the observer a fresh link of their own (ticket 43b).
@@ -118,7 +123,9 @@ urlpatterns = [
     path("sections/<slug:section_id>/reopen/", reopen_section, name="reopen_section"),
     path("sections/<slug:section_id>/welcome/", wizard_welcome, name="wizard_welcome"),
     path("hub/", hub, name="hub"),
+    path("ratings/", ratings, name="ratings"),
     path("hub/demo-shortcut/", demo_shortcut, name="demo_shortcut"),  # ✨ demo only (ticket 113)
+    path("go-further/enquire/", spiritual_direction_enquiry, name="spiritual_direction_enquiry"),
     path("credits/", credits_page, name="credits"),
     path("privacy/", privacy, name="privacy"),
     # ✨ Joining by link, a participant's groups and admins' pages; each adds its routes in organisations/urls.py.

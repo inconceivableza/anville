@@ -18,6 +18,14 @@ format_html_lazy = lazy(format_html, SafeString)
 # form class below, so importing one would import this module in a circle.
 
 
+# ✨ Why an address can't be used to sign up (the content owner, 1 Dec), such as one with a "/" typed for the ".". Its
+# example is at example.org, as an example.com address on the page is a demo's suggestion (ticket 113).
+NOT_AN_ADDRESS = (
+    "We can’t sign you up with this email address. It should look like name@example.org: after the @, use only "
+    "letters, numbers, hyphens and at least one dot."
+)
+
+
 class EnrolmentCodeSignupForm(forms.Form):
     # ✨ allauth puts added fields straight after the email, but the name comes first, as on the prototype's account
     # form. A field left off this list would land after the passwords, so a new one must be listed here. "I am 18 or
@@ -35,8 +43,13 @@ class EnrolmentCodeSignupForm(forms.Form):
         label="Enrolment code",
         error_messages={"required": "Enter the enrolment code you were given."},
     )
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        # ✨ allauth's own field, as its forms are built on this one. The browser refuses most such addresses before
+        # they are sent, so the field carries the same words for main.js to show on the page.
+        self.fields["email"].error_messages["invalid"] = NOT_AN_ADDRESS
+        self.fields["email"].widget.attrs["data-refusal"] = NOT_AN_ADDRESS
         # ✨ Not asked for at all when turned off from the environment, or while the visitor holds a group's join link.
         # allauth hands this form no request, so it is read from the one allauth's middleware is handling.
         if not asks_for_the_code(allauth_context.request):
@@ -74,11 +87,14 @@ class EntryPageForm(forms.Form):
     )
     # ✨ "privacy notice" links to the privacy page (ticket 100); lazy, since the URLs are not loaded at import. Its
     # ✨ wording names health as the participant's choice to share (sprint-3c-r3-fix-7), a change of wording that is
-    # ✨ not one of meaning, so the consent text's version stays (ADR 0004's note of 28 Oct).
+    # ✨ not one of meaning, so the consent text's version stays (ADR 0004's note of 28 Oct). Since ticket 139 it also
+    # ✨ agrees to the emails about the account and the journey (the developer, 18 Dec), within version 4, which had
+    # ✨ not been deployed.
     consents = forms.BooleanField(
         label=format_html_lazy(
             "I agree to Whatever You Do storing my answers, including personal things I choose to share, such as my "
-            'faith or my health, as set out in the <a href="{}">privacy notice</a>.',
+            "faith or my health, and emailing me about my account and my journey, as set out in the "
+            '<a href="{}">privacy notice</a>.',
             reverse_lazy("privacy"),
         ),
         error_messages={"required": "You need to agree to take part."},

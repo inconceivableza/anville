@@ -92,16 +92,28 @@ Needs the Google pair set; any participant will do, with no need to load the pat
 
 - After signing up, and at a first sign-in, the entry page ("About you", ticket 92) comes before the hub, and `/consent/` leads there too until it is passed.
 - Passing it as a new participant opens onboarding, with the reason first, not the hub (in Whatever You Do, as the wizard, with no way to the hub until it is done).
-- The checks below are of the consent page itself, which asks only once the entry page is passed: withdraw from "Your consent" at the foot of the hub first.
+- The checks below are of the consent page itself, which offers "I agree" and "I do not agree" only to someone asked again after a change to the text (raise `CONSENT_TEXT_VERSION` by one locally to see it). Since 18 Dec a pause is ended by "Resume my pathway" alone.
 - "I agree" and "I do not agree" are stacked with a gap between them and look like equal choices: neither is hidden, greyed out or smaller.
 - "I do not agree" says nothing will be stored, and "Read the text again" goes back to the page.
 - Without JavaScript, both buttons work: the page is a plain form.
 - Keyboard only: Tab reaches both buttons in order, and Enter presses the focused one.
 - Phone width: the text wraps and the buttons fill the width.
 - "Your consent" sits quietly at the foot of the hub, including on the empty "Nothing to begin yet" hub.
-- Once agreed, "Go to your pathway" and "Withdraw my consent" look alike in size, stacked as the first two buttons were.
-- With a section open in one tab, withdraw in another, then type in the first tab: the page goes to the consent page rather than showing "Saved" or an error.
-- With an observer's link and the coach's link open in a private window, withdraw: both now show the same refusal as a wrong link, naming nobody, also at phone width. The observer's "withdraw" page still opens. Agree again: both links work as before.
+- Once agreed, "Go to your pathway" and "Pause my pathway" look alike in size, stacked as the first two buttons were ("Withdraw my consent" until 18 Dec; withdrawing is now the link below them).
+- With a section open in one tab, pause in another, then type in the first tab: the page goes to the consent page rather than showing "Saved" or an error.
+- With an observer's link and the coach's link open in a private window, pause: both now show the same refusal as a wrong link, naming nobody, also at phone width. The observer's "withdraw" page still opens. Resume: both links work as before.
+
+### 18 Dec: pausing, and withdrawing, which deletes (ticket 140; `migrate` and rebuild the frontend first; a participant with an answer, a coach's link and an observer who has sent; wide screen and about 375px)
+
+- Everyone is asked to agree again on their next page, as the text is version 4: under "Your choice" it says you can pause or withdraw, what each does, and that copies may remain in backups.
+- "Your consent", once agreed: "Go to your pathway", "Pause my pathway", a paragraph beginning "**Pausing** closes your pathway until you resume it.", one beginning "**Withdrawing** deletes everything you have written…", and the link "Withdraw my consent and delete my account".
+- "Pause my pathway": the page says "You paused your pathway on [today].", that everything is kept and that the links don't work until you resume, with one button, "Resume my pathway", and the link to withdraw. The hub leads back here. "Resume my pathway" opens the hub again with every answer as it was.
+- The link to withdraw: "Withdraw your consent" lists five things that are deleted, then "**This can't be undone.**", the line about backups with a link to the privacy notice, and the line about "Stay in touch". While consent stands, "Not sure? You can pause instead." and a green "Pause my pathway instead", which pauses and returns to "Your consent"; while paused, that offer is not shown.
+- "Continue" without the tick: "Tick the box to say you understand.", and nothing has changed. With the tick: "Delete everything?", "Type DELETE below to withdraw your consent and delete all your data.", a box, "Withdraw my consent and delete all my data" and a green "Keep my account".
+- Type "delete" and press: "Type DELETE, in capitals, to go on. Nothing has been deleted." "Keep my account" returns to "Your consent" with everything as it was.
+- Type DELETE and press: "Your account has been deleted", with a link to the homepage and no top bar. The hub asks you to sign in, and signing in with the old address and password fails. In another browser that was signed in as the same person, the next page asks to sign in. The coach's and the observer's links show the refusal a wrong link gets. In the admin, the user and their response are gone; an address left under "Stay in touch" is still listed.
+- Signed in as an account that can open the admin: the page says it can't be deleted from here, and offers only "Back to your consent".
+- `/privacy/`, "How to withdraw": says what withdrawing deletes, that it is asked for twice before anything is deleted, that copies may remain in backups, and that pausing is the other choice.
 
 ## The header and the pathway sidebar (every participant page)
 
@@ -171,6 +183,25 @@ Needs the Google pair set; any participant will do, with no need to load the pat
 - **Without JavaScript** (DevTools, Command menu, "Disable JavaScript"; reload `/`): press "Join the waitlist": the page reloads at the box, with only "Put my church on the waitlist" ticked and the cursor in the email field. Reload `/` and press "Contact us": the same, with "Get in touch with me". Tick a box, type an address and press "Sign up": the page comes back opened at the box with the thanks. Press "Join the waitlist": the page reloads at the box with the form, only that box ticked, the email field empty with the cursor in it. Sign up again and press "Contact us", then "Contact us" once more after another sign-up: each time the form comes back with only "Get in touch with me" ticked.
 - **No focus unasked.** Open `/` and then `/?stay=nonsense`: each opens at the top, with nothing in the box focused, and at about 375px no keyboard raised. Type an address, tick nothing and press "Sign up": "Tick what you'd like." shows under the button, and the cursor does not jump into the email field.
 - At about 375px, both links, from the form and from the thanks: the box is in view with the cursor in the email field (the keyboard rising is expected) and nothing scrolls sideways.
+
+### 1 Dec: Go further, the waitlist's question and the sign-up page's email (rebuild the frontend first, and `migrate`; wide screen and about 375px; no pathway reload or new participant needed)
+
+- In ticket 74's and 111's checks above, choose what best describes you wherever the waitlist is ticked. New sign-ups and choices now have wording version 3, and the export has a last column, "Role".
+- "For churches" says "at least **95%**".
+- After "Stay in touch", before the green callings: a pale "Go further" panel, "One-to-one spiritual direction" and three paragraphs beside a card, "What to expect", with four points, each with its picture, then "Enquire about spiritual direction". At about 375px the card is below the paragraphs, and nothing is cut off or scrolls sideways. The button opens a new email to Mikegarf@hotmail.com with the subject "Referral from Whatever you Do" (spaces, not plus signs).
+- "Stay in touch": "What best describes you?" is hidden on arrival, shows under "Put my church on the waitlist" when that is ticked, and hides when it is unticked. It shows too after "Join the waitlist", from the form and from the thanks, and with JavaScript blocked. Tab and the arrow keys reach and choose each answer.
+- With the waitlist ticked, nothing chosen and the field empty, press "Sign up": "Choose what best describes you." then "Add your email address.", each once. Choose one and press again: only the second shows, and your choice is kept. Add an address and press: the thanks. In the admin, "Sign ups" shows the role, filters by it, and exports it.
+- Sign up the same address for the waitlist again with another answer: the admin still shows the first. Tick the waitlist, choose an answer, untick it, tick the news and sign up another address: no role.
+- `/privacy/`, "If you leave your email address on the homepage": says the answer is kept, what it is used for, and that the first answer is kept.
+- Sign up (`/accounts/signup/`): fill in every field, with "sam@example/com" as the email, and press "Sign Up": above the email box, "We can't sign you up with this email address. It should look like name@example.org: …", in view, with no browser bubble, the cursor in the box and the passwords still there. Press again: it shows once. Correct the address and press Tab: it goes. Check in Safari and on a phone too. With "sam@example": the page reloads with the same words. With JavaScript blocked, "sam@example/com" shows the browser's own bubble.
+
+### 18 Dec: the church's website and size, and the enquiry's opening words (tickets 129 and 130; rebuild the frontend first, and `migrate`; wide screen and about 375px)
+
+- "Stay in touch", with "Put my church on the waitlist" ticked: under "What best describes you?" are "Your church's website (optional)", a box drawn as the email box is, and "About how many people come on a Sunday? (optional)", a list reading "Choose…", then "Fewer than 50", "50 to 99", "100 to 249", "250 to 499" and "500 or more". Both hide with the question when the waitlist is unticked, and show with it after "Join the waitlist". With JavaScript blocked they behave the same.
+- Join the waitlist with neither filled in: thanked, not refused. Join with both: the admin's list shows them in two last columns, filters by "Church size", and the export's last columns are "Church website" and "Sunday attendance". A website beginning "=" is exported with a "'" before it.
+- Sign up the same address for the waitlist again with another website and size: the admin still shows the first of each. Fill both in, untick the waitlist, tick the news and sign up another address: neither is kept.
+- New sign-ups and choices have wording version 4. `/privacy/`, "If you leave your email address on the homepage", says the website and size are kept if given, and used only for the waitlist.
+- "Go further": press "Enquire about spiritual direction" with an email program set up. A new email opens, to the spiritual director, with the subject "Referral from Whatever you Do" and the body "Hi Mike," then a blank line and "I found you through Whatever You Do. My name is … I'm asking about spiritual direction because …". The homepage stays where it was. View the page's source: the address isn't in it, and nothing there begins "mailto:".
 
 ### Fix-5: The homepage's logo back in place, a calmer top bar, and the logo everywhere (rebuild the frontend first; wide screen and about 375px; no pathway reload needed)
 
@@ -353,8 +384,8 @@ The homepage (`/`):
 - **A coach's page after accepting** (the coach's link, in a private window, then "Accept →"): below the green "Thank you — … will be told" box (and its "What happens next"), "Withdraw my data" is a small grey line, quieter than the box's text, as in the feedback's picture of 30 October but no longer full size; it leads to "Withdraw your data" as before. Once the participant shares the results, it is the last line of the page, below them.
 - **Five trusted voices:** above the first row, a small grey line, "Adding someone doesn't email them: send each person their link yourself.", the size and colour of "Five is a good number, but you can add more." below the rows. At phone width it wraps within the card.
 - **The sidebar** ("Your pathway"), with Section 1 finished and enough people answered: the links below the entries read "Your results", "How others see you", "Five trusted voices" and "Walk with a coach", each opening the page it names, the comparison headed "How others see you" since sprint-3d-r1-fix-1 ("How others experience you" before). In the faithful port (load it again): "Your results", "How others experience you" and "Invite others to assess you", as before.
-- **The time** (a new participant): the welcome at the end of Before we begin and the hub's next step say the strengths evaluation takes about 7 minutes, and the Strengths evaluation's row on the hub reads "About 7 minutes"; Section 1's card says "in two quick rounds", with nothing about fine-tuning.
-- **Consent** ("What this means" on the entry page, and `/consent/`): under "Who sees what", "You see everything you write, except your letter to your future self once you seal it: …", wrapping as one paragraph. Someone who agreed before this is not asked to agree again.
+- **The time** (a new participant): the welcome at the end of Before we begin and the hub's next step say the strengths evaluation takes about 7 minutes, (the hub had a row for it reading "About 7 minutes" until 1 Dec); Section 1's card says "in two quick rounds", with nothing about fine-tuning.
+- **Consent** (`/consent/`; the entry page showed it too until 1 Dec): under "Who sees what", "You see everything you write, except your letter to your future self once you seal it: …", wrapping as one paragraph. Someone who agreed before this is not asked to agree again.
 - **The privacy page** (`/privacy/`): "If someone asks you to rate them" ends its second paragraph with what a retake does.
 
 ## Before we begin as a wizard (ticket 50; load the pathway again first, then sign up as someone new)
@@ -365,6 +396,23 @@ The homepage (`/`):
 - Phone width: the photo sits above the page, the ratings fit without scrolling sideways.
 - The photo is as tall as the window on both pages, at a wide screen and at a tall one (over 900px high): no bare dark strip beneath it, whether at the top of the ratings or scrolled to their end, and the photo the same size and crop on page 2 as on page 1, never zoomed. At about 375px it sits above the page as before (fix-10).
 - Pressing Enter in an answer (with a rating's point focused, chosen or not, or a reason's card) does nothing: the page stays as it was, never "Not saved. No answer was sent." on a page of its own (fix-7).
+
+### 1 Dec: the hub lists sections alone (rebuild the frontend first; no pathway reload needed; wide screen and about 375px)
+
+This replaces every earlier check of the hub's "Strengths evaluation" and "How others see you" rows. Their entries in "Your pathway" are as they were.
+
+- On the hub, nothing is listed under "01 How you've been designed – your strengths" or "02 Your gifts, seen together": each is one row, as Sections 3 to 6 are, with its pill and arrow in line with theirs. Hovering anywhere on an open row washes the whole row and moves its arrow. "Your pathway" still lists "Strengths evaluation" under Section 1 and, once the evaluation is done, "How others see you" under Section 2.
+- The ways to each: before the evaluation, the hub's next step opens Section 1, whose "Open the strengths evaluation →" leads to it; after it, Section 1's "View my results →"; and once Section 2 is open, its "How others see you" card, the Five trusted voices card and, when nothing else comes first (such as walking with a coach), the hub's next step.
+- After "Delete and retake", with no cards placed: Sections 1 and 2 still read "Complete", and the hub's next step is "Strengths evaluation", leading to the sort. In "Your pathway", "How others see you" reads "Finish your evaluation first" and leads there too.
+
+### 1 Dec: the onboarding's layout (rebuild the frontend first; sign up as someone new; no pathway reload needed)
+
+- **On a real iPad, in Safari, turned sideways** (this can't be tried in a desktop browser): on each page, "Log out" and the logo are in view at the top and "Credits" and "Privacy" at the foot, and dragging the page up doesn't slide it beneath the demo strip. "Welcome, [name]" doesn't scroll at all. Try it with several tabs open, so the tab bar shows.
+- **Below 900px wide**, on each page: the photo is never more than a quarter of the window's height (Chrome's iPhone SE, 375 x 667, is the one first tried), with all of its verse and reference inside it and the box straight beneath it. On a tablet held upright the word ("Begin") is under the verse; it isn't in a window 800px high or less, or at phone width. On a phone on its side the reference follows the verse on its line.
+- **Drag the window from 900px wide down to about 260px**, on each page: what matters in the photo stays in the middle of what shows of it, with no bare strip at its top or foot: both musicians' faces and the violin on "Where are you coming from?", the head on "About you" (the sun out of view or at the very top), the hand and the grass on "Before we begin", the cup and the notebook on "Welcome". The verse is easy to read on each. Over 900px wide, the photos look as they did.
+- **At 375 x 667**: the spaces are small: the heading close under the step bar, "What's bringing you to the course?" close under "Before we begin", and "Continue →" close under the last card. "About you" and "Welcome" fit without scrolling. **In a tall window** the same spaces are wider, and the step sits in the middle; drag the window's height up and down, and they grow only while nothing scrolls, and are at their smallest once something does. Press "Continue →" with something missing: the refusal shows beneath it, over nothing.
+- At about 260px wide, no words run off the right-hand side.
+- **"Where are you coming from?" on a large screen** (1440 x 900 and up) and on an iPad on its side: all five statements, "← Previous page", "Continue →" and the links at the foot show without scrolling. "Strongly disagree" and "Strongly agree" are at either end of each row of buttons. At 1920px wide each statement is on one line; at 1440 and on an iPad only the fourth, the longest, takes two. The page's edges line up with "Log out" and the logo. Choose points by mouse, touch and keyboard (Tab, then the arrow keys): each saves as before. Below 900px wide the two ends are above the buttons, as before, and so are the letter's closing questions in Section 6 at any width.
 
 ### Ticket 83: Messages only after a press, and Before we begin's "Log out" (rebuild the frontend, load the pathway again, and use a participant started after that)
 
@@ -380,12 +428,12 @@ The homepage (`/`):
 ### Ticket 92: The entry page: first name, 18 or over, and consent (after `migrate`, rebuild the frontend and sign up as someone new; no need to load the pathway again)
 
 - Signing up by email lands on "About you" in the wizard's layout: "Log out" top left, "Step 1 of 3" with one of three bars filled, the figure facing the sun as its photo, the Ephesians 2:10 quote on it. The sign-up form had "First name" and no "I am 18 or over".
-- "First name" shows the name given at sign-up and can be changed; below it "I am 18 or over", then "I agree to Whatever You Do storing my answers, including personal things I choose to share, such as my faith or my health, as set out in the privacy notice." (sprint-3c-r3-fix-7), each beside its box, "privacy notice" a link to the privacy page (ticket 100), and under it "What this means", closed.
-- "What this means" opens to the consent text, with "Draft wording" at its top, no paragraph on a group's admins, "Agreeing is up to you." with nothing about an enrolment code, nothing about staying in groups after withdrawing, its paragraph ending "You can withdraw at any time from “Your consent”, linked at the foot of your hub." (never "from this page"; the consent page reads the same, fix-3), and "Version 3 of this text." at its end. It opens and closes with JavaScript off too, and by keyboard (Tab to it, Enter).
+- "First name" shows the name given at sign-up and can be changed; below it "I am 18 or over", then "I agree to Whatever You Do storing my answers, including personal things I choose to share, such as my faith or my health, as set out in the privacy notice." (sprint-3c-r3-fix-7), each beside its box, "privacy notice" a link to the privacy page (ticket 100), and nothing under it ("What this means" went on 1 Dec).
+- The consent page (`/consent/`, after agreeing) has the consent text, with "Draft wording" at its top, no paragraph on a group's admins, "Agreeing is up to you." with nothing about an enrolment code, nothing about staying in groups after withdrawing, its paragraph ending "You can withdraw at any time from “Your consent”, linked at the foot of your hub." (never "from this page", fix-3), and "Version 3 of this text." at its end.
 - On arrival no refusal shows. Press "Continue →" with the name cleared and both boxes unticked: "Add your first name.", "You need to be 18 or over to take part." and "You need to agree to take part." each under what it refuses, the field and boxes outlined in red, and what was typed or ticked kept. `/hub/` still comes back to this page. With JavaScript the page neither reloads nor moves, and the focus stays on "Continue →"; without, the page comes back opened at the form, not at the top (fix-2).
 - With all three given, "Continue →" opens Before we begin at "Step 2 of 3". After finishing it, the hub greets you by the name given on the entry page, and "Your consent" at its foot shows "You agreed to version 3 of this text".
 - Withdraw there, then open `/hub/`: it goes to the consent page, not "About you", and `/about-you/` leads to the hub. A participant who agreed to version 2 before is asked again on the consent page too, never on "About you".
-- At about 375px: the field fills the width, each long label wraps beside its box, "What this means" wraps within the page, and "Continue →" sits on the right (sprint-3c-r3-fix-4; it filled the width before).
+- At about 375px: the field fills the width, each long label wraps beside its box, and "Continue →" sits on the right (sprint-3c-r3-fix-4; it filled the width before).
 
 ### sprint-3c-r3-fix-4: the onboarding wizard against v3 (rebuild the frontend; sign up as someone new; beside v3's onboarding, `Prototypes for reference/whatever-you-do-site-hackethon-artifact-v3/index.html#onboarding`)
 
@@ -439,6 +487,41 @@ The homepage (`/`):
 - `/credits/` lists "Photograph of grass, by Oliver Pacas on Unsplash, Unsplash License." under "Photographs", after the scripture notices (linked since sprint-3d-r1-fix-5).
 - Without a photo of its own from the pathway, a step is drawn over the stylesheet's photo for it (sprint-3c-r3-fix-8).
 - Phone width: the photo fills the panel without stretching, and the words stay readable.
+
+### 18 Dec: the hub's next step and the voices card once answers are in (ticket 131; five people added on Five trusted voices)
+
+- Once everyone with a link has answered, the Five trusted voices card's pill reads "3 answers received" (the number that answered), in lime, with "You can still invite more people." under the card's title. It read "All answers received".
+- With five people's answers in and a coach chosen (answered or not): the hub's next step is "Your gifts, seen together", ahead of "The shape of your life".
+- With five answers in and no coach chosen: the next step is "Walk with a coach".
+- With three or four answers in: as before, the next step is whatever else is open, and Section 2 is not pressed on anyone.
+
+### 18 Dec: rating screens end with two buttons (ticket 144; `migrate`, load the pathway again and rebuild the frontend first; someone new)
+
+- Before we begin, "Where are you coming from?": in place of "Continue →", a grey line, "Sharing these ratings with Whatever You Do is done anonymously and allows us to report on how effective the process is.", then "Save my answers privately" (outlined) and "Save my answers" (green), side by side on a wide screen. With a rating missing, either press is refused as "Continue →" was. Either leads on to the welcome.
+- Section 6, "Where are you now?": the same line and buttons in place of "Save my answers and seal my letter", with a line above them: "When you save your answers here, your letter will be sealed and no longer visible to you until the date you picked, when we'll email you that it's ready to open." Either press seals the letter.
+- "Your consent" after "Save my answers" on either screen: a paragraph "Sharing your ratings." and "Stop sharing my ratings". Pressing it removes both. After "Save my answers privately" on both, neither shows.
+- `/privacy/`, "Why we are allowed to use it": the second point says ratings are shared only by "Save my answers", without a name, and can be stopped from "Your consent".
+- With JavaScript off both buttons work, and Enter in a field presses "Save", never either of them.
+
+### 18 Dec: the starting and closing ratings side by side (ticket 56; load the pathway again and rebuild the frontend first; a participant with all six sections complete)
+
+- The finished hub has a link above "Email us your feedback": "If you're interested, have a look at how you answered the questions about calling at the beginning and end of this process". It opens "Where you were, and where you are now": a table of the five questions, each with its number "At the start" and "At the end", and "← Back to the hub".
+- Before everything is finished, the hub has no such link, and `/ratings/` leads back to the hub.
+- The faithful port has neither the link nor the page.
+
+### 18 Dec: the demo notice says how to find the demo shortcuts (ticket 142; rebuild the frontend first; `ANVILLE_DEMO_NOTICE` set)
+
+- The hub: the notice ends "Hold Alt (Option), or press here, for demo shortcuts.", "press here" underlined. Pressing it shows "Open a section (demo only)" under "Welcome", with the focus in its list. Tab reaches "press here" and Enter presses it. On a phone or tablet it is the way in.
+- The same sentence ends the thin "Demo" strip on a participant's sort and on the sort of someone rating a participant, and its press shows "Load a demo profile (demo only)".
+- On a page with nothing to reveal (a section's page, the homepage, sign-up), the notice is as it was. With JavaScript off the sentence never shows.
+
+### 18 Dec: the hub once everything is finished (ticket 137; load the pathway again and rebuild the frontend first; a participant with all six sections complete and a letter sealed; wide screen and about 375px)
+
+- In place of "Nothing is waiting for you right now.": "You've finished working through Whatever You Do.", then "Well done for putting in the effort, we hope this was helpful to you!", "Your letter to your future self opens on [its day]. We'll email you that day to say it's ready.", the two paragraphs of what we hope comes next, an underlined "Email us your feedback", and a green "Share Whatever You Do". With no letter sealed, or once it has opened, the letter's sentence is not shown.
+- "Email us your feedback" opens an email to the feedback address (`email.feedback` in the environment's values, or else the address the site's email comes from) with the subject "Feedback on Whatever You Do".
+- "Share Whatever You Do" opens three ways under it, with JavaScript off too: "Share by email", which opens an email with no recipient, the subject "Whatever You Do: a course on discerning your calling" and the invitation as its body; the homepage's address with "Copy link"; and the invitation with "Copy invitation". Each Copy button reads "Copied" once pressed. Nothing names the participant.
+- At about 375px nothing runs off the side: each Copy button sits under its field.
+- A participant with a section still to do sees their next step as before, and one whose open sections are all done but who has locked ones left still sees "Nothing is waiting for you right now."
 
 ## Back to the hub and Section 1 (ticket 41b)
 
@@ -509,6 +592,13 @@ The homepage (`/`):
 - Without JavaScript: saving from the verdict card comes back to the coach page showing "You've chosen Sam" and the link, and the page's top button leads to the hub.
 - Phone width: the verdict card's tick and its two buttons fit the card, and "You've chosen Sam"'s three buttons wrap within it.
 
+### 18 Dec: a few "not sure" answers are a second thought (ticket 132; load the pathway again first; Whatever You Do, on Walk with a coach)
+
+- Answer "Not sure" to three questions other than the first, and Yes to the rest: the amber card, headed "This may be worth a second thought", lists the three with why each matters, then "The answers above indicate it's worth thinking about whether this person is a suitable potential coach for you.", then "Choose [name] anyway" and "Think about someone else". "Choose [name] anyway" leads to "[name] sounds like the right person" without "You've said yes to all six".
+- One No to a question that isn't critical (knows you, wisdom, time), with up to two "Not sure": the same amber card.
+- "Not sure" to the first question, on their faith, with Yes to the rest: the red "Try someone else", with no way to choose them. The same for four "Not sure" answers, for two Nos, and for a No to the faith, hopes or asking-questions question.
+- The faithful port is as it was: three answers that aren't Yes give "Try someone else", and its amber card reads "Worth a second thought" with "I'm still confident — ask [name]".
+
 ## The coach's link (ticket 13c)
 
 - Saving Sam (ticket 51b) leads straight to "You've chosen Sam", saying the next step is to ask them properly, with the link shown once beneath, "Copy", "Waiting for Sam to answer. The link works until …", then the row "Make a new link", "Choose someone else", "Remove" and, beneath it, "Lost the link? Make a new one; the old one stops working." (no "Revoke link"), without reloading the page; the link box has focus. "Copy" says "Copied". A reload shows no link, only the status. After "Choose someone else" and saving, the button reads "Get a link for Sam", which shows a new link the same way.
@@ -532,6 +622,12 @@ The homepage (`/`):
 - Kept until a coach is chosen (fix-11, replacing fix-9's "told once"): reload the coach page and the hub several times: the coach page says the same each time, and the hub's Walk with a coach card's tag stays "Withdrawn", with "Choose your coach", and no line about Section 4 (ticket 95). With nothing else open, the next step says "Your coach has withdrawn" and "They've withdrawn their agreement, so they're no longer your coach. Choose someone else to walk with you. Section 4 opens once your new coach accepts." Other pages' sidebars show "Withdrawn" too. Press "Choose someone else": the checklist's start; leave without saving, and the coach page still says the coach has withdrawn. Choose Jo and save: "You've chosen Jo", the tag "Link issued"; press "Remove": the checklist's start, the tag "Not started", nothing said of a withdrawal.
 - With Section 4 already open when Sam withdraws, it stays open on the hub, in the sidebar and at its address, and after another coach is chosen. On the comparison, the coach card says nothing of Sam.
 - Phone width: the withdrawal page's button fills the card's width, and its text wraps within it; the coach page's amber card and its two buttons wrap within it.
+
+### 18 Dec: the way on after choosing a coach, and the coach's way to the homepage (tickets 133 and 134; rebuild the frontend first; wide screen and about 375px)
+
+- Walk with a coach, with a coach just saved: under the button row and "Lost the link? …", the card says "Once you've sent [name] the link, that's all for now. [name]'s answer will show here and on the hub, and you can carry on from there while you wait.", then a green "Back to the hub →" on a line of its own, which leads to the hub. The button row is still "Make a new link", "Choose someone else" and "Remove" alone. It shows whether or not "Copy" was pressed, and with JavaScript off.
+- Once the coach accepts or declines, the sentence and its button are gone; the page's top "← Back to the hub" is as it was.
+- The coach's link, in a private window: under the opening paragraph and above "What you'd be agreeing to", a quiet underlined "Find out more about Whatever You Do (opens in a new tab)". It opens the homepage in a new tab and the coach's page stays open. After "Accept →" it sits under the page's message, just above "Withdraw my data"; after declining, under "That's a good answer".
 
 ## The coach sees the results and comparison (ticket 27)
 
@@ -640,6 +736,16 @@ Changed by ticket 106 (above, under the hub's layout): Section 2 also waits for 
 - Phone width: the title and button wrap within the card, and the chip stays a small pill the width of its words.
 - On the faithful port (load `pathways/whatever-you-do-faithful-port.json`): there is no such card.
 
+### 18 Dec: sections go by name away from the hub (ticket 136; load the pathway again first)
+
+In every check in this document, read "I've finished Section N" as "I've finished this section", and "Download Workbook N (PDF)" as "Download Workbook N: [its section's title] (PDF)".
+
+- Each of Sections 1 to 6: the finish button, or Section 1's link on from its results, reads "I've finished this section".
+- Sections 2 to 5: the workbook's button reads "Download Workbook 1: Your gifts, seen together (PDF) (opens in a new tab)", "Download Workbook 2: The shape of your life…", "Download Workbook 3: Putting your calling into words…" and "Download Workbook 4: Growth plan…". No page shows a workbook's number beside a different section number.
+- Section 4, above its finish button: "When you've finished Workbook 3, come back here to say so, and Growth plan opens." Section 5: "…Workbook 4, come back here to say so, and A letter to your future self opens."
+- The welcome at the end of Before we begin: "You're all set. How you've been designed starts with the strengths evaluation, which takes about 7 minutes."
+- The hub and "Your pathway" still number the sections 01 to 06, and their lock notes and waiting lines still say "Section N".
+
 ## Sections 3–5 on paper (after Section 1, with a coach's link and three people's links made)
 
 - The hub lists Section 1, the Strengths evaluation within it, "Your gifts, seen together", "The shape of your life", "Putting your calling into words", "Growth plan" and the letter, and no "The Workbook".
@@ -676,7 +782,7 @@ Changed by ticket 106 (above, under the hub's layout): Section 2 also waits for 
 - "Photograph of a woman in a summer dress looking out over a field of wheat, by Hannah Skelly on Unsplash, Unsplash License.": the orange dress in the wheat, behind the hub's next step while Section 2 is next. No line names Klara Kulikova, and none describes a woman in a floral dress: that photo is shown nowhere now.
 - "Photograph of a violinist and a bass guitarist playing in a field of wheat: “A rock band in Iran - Mortaz Band - Canon Photography- Mostafa Meraji 07” by Mostafameraji on Wikimedia Commons, CC BY-SA 4.0.": the title and "Wikimedia Commons" open the photo's page on Commons, "Mostafameraji" his Commons user page and "CC BY-SA 4.0" the licence's deed.
 - Load the faithful port, or turn *Whatever You Do*'s `show_courtesy_credits` off and load it again: `/credits/` still lists the violinist and bass guitarist line, under "Video and photographs on the site", and no other photo or the video.
-- Someone new, through the wizard: the ratings page, "Where are you coming from?", shows the violinist and the bass guitarist in the wheat, filling the panel with no bare strip, the verse readable on it. At about 375px the photo is a strip above the form: say if its crop (the middle of the photo) cuts the players badly. The other pages' photos are unchanged: the figure facing the sun, the grass, and the notebook on the welcome.
+- Someone new, through the wizard: the ratings page, "Where are you coming from?", shows the violinist and the bass guitarist in the wheat, filling the panel with no bare strip, the verse readable on it. At about 375px the photo is a strip above the form, its crop about the players' faces since 1 Dec (the middle of the photo before, which cut them off). The other pages' photos are unchanged: the figure facing the sun, the grass, and the notebook on the welcome.
 
 ## The privacy page (`/privacy/`)
 
@@ -689,6 +795,34 @@ Changed by ticket 106 (above, under the hub's layout): Section 2 also waits for 
 - Read it against the app: each sentence should still be true. A change to what is kept or who sees it changes this page too.
 - The ICO link opens ico.org.uk's complaint page.
 - At about 375px, it reads in order, the lists indented, nothing cut off or scrolling sideways.
+
+### 18 Dec: data is removed twelve months after finishing (ticket 145; `migrate` first; a finished participant at an address you can read)
+
+- "Your consent": a part "How long we keep it." saying 12 months after finishing, the email a month before, and, for someone who has finished, "You finished on [day], so yours is due to be deleted on [a year later]." with "Keep my data". Press it: "You chose on [today] to keep yours…" and "Stop keeping my data".
+- To see the notice: set the response's completion dates 11 months and a day back in `manage.py shell`, then `python manage.py remove_old_data`: "Sent 1 removal notice; removed 0." The email's subject is "Your Whatever You Do account will be removed on [day]", and it says what goes, how to keep it, with a sign-in link to "Your consent". Run it again: "Sent 0 removal notices; removed 0."
+- To see the removal: set the completion dates 13 months back and the account's `removal_notice_sent_at` 31 days back, then run it: "…removed 1." The account, its response and its people are gone from the admin.
+- With "Keep my data" chosen, neither the notice nor the removal happens. A participant at an example address is never told and never removed. A participant part-way is left alone.
+- `/privacy/`, "How long it is kept": the rule, the letter's exception, and one placeholder for what is still undecided.
+
+### 18 Dec: the waitlist opens unticked, and the sign-up tick covers emails (ticket 139; rebuild the frontend first)
+
+- In every earlier check of "Join the waitlist" and "Contact us": the form opens with nothing ticked. The focus is on that link's own box ("Put my church on the waitlist" or "Get in touch with me"), shown by its focus ring, and Space ticks it. "What best describes you?" shows only once the waitlist's box is ticked. The same from the thanks, and with JavaScript blocked.
+- With the form already filled in part, press "Join the waitlist" again: what was typed and ticked is as it was, and the focus is on the waitlist's box.
+- "About you": the tick reads "I agree to Whatever You Do storing my answers, including personal things I choose to share, such as my faith or my health, and emailing me about my account and my journey, as set out in the privacy notice."
+- "Your consent": a new part, "What we email you", above "Who sees what".
+- `/privacy/`, "Why we are allowed to use it": emails rest on consent "given when you agree at sign-up", and "Stay in touch" says "nothing is ticked for you."
+
+### 18 Dec: what is kept from Google, and the bases as answered (ticket 139; `migrate` first)
+
+- Sign up with Google, with a Google account that has a name and a picture: "About you" offers the Google first name, which can be changed. In the admin, the account's social account holds only `sub`, `email` and `email_verified`. Sign out and in again with Google: still only those.
+- `/privacy/`, "If you take the journey": Google "tells us who you are there, your email address and your name", the first name is used once, and the picture and Google's copy of the name are not kept.
+- `/privacy/`, "Why we are allowed to use it": the account's point now includes being 18 or over and the record of what was agreed; a point on emails says they are sent by consent, on asking; what a rater sends rests on their consent "and yours: by inviting someone to rate you…"; "Stay in touch" says nothing is ticked for you unless you pressed a link that says what it is for.
+
+### 18 Dec: the privacy page's legal bases, suppliers and rights (ticket 139)
+
+- `/privacy/` has three new parts, in this order after "What we send by email": "Why we are allowed to use it", a list of nine uses each with what allows it, the unconfirmed ones marked "to be confirmed with our adviser" as the page's other placeholders are; "Who else handles it", naming Hetzner and Mailjet, a placeholder for the mailing tool, Google apart from them, and "Outside the UK"; and, after "How to withdraw", "Your rights", a list of five with how to use them.
+- The first of the nine says "This notice and the text you agree to are version 4."
+- The page still opens with "Draft wording", and the controller, the registration number and how long things are kept are still marked "To be confirmed".
 
 ## The sort
 
@@ -961,6 +1095,20 @@ Rebuild the frontend, `migrate` and load *Whatever You Do* again; then a partici
 - Someone who sent with every card in "Haven't seen this" before the change: after `migrate`, their own link shows the new thanks, with no "Withdraw my answers", and their participant's warning counts them as replied.
 - Last, Hana's link expired (in `python manage.py shell`: `from django.utils import timezone; from engine.models import Invitation; Invitation.objects.filter(contact__name="Hana").update(expires_at=timezone.now())`): her own link shows **"This link does not work"**, as for someone who never sent, not "This link has expired" with "withdraw my data" in it. Ada's "· 1 couldn’t answer" stays (code review of 23 Nov).
 - Phone width: the sentence and "Send that I couldn’t answer →" fit the card, and the hub card's Answered line fits, with no sideways scroll.
+
+### 18 Dec: the observer's way to the homepage (ticket 134; rebuild the frontend first)
+
+- After sending, under "Thank you" and above "Withdraw my answers": "Find out more about Whatever You Do (opens in a new tab)", quiet and underlined, opening the homepage in a new tab. The same line shows under the thanks for someone who sent that they couldn't answer. It does not show while the sort is still to do, nor on "You've been invited".
+
+### 18 Dec: the first pages someone asked to rate a participant sees (ticket 135; `migrate`, load the pathway again and rebuild the frontend first; a person added at an address you can read, not at an example domain; wide screen and about 375px)
+
+- Their link, in a private window: "You've been invited", then, in the page's own text and no longer in a green box, what is asked, with the bucket names in italics ("from *Definitely not Ed* to *Real strength*") and no "nothing to adjust afterwards"; then a second paragraph beginning "This feedback is confidential…", with "privacy policy" a link that opens the privacy page in a new tab, and ending "More details"; then "I'm answering for Ed →".
+- "More details" opens a pop-up over the page, "What happens to your answers", with what is kept, what Ed sees, and how to withdraw, and "Close". Escape closes it too. With JavaScript blocked, "More details" shows the same words in place under the button.
+- After "I'm answering for Ed →": no "Bookmark this link" box above the sort. Under the sort, a quiet line: "Need to come back later? This link will open this page up again. Copy it, or have it emailed to you. It is yours alone, and is also where you can withdraw your answers." "This link" is the page's own address; "Copy it" reads "Copied" once pressed.
+- "have it emailed to you" opens a pop-up, "Email me my link", which says it goes to the address Ed gave for you and shows no address. "Email it to me" changes the pop-up to "Check your email" without the page reloading: cards already placed are still placed. The email arrives at that address with the link, which opens the page again. Press it again at once (reopen the page first): the same words, and no second email for ten minutes.
+- For a person with no address, or one at an example domain, the line ends "…Copy it." with no offer to email.
+- After sending: the "Bookmark this link, it's yours" box is above "Thank you", as before, with "Withdraw my answers" below.
+- The faithful port's landing page is as it was: its notice whole, in the green box.
 
 ## Answer collection freezes (after `migrate`; three observers answered, at least one more person invited)
 

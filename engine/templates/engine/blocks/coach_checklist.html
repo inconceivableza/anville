@@ -130,6 +130,12 @@
       {# ✨ While waiting only: after an answer a new link takes that answer with it, so it isn't offered as a fix. #}
       {% if checklist.link.answer == "waiting" %}
         <p class="invitation-status">Lost the link? Make a new one; the old one stops working.</p>
+        {% comment %}
+          ✨ The way on (ticket 133): with the link sent there is nothing more to do here, and it wasn't clear that the
+          hub is where to go. Its own line under the row, which stays the link's own buttons (fix-13). A plain link,
+          outside no form's press, so it works without JavaScript and whether or not the link was copied.
+        {% endcomment %}
+        <p class="coach-way-on">Once you've sent {{ checklist.coach.name }} the link, that's all for now. {{ checklist.coach.name }}'s answer will show here and on the hub, and you can carry on from there while you wait. <a class="pill" href="{% url 'hub' %}">Back to the hub →</a></p>
       {% endif %}
     </div>
 
@@ -151,14 +157,25 @@
   {% elif checklist.screen == "confirm" %}
     <input type="hidden" name="name" value="{{ checklist.name }}">
     {% include "engine/blocks/coach_checklist_answers.html" %}
+    {% comment %}
+      ✨ The second thought, which the participant may go past. A checklist may word it itself (ticket 132, as
+      Whatever You Do does): its heading, its sentence in place of the engine's two, and its buttons, each naming the
+      candidate where it says {name} (`checklist.second_thought`). Where it words none, the prototype's stand.
+    {% endcomment %}
     <div class="coach-outcome coach-check">
-      <h2>Worth a second thought</h2>
-      <p>Most of this looks right, but {% if checklist.flags|length == 1 %}one thing{% else %}a couple of things{% endif %} gave you pause. That hesitation is usually worth listening to.</p>
-      {% include "engine/blocks/coach_checklist_flags.html" %}
-      <p>None of this rules {{ checklist.name }} out. When {{ checklist.name }} opens their link, they'll be asked to agree to the same {{ checklist.count }} things you've just answered, including asking questions rather than handing out answers.</p>
+      <h2>{{ checklist.second_thought.heading|default:"Worth a second thought" }}</h2>
+      {% if checklist.second_thought.body %}
+        {# ✨ The answers first, as the authored sentence speaks of "the answers above". #}
+        {% include "engine/blocks/coach_checklist_flags.html" %}
+        {{ checklist.second_thought.body|linebreaks }}
+      {% else %}
+        <p>Most of this looks right, but {% if checklist.flags|length == 1 %}one thing{% else %}a couple of things{% endif %} gave you pause. That hesitation is usually worth listening to.</p>
+        {% include "engine/blocks/coach_checklist_flags.html" %}
+        <p>None of this rules {{ checklist.name }} out. When {{ checklist.name }} opens their link, they'll be asked to agree to the same {{ checklist.count }} things you've just answered, including asking questions rather than handing out answers.</p>
+      {% endif %}
       <div class="coach-buttons">
-        <button type="submit" name="step" value="confident" class="pill coach-warn">I’m still confident — ask {{ checklist.name }}</button>
-        <button type="submit" name="step" value="restart" class="pill ghost">Think about someone else</button>
+        <button type="submit" name="step" value="confident" class="pill coach-warn">{% if checklist.second_thought.go %}{{ checklist.second_thought.go }}{% else %}I’m still confident — ask {{ checklist.name }}{% endif %}</button>
+        <button type="submit" name="step" value="restart" class="pill ghost">{{ checklist.second_thought.back|default:"Think about someone else" }}</button>
       </div>
     </div>
 

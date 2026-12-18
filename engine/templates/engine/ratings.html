@@ -1,0 +1,27 @@
+{# Copyright (C) New Community Church SE London 2026. #}
+{# For licensing information see ../../../LICENSE.md #}
+{% extends "engine/participant.html" %}
+{% comment %}
+  ✨ The starting ratings beside the closing ones (ticket 56), from the finished hub's link: a row for each question
+  asked at both ends, in the pathway's words. A table, as it is one: each row a question, each column a time.
+{% endcomment %}
+{% block head_title %}{{ said.heading }}{% endblock head_title %}
+{% block content %}
+  {% include "engine/back_button.html" with back=None %}
+  <div class="section-header">
+    <h1>{{ said.heading }}</h1>
+    {% if said.intro %}<p>{{ said.intro }}</p>{% endif %}
+  </div>
+  <div class="question-card">
+    <table class="ratings-pairs">
+      <thead>
+        <tr><th scope="col"><span class="sr">Question</span></th><th scope="col">{{ said.start }}</th><th scope="col">{{ said.end }}</th></tr>
+      </thead>
+      <tbody>
+        {% for pair in pairs %}
+          <tr><th scope="row">{{ pair.prompt }}</th><td>{{ pair.start }}</td><td>{{ pair.end }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock content %}

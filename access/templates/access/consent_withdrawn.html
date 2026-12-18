@@ -1,0 +1,14 @@
+{# Copyright (C) New Community Church SE London 2026. #}
+{# For licensing information see ../../../LICENSE.md #}
+{% extends "allauth/layouts/base.html" %}
+{# ✨ After a withdrawal (ticket 140): the account is gone and nobody is signed in, so the only way on is the homepage. #}
+{% block head_title %}Your account has been deleted{% endblock head_title %}
+
+{% block content %}
+  <h1>Your account has been deleted</h1>
+  <p>
+    You have withdrawn your consent, and we have deleted your account and everything in it. Thank you for the time you
+    gave to this.
+  </p>
+  <a class="pill ghost full" href="{% url 'home' %}">Go to the homepage</a>
+{% endblock content %}

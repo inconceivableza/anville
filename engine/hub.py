@@ -19,9 +19,11 @@ from engine.document.gates import (
     clause_message,
     clause_passes,
     clauses_of,
+    coach_answer,
     comparison_viewed,
     gate_passes,
     has_content,
+    observers_count_key,
     opened_key,
     unmet,
     unmet_clauses,
@@ -189,7 +191,8 @@ def _called(numbered):
 
 
 class OutlineEntry(NamedTuple):
-    """✨ One section as the hub and the sidebar list it, with the parts of it listed under it (ticket 41b)."""
+    """✨ One section as the hub and the sidebar list it, with the parts of it the sidebar lists under it (ticket 41b;
+    the hub listed them too until 1 Dec)."""
 
     section: SectionState
     parts: tuple
@@ -232,7 +235,7 @@ class Hub(NamedTuple):
     waiting_on_answers: SectionState | None = None
 
     def outline(self):
-        """✨ The sections as the hub and the sidebar list them, as `OutlineEntry`s, each with the parts listed under it.
+        """✨ The sections as the hub and the sidebar list them, as `OutlineEntry`s, each with its parts.
         A part of a section outside the track is listed on its own. A side card is not listed: it is drawn beside the
         list (ticket 49a)."""
         listed = {state.id for state in self.sections if state.part_of is None}
@@ -281,7 +284,8 @@ COMMONS_PAGE = (
 
 # ✨ The wizard's photos, one for each step in order: in *Whatever You Do*, "About you", the reason, the ratings and the
 # welcome, the fifth for a longer wizard. Changing a step's photo is changing its line here, with the file in
-# `frontend/img`: the page and the credits page both read it. They are static files, so the entry page shows one before
+# `frontend/img`: the page and the credits page both read it. Its focal line, for where little of its height shows, is
+# in the stylesheet, by the file's name (`--focal-line`, 1 Dec). They are static files, so the entry page shows one before
 # consent, unlike the pathway's own photos. For now, the hackathon prototype's five (ticket 101) but for two
 # (sprint-3d-r1-fix-5): the ratings step's, a photo from Wikimedia Commons, under CC BY-SA 4.0, so its credit is
 # required and the file is as Commons gives it, unedited (the page may crop it for display); and the fifth, the homepage
@@ -714,7 +718,11 @@ def hub_for(sections, answers, completed, role="participant", moved_past=None, m
     waiting = {
         state.id
         for state, section in zip(states, listed)
-        if (state.status in (NOT_STARTED, IN_PROGRESS) and _waits_only_on_comparison(section, answers, blocks))
+        if (
+            state.status in (NOT_STARTED, IN_PROGRESS)
+            and _waits_only_on_comparison(section, answers, blocks)
+            and not _nobody_left_to_wait_for(answers, blocks)
+        )
         or (state.is_locked and _shut_only_by_answers(section, answers, completed, sections, moved_past))
     }
     next_step = next((state for state in open_states if state.id not in waiting), None)
@@ -769,6 +777,19 @@ def _waits_only_on_comparison(section, answers, blocks):
     if not clauses and not waiting_messages(section, answers):
         return False
     return all(waits_on_comparison(blocks.get(clause["block"], {}), answers) for clause in clauses)
+
+
+def _nobody_left_to_wait_for(answers, blocks):
+    """✨ Whether a section waiting on its comparison should be the next step all the same (ticket 131; the developer,
+    18 Dec): every row a contact list asks to be filled has an answer, so nobody more is expected and looking loses
+    nothing; and, where the pathway has a coach step, a coach has been asked, since asking one comes first. Until
+    both, the next step passes over it, so nobody is hurried into a look that freezes the answers (ADR 0019)."""
+    from engine.document.contacts import rows_to_fill  # ✨ here, as that module reads this one's statuses
+
+    lists = [block for block in blocks.values() if block["type"] == "contact_list"]
+    coaches = [block for block in blocks.values() if block["type"] == "coach_checklist"]
+    all_in = any(answers.get(observers_count_key(block["id"]), 0) >= rows_to_fill(block) for block in lists)
+    return all_in and all(coach_answer(answers, block["id"]) is not None for block in coaches)
 
 
 def _shut_only_by_answers(section, answers, completed, sections, moved_past):

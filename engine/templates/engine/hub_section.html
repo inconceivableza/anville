@@ -1,15 +1,13 @@
 {# Copyright (C) New Community Church SE London 2026. #}
 {# For licensing information see ../../../LICENSE.md #}
 {% load section_pages %}
-{# ✨ One section's entry on the hub, with any `parts` of it listed within it (ticket 41b). A part is given no parts. #}
-{# ✨ The `comparison` link in this section is listed after the part holding its sort (ticket 67b), or first where no part of it holds the sort (ticket 87). #}
+{# ✨ One section's entry on the hub. Its parts and its comparison, once rows within it, are listed in the sidebar alone, as each has its card on the section's page (1 Dec). #}
 {# ✨ A locked one's note is no line under it but the description of its "Locked" button (ticket 97), but for the one #}
 {# whose note `explains_lock` (`hub._explained`), what the participant waits on with nothing listed left to do: its #}
-{# note is a line under its title, above any parts (on a phone reaching under its pill), its "Locked" plain (18 Nov). #}
-{# ✨ A part that is all its section's work shows no pill of its own, its section's saying it (ticket 106). #}
+{# note is a line under its title (on a phone reaching under its pill), its "Locked" plain (18 Nov). #}
 {# ✨ An open row is one link (fix-6): its title's link is stretched over the row in CSS, with a small decorative arrow #}
 {# at its right. A locked row has neither, holding the "Locked" button, and an interactive element is never nested in a link. #}
-<li class="hub-section srow{% if section.part_of %} hub-part{% endif %}{% if section.is_locked %} locked{% endif %}{% if section.is_next %} up-next{% endif %}">
+<li class="hub-section srow{% if section.is_locked %} locked{% endif %}{% if section.is_next %} up-next{% endif %}">
   {% if section.number and not section.part_of %}<span class="srow-number">{{ section.number }}</span>{% endif %}
   <div class="srow-body">
     {% if section.is_locked %}
@@ -17,21 +15,9 @@
     {% else %}
       <h3><a class="hub-section-title" href="{% page_url section.id section.page %}">{{ section.title }}</a></h3>
     {% endif %}
-    {% if section.part_of %}<span class="row-kind">Activity</span>{% endif %}
     {% if section.estimate %}<p>{{ section.estimate }}</p>{% endif %}
     {% if section.explains_lock %}
       <p class="lock-reason" id="lock-note-{{ section.id }}">{{ section.lock_note }}</p>
-    {% endif %}
-    {% if parts or comparison.section == section.id %}
-      <ol class="hub-parts">
-        {% if comparison.section == section.id and not comparison.after %}{% include "engine/hub_comparison.html" with holder=section %}{% endif %}
-        {% for part in parts %}
-          {% include "engine/hub_section.html" with section=part parts=None %}
-          {% if comparison.section == section.id and comparison.after == part.id %}
-            {% include "engine/hub_comparison.html" with holder=section %}
-          {% endif %}
-        {% endfor %}
-      </ol>
     {% endif %}
   </div>
   {% if section.shows_status %}

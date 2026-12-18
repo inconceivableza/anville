@@ -16,7 +16,7 @@ from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import timezone
 
-from access.consent import withdrawn_participants
+from access.consent import paused_participants
 from engine.document.blocks import blocks_of, section_of
 from engine.document.letter import ready_email
 from engine.models import SealedLetter
@@ -36,7 +36,7 @@ def send_ready_letters():
     fails, so the next run tries again. Addresses at reserved example domains are passed over."""
     today = timezone.localdate()
     due = (
-        SealedLetter.objects.exclude(response__participant__in=withdrawn_participants())
+        SealedLetter.objects.exclude(response__participant__in=paused_participants())
         .select_related("response__participant", "response__version")
         .filter(ready_email_sent_at__isnull=True, opens_on__lte=today)
         .filter(Q(opens_on=today) | Q(opened_at__isnull=True))

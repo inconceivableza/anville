@@ -47,3 +47,5 @@ numbers, which the minimum alone no longer decides.
 is stored and can withdraw, but counts toward no minimum, whether for the press, the warning or the unfreeze, and is
 left out of the averages and the spread (ADR 0005, amended the same day). The spec's Sprint 3d section has both, under
 No page before the comparison and Haven't seen this.
+
+Note, 1 Dec: the hub no longer has a row for the comparison, so the sidebar's entry and the Five trusted voices card are what lead to the comparison's card while a press would freeze. Nothing else here changes.

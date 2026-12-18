@@ -538,3 +538,229 @@ Section 2 stays "Locked" until at least three of the people invited have answere
 - Once it is: "Opens once enough of the people you invited have answered." becomes **"Opens once at least 3 people you invite in *Five trusted voices* have answered."**
 - A participant who started before this change keeps the earlier wording.
 - When there is nothing else in the list to do, the hub now shows this note as a line in italics under Section 2's title, not only when "Locked" is pressed or the pointer rests on it. The same goes for whichever locked section is being waited on, such as Section 4 while the coach hasn't yet accepted. No words change for this.
+
+### Go further, the waitlist's question and the sign-up page (1 December)
+
+- **For churches:** "Most church members spend **95%** of their week outside the church building." becomes "Most church members spend **at least 95%** of their week outside the church building." (Only the figure is in bold on the page.)
+- **A new "Go further" panel** on the homepage, after "Stay in touch", in your words: "One-to-one spiritual direction" and its three paragraphs on the left, and "What to expect" with its four points on the right, above the button **"Enquire about spiritual direction"**. On a phone, one is above the other. The button opens an email in the visitor's own email program, to Mikegarf@hotmail.com, with the subject **"Referral from Whatever you Do"**. The site doesn't send the email or keep anything from it.
+- **"Stay in touch":** ticking "Put my church on the waitlist" now shows a question under it, **"What best describes you?"**, with **"A member"**, **"A group or ministry leader"** and **"A senior leader"** to choose from. Unticking the box hides it.
+  - Anyone joining the waitlist has to choose one. If they haven't, it says beside the button **"Choose what best describes you."** Nobody else is asked.
+  - The answer is in the admin's list, which can be filtered by it, and in the last column of the copied-out list ("Role"). It is empty for anyone who joined the waitlist before this change. If they sign up for the waitlist again, their answer is added. An answer already given is never replaced.
+- **The privacy page**, under "If you leave your email address on the homepage":
+  - New, after what we keep: **"If you put your church on the waitlist, we also keep which best describes you: a member, a group or ministry leader, or a senior leader."**
+  - "Your church on the waitlist: we email you about next steps for your church." becomes **"Your church on the waitlist: we email you about next steps for your church, and use what best describes you only for this."**
+  - New, after "we add anything new you tick and keep what you ticked before.": **"If you have already told us what best describes you, we keep your first answer."**
+- **The sign-up page**, when the email address can't be used, such as one with "/" in place of ".": **"We can't sign you up with this email address. It should look like name@example.org: after the @, use only letters, numbers, hyphens and at least one dot."** It shows above the email box and stays until the address is corrected, and nothing typed is lost. Before, most mistakes showed only the browser's own message, which soon goes and differs between browsers. An address the browser accepts but the site can't use, such as "sam@example", gets the same words once the form is sent, in place of "Enter a valid email address."; the passwords then need typing again, as after any other mistake the site finds.
+
+### Onboarding: "What this means" (1 December)
+
+- **"About you":** the "What this means" box under the consent tick goes, as it repeated the privacy notice, which the tick links to. The tick's words are unchanged, and nobody who has agreed is asked again. The same text stays on the "Your consent" page.
+- **If what's agreed to changes while someone has "About you" open**, it says **"What you're agreeing to has changed since you opened this page. Please read the privacy notice again."** ("privacy notice" is a link), in place of "The text has changed since you opened this page. Please read it again."
+- **For you to decide:** "What this means" also said four things the privacy page doesn't. Should any be added to it?
+  - **"Agreeing is up to you."** The privacy page doesn't say it's a choice.
+  - **What's kept if someone doesn't agree:** "nothing you write in the pathway is stored, only your account". The privacy page lists what an account holds, and says no answers are stored until you agree, but not that the account is all that's kept if you don't.
+  - **"You can agree later."**
+  - **A version number** ("Version 3 of this text."). The site records the version each person agreed to, but the privacy page doesn't show a version or a date.
+
+### Hub: Sections 1 and 2 (1 December)
+
+- The rows under Section 1 (**"Strengths evaluation"**, "Activity", "About 7 minutes") and Section 2 (**"How others see you"** and its status) go, so each section is one row, as the others are. No words are added.
+- **They're still reached from** Section 1's page ("Open the strengths evaluation →", then "View my results →"), Section 2's "How others see you" card, and "Your pathway", which still lists both. Before the evaluation, the hub's next step opens Section 1's page, which leads to it; after a retake, it opens the evaluation itself. The next step offers the comparison only when nothing else comes first, such as walking with a coach. From the hub's list, the evaluation, the results and the comparison each take one more click than before.
+- **The evaluation's "About 7 minutes"** no longer shows beside Section 1. The hub's next step, Section 1's page and the welcome still say it.
+
+### After choosing a coach, and a way to the homepage (18 December)
+
+From your feedback of 24–26 November. These words are ours, for you to change.
+
+- **Walk with a coach, once a coach is chosen and until they answer:** a new line at the bottom of the card, **"Once you've sent [name] the link, that's all for now. [name]'s answer will show here and on the hub, and you can carry on from there while you wait."**, with a green button under it, **"Back to the hub →"**. The button at the top of the page is unchanged. Once the coach accepts or declines, the line and its button go.
+- **For someone asked to be a coach:** a new link, **"Find out more about Whatever You Do (opens in a new tab)"**, to the homepage. Before they answer it is under the opening paragraph, above "What you'd be agreeing to"; afterwards it is under the page's message.
+- **For someone asked to rate a participant:** the same link under "Thank you", once they have sent their evaluation or sent that they couldn't answer. It isn't shown before then, so nothing leads them away from answering.
+- Both links open in a new tab, so the person's own link stays open.
+
+### The waitlist's two new questions, and the enquiry's opening words (18 December)
+
+From your feedback of 24–26 November and your answers of 18 December.
+
+- **"Stay in touch", with "Put my church on the waitlist" ticked:** two new things to fill in under "What best describes you?", neither required:
+  - **"Your church's website (optional)"**, a box to type in.
+  - **"About how many people come on a Sunday? (optional)"**, a list to choose from: **"Fewer than 50"**, **"50 to 99"**, **"100 to 249"**, **"250 to 499"** and **"500 or more"**. Until one is chosen it reads **"Choose…"**. The bands are ours: say if you would like others.
+  - Both are in the admin's list and in two new last columns of the copied-out list, **"Church website"** and **"Sunday attendance"**. As with what best describes you, a first answer is never replaced if the same address signs up again.
+- **The privacy page**, under "If you leave your email address on the homepage":
+  - After "…a member, a group or ministry leader, or a senior leader": **"; and, if you choose to give them, your church's website and about how many people come on a Sunday."**
+  - "…and use what best describes you only for this." becomes **"…and use what best describes you, and what you tell us about your church, only for this."**
+  - "If you have already told us what best describes you, we keep your first answer." becomes **"If you have already told us what best describes you, or your church's website or size, we keep your first answer."**
+- **"Enquire about spiritual direction"** still opens an email in the visitor's own email program with the subject "Referral from Whatever you Do". It now opens with words for them to complete: **"Hi Mike,"** then **"I found you through Whatever You Do. My name is … I'm asking about spiritual direction because …"**. The site still sends and keeps nothing.
+- **The spiritual director's email address is no longer written into the homepage**, where a program collecting addresses could read it. The button leads to it by way of our own site instead; a visitor notices no difference. Please confirm with him that he is happy for enquiries to reach his own address this way before this goes live.
+
+### Pausing, and withdrawing consent, which now deletes (18 December)
+
+From legal advice: consent is the only reason we may hold what people have written, so once someone withdraws it, it must not be kept. Until now "Withdraw my consent" closed the journey and kept everything. That is now called a **pause**, and **withdrawing deletes everything, the account included, at once**. Everything below is a first draft of ours, for you and the adviser to change.
+
+- **Everyone is asked to agree again**, because what they agree to has changed (the consent text is version 4). Nobody real has an account yet.
+- **The consent text, "Your choice".** "You can withdraw at any time from "Your consent", linked at the foot of your hub." becomes a paragraph of its own: **"You can pause or withdraw at any time from "Your consent", linked at the foot of your hub. Pausing closes your pathway and keeps what you have written. Withdrawing deletes everything you have written, what other people sent about you, and your account, straight away. Copies may remain in our backups until those backups expire."**
+- **"Your consent", once someone has agreed.** The button "Withdraw my consent" becomes **"Pause my pathway"**. Under the buttons, in place of "Withdrawing closes the pathway until you agree again. … what happens to it when consent is withdrawn has not been decided yet.":
+  - **"Pausing closes your pathway until you resume it. Everything you have written is kept. Your coach and the people you asked to rate you can't use their links while it is paused. You can resume at any time from this page."** ("Pausing" in bold.)
+  - **"Withdrawing deletes everything you have written, what other people sent about you, and your account. It can't be undone."** ("Withdrawing" in bold.)
+  - A link, **"Withdraw my consent and delete my account"**. The two lines above it and the link show to everyone with an account, whether they have agreed, paused or not agreed.
+- **"Your consent", while paused.** In place of "You withdrew your consent on [date]." and the "I agree" and "I do not agree" buttons: **"You paused your pathway on [date]. Everything you have written is kept. Your coach and the people you asked to rate you can't use their links until you resume."** and one button, **"Resume my pathway"**. If the consent text has changed while they were paused: **"You paused your pathway on [date], and the text has changed since you agreed to version [n]. Please read it again."**, with "I agree" and "I do not agree".
+- **A new page, "Withdraw your consent"**, which the link leads to. Nothing is deleted by opening it.
+  - **"If you withdraw your consent, we delete all of this straight away:"** then a list: **"everything you have written or chosen in the journey, and your results"**; **"your letter to your future self, sealed or not"**; **"the names and email addresses of the people you asked to rate you, and everything they sent"**; **"your coach's name and their answer"**; **"your account: your name, your email address and your password"**.
+  - **"This can't be undone. You won't be able to sign in, and the links you gave your coach and the people you asked will stop working. To take the journey again you would sign up afresh and start from the beginning."** (The first sentence in bold.)
+  - **"Copies may remain in our backups until those backups expire. We don't use them for anything else. See our privacy notice."** ("privacy notice" is a link.)
+  - **"If you left your email address under "Stay in touch" on the homepage, that list is separate and is not deleted by this."**
+  - Only for someone whose journey isn't already paused: **"Not sure? You can pause instead. Pausing closes your pathway and keeps everything, and you can resume whenever you like."** (the first two sentences in bold) and a green button, **"Pause my pathway instead"**.
+  - A box to tick, **"I understand that this deletes my account and everything in it, and that it can't be undone."**, then the buttons **"Continue"** and **"Keep my account"**. Pressing "Continue" without the tick: **"Tick the box to say you understand."**
+- **A second new page, "Delete everything?"**, after "Continue": **"Type DELETE below to withdraw your consent and delete all your data."**, a box to type in, the button **"Withdraw my consent and delete all my data"** and a green **"Keep my account"**. With anything but DELETE, in capitals, typed: **"Type DELETE, in capitals, to go on. Nothing has been deleted."**
+- **Afterwards**, signed out: the heading **"Your account has been deleted"**, then **"You have withdrawn your consent, and we have deleted your account and everything in it. Thank you for the time you gave to this."** and a button, **"Go to the homepage"**.
+- **For someone whose account runs the service:** **"This account can sign in to run the service, so it can't be deleted from here. Ask another person who runs the service to remove it."** and **"Back to your consent"**.
+- **The privacy page.**
+  - Under "What is kept", "…and when you withdrew, if you did." becomes **"…and when you paused your journey, if you did."**
+  - Under "How long it is kept", added: **"What you withdraw is deleted at once, as below."**
+  - Under "How to withdraw", "If you take the journey" now reads: **"withdraw your consent at any time from "Your consent", linked at the foot of your hub. Withdrawing deletes, straight away, everything you have written or chosen and your results, your letter to your future self, the names and email addresses of the people you asked to rate you and everything they sent, your coach's name and their answer, and your account. It can't be undone, and the links you gave your coach and the people you asked stop working. You are told all this, and asked to confirm, before anything is deleted. Copies may remain in our backups until those backups expire; we don't use them for anything else."**
+  - A new point after it: **"If you would rather pause: "Your consent" also lets you pause your journey. Pausing closes it until you resume, and your coach and the people you asked to rate you can't use their links meanwhile. Everything you have written is kept, and a pause lasts until you end it."**
+- **For the people a participant asked:** nothing they read changes. Once a participant has withdrawn, their coach's link and the links of the people they asked say what a link that doesn't work says, naming nobody.
+- **For you to decide, with the adviser:** the words above; whether "pathway" or "journey" is the word on these pages (the consent page has said "pathway" since before the privacy page said "journey"); and whether we should keep any record that someone withdrew. Today nothing is kept.
+
+### Choosing a coach: "not sure" is gentler (18 December)
+
+From your feedback of 24–26 November and your answers of 18 December. Only Whatever You Do changes.
+
+- **What now gives "Try someone else"**, with no way to choose the person: a No to any of the three questions that matter most (their faith, holding their own hopes loosely, asking questions rather than handing out answers); **"Not sure" to the faith question**; two or more Nos; or four or more answers that aren't Yes.
+- **Everything else short of six Yeses** gives the amber card, which lets the participant go ahead: one No to one of the other three questions, or up to three "Not sure" answers (three used to give "Try someone else").
+- **The amber card's words.** The heading "Worth a second thought" becomes **"This may be worth a second thought"**. The answers that gave pause are listed first, each with why it matters, as before. Under them, in place of "Most of this looks right, but … gave you pause. That hesitation is usually worth listening to." and "None of this rules [name] out. …": **"The answers above indicate it's worth thinking about whether this person is a suitable potential coach for you."** The button "I'm still confident — ask [name]" becomes **"Choose [name] anyway"**; "Think about someone else" is unchanged.
+- "Try someone else" and its words are unchanged.
+
+### Sections by name, workbooks with a title (18 December)
+
+From your feedback of 24–26 November ("Workbook 3" above "I've finished Section 4") and your answers of 18 December. Away from the hub, no section is called by its number.
+
+- **Every finish button**, "I've finished Section 1" to "I've finished Section 6", becomes **"I've finished this section"**. This includes Section 1's link on from the strengths results and the letter's button.
+- **The workbook buttons** keep their number and gain their section's title:
+  - **"Download Workbook 1: Your gifts, seen together (PDF)"**
+  - **"Download Workbook 2: The shape of your life (PDF)"**
+  - **"Download Workbook 3: Putting your calling into words (PDF)"**
+  - **"Download Workbook 4: Growth plan (PDF)"**
+- **Above Section 4's finish button**, "…and Section 5 opens." becomes **"When you've finished Workbook 3, come back here to say so, and Growth plan opens."**
+- **Above Section 5's**, "…and Section 6, a letter to your future self, opens." becomes **"When you've finished Workbook 4, come back here to say so, and A letter to your future self opens."**
+- **The welcome at the end of Before we begin**, "You're all set. Section 1 starts with the strengths evaluation, which takes about 7 minutes." becomes **"You're all set. How you've been designed starts with the strengths evaluation, which takes about 7 minutes."**
+- **Unchanged:** the hub and "Your pathway" still number the sections, and the notes there about what a locked section waits on still say "Section 3" and so on.
+- **For you to look at:** "…and A letter to your future self opens." reads a little oddly with its capital A; "…and the last section, your letter to your future self, opens." may read better.
+
+### The hub once everything is finished (18 December)
+
+From your feedback of 24–26 November and your answers of 18 December. It shows once all six sections are complete, in place of "Nothing is waiting for you right now. You've completed everything that's open. Check back soon." (which still shows to someone with sections left that aren't open yet).
+
+- **Heading:** **"You've finished working through Whatever You Do."**
+- **Under it:** **"Well done for putting in the effort, we hope this was helpful to you!"**
+- **If their letter is sealed and hasn't opened yet:** **"Your letter to your future self opens on [date]. We'll email you that day to say it's ready."** (ours: you asked that it say the letter will be sent and when. The email says the letter is ready and never carries it, so this says "opens" rather than "sent".)
+- **Then:** **"We hope that this process and the conversations with your coach and other people in your community were rewarding and will continue in the future."** and **"Let us know if you have any feedback or suggestions on how Whatever You Do could improve!"**
+- **A link, "Email us your feedback"** (ours), which opens an email in their own email program with the subject **"Feedback on Whatever You Do"**. Until a feedback address is set for the site, it goes to the address the site's own emails come from, so someone needs to read that.
+- **A green button, "Share Whatever You Do"** (ours), which opens three ways to share. The site sends nothing itself, and nothing shared names the participant:
+  - **"Share by email"**: opens an email with nobody filled in, the subject **"Whatever You Do: a course on discerning your calling"** and the invitation below as its body.
+  - The homepage's address, with **"Copy link"**.
+  - The invitation, with **"Copy invitation"**: **"I've just finished Whatever You Do, a course on discerning what you're called to do, through your strengths, your story and the people who know you. I thought you might like it: [the homepage's address]"**. The invitation's words are ours: please rewrite them as you would say it.
+
+### What someone asked to rate a participant first sees (18 December)
+
+From your feedback of 24–26 November and your answers of 18 December. "Ed" stands for the participant's name.
+
+- **"You've been invited"** no longer opens with four paragraphs in a green box. It now has two, in the page's own text, above "I'm answering for Ed →":
+  - **"Ed has asked you to help them see their strengths as others see them. You'll sort short statements about Ed into buckets, from *Definitely not Ed* to *Real strength*, in two quick rounds. If a statement describes something you haven't seen, choose *Haven't seen this* rather than guessing: it isn't counted. If you don't feel you have enough experience of Ed to place any of them, then just choose *Haven't seen this* for all of them. It takes about 7 minutes."** (", with nothing to adjust afterwards" is gone, the bucket names are in italics, and the second-last sentence is yours.)
+  - **"This feedback is confidential but for the process to work Ed needs to see summaries of it. How it is handled, and how it is processed in terms of privacy law is described in detail in our privacy policy. In brief: Ed sees nothing until a few people have answered, then the average of everyone's answers and each person's answers without their name, and won't be told who answered what. If you change your mind and want to withdraw your answers, you can do so. More details"** ("privacy policy" opens the privacy page; "More details" opens a pop-up.)
+  - **One change from the words you gave us, for you to check:** you wrote "Ed will only see a summary of the average answers given by multiple people". Ed also sees each person's answers, without a name, so we wrote "the average of everyone's answers and each person's answers without their name". If you would rather Ed saw only the average, that is a change to what the comparison shows, not to these words.
+- **The pop-up, "What happens to your answers"**, holds everything the green box said about privacy, unchanged but for the italics, with one sentence moved into it from the first paragraph: **"If you choose *Haven't seen this* for every statement, we keep only that you couldn't answer, and Ed sees only how many people couldn't."** Its button is **"Close"**.
+- **On the next page, the box "Bookmark this link, it's yours" is no longer above the cards.** Under them is a quiet line: **"Need to come back later? This link will open this page up again. Copy it, or have it emailed to you. It is yours alone, and is also where you can withdraw your answers."** Once they have sent their answers the box is back, above "Thank you", as it is then how they would withdraw.
+- **"have it emailed to you"** opens a pop-up: heading **"Email me my link"**, then **"We'll send your link to the email address Ed gave us for you. We don't show that address here, and we use it for nothing else."**, and the buttons **"Email it to me"** and **"Close"**. Afterwards it reads **"Check your email"** and **"We've sent your link to the email address Ed gave us for you. It can take a few minutes to arrive. If it doesn't, check with Ed that they have the right address for you."**
+- **The email** (ours): subject **"Your link for answering about Ed"**; **"Hello [their name], You asked for the link to the page where you are answering about Ed. Here it is: [link] It is yours alone, and works until [date]. It opens the page again, on this device or another, and is also where you can withdraw your answers. If you didn't ask for this, you can ignore it."**
+- It isn't offered to someone Ed gave no address for, and it is sent at most once every ten minutes.
+
+### The privacy page: why we may use each thing, who handles it, and your rights (18 December)
+
+From the legal advice of 18 December. The page is still a draft, and this adds to it. Parts the adviser has not yet confirmed are marked on the page "to be confirmed with our adviser".
+
+- **A new section, "Why we are allowed to use it"**, saying for each use what the law calls its basis:
+  - What people write in the journey, and their results: their explicit consent. It also now says **"Agreeing is up to you. If you don't agree, nothing you write is stored and only your account is kept, and you can agree later."** and **"This notice and the text you agree to are version 4."** (the four things "What this means" used to say, which you asked to have here).
+  - Their account, the emails about it, and what Google sends if they sign in with Google: needed to give them the service (to be confirmed).
+  - That they said they are 18 or over: our legitimate interest in keeping the service to adults (to be confirmed).
+  - The record of what they agreed to: the law requires us to be able to show it (to be confirmed).
+  - The names and addresses of the people they ask, their coach's name, and the reminders: legitimate interests, with the right to object.
+  - What someone they asked sends about them: that person's consent (to be confirmed).
+  - That their coach accepted: the coach's explicit consent.
+  - "Stay in touch": consent, for each thing ticked.
+  - The people who run the service reaching what is stored: our legitimate interest in keeping it working (to be confirmed).
+- **"Who else handles it"** now names **Hetzner** (hosting and backups, in the European Union) and **Mailjet** (the emails the site sends itself), says **Google** handles sign-in under its own terms and not on our behalf, and keeps a marked gap for the mailing tool used for "Stay in touch", if there is one. A new paragraph, **"Outside the UK"**, says information kept in the European Union needs nothing further, as UK law treats it as adequately protected.
+- **A new section, "Your rights"**, in place of the one sentence "You can also ask the controller for a copy of what is kept about you, or to have it corrected or deleted.": a copy; correction or deletion; **restricting how it is used**; **having what you gave in a form you can take elsewhere**; and **objecting to any use that rests on our legitimate interests**; each by writing to the contact address. Then: **"Where a use rests on your consent you can withdraw it at any time, as above. That does not undo what was done before you withdrew. We answer within a month, and it costs nothing."**
+- **Still to come from you:** who the controller is and their contact address; the mailing tool, if any; confirmation from the Mailjet and Hetzner accounts of where they keep data and that their agreements are accepted; and how long things are kept.
+- **Later on 18 December, from your answers:** the marks "to be confirmed with our adviser" are gone from "Why we are allowed to use it"; each basis is stated as proposed, and the adviser is still to be asked. "Who else handles it" says Hetzner hosts the site **and its backups** in the European Union, and that Mailjet **"is also what the "Stay in touch" list is sent from. It keeps its data in the European Union."** Under "What we send by email", "copy the list into a mailing tool" becomes **"copy the list into Mailjet, our email service"**. One mark remains in that section: that each company has accepted a data processing agreement with us.
+
+### The demo notice says how to find the demo shortcuts (18 December)
+
+From your reply of 18 December. Demo site only.
+
+- On the hub, and on the strengths evaluation for a participant or someone rating them, the "Demo" notice now ends **"Hold Alt (Option), or press here, for demo shortcuts."** "press here" is a link: it shows the hidden "Open a section (demo only)", or on the evaluation "Load a demo profile (demo only)", as holding the key does. On a phone or tablet it is the way to them.
+- Pages with no demo shortcut keep the notice as it was.
+
+### The starting and closing ratings, side by side (18 December)
+
+From your reply of 18 December. Shown only once all six sections are complete, so the first answers can never influence the second.
+
+- **On the finished hub**, a new link in your words: **"If you're interested, have a look at how you answered the questions about calling at the beginning and end of this process"**.
+- **The page it opens** (ours): heading **"Where you were, and where you are now"**; under it **"The five questions you answered before you began, beside your answers at the end. 1 is "Strongly disagree" and 10 is "Strongly agree"."**; then a table of the five questions with two columns, **"At the start"** and **"At the end"**, each a number.
+
+### Rating screens end with two buttons (18 December)
+
+From the developer's instruction of 18 December. It is how a participant agrees, or not, to their ratings being used to report on how well the journey works.
+
+- **Before we begin, "Where are you coming from?"**: the button "Continue →" becomes a line and two buttons:
+  - **"Sharing these ratings with Whatever You Do is done anonymously and allows us to report on how effective the process is."**
+  - **"Save my answers privately"**, which keeps the ratings out of any report.
+  - **"Save my answers"**, which lets them be used, without the person's name, and counts as their consent to that.
+- **Section 6, "Where are you now?"**: the button "Save my answers and seal my letter" becomes the same line and two buttons, with a new line above them: **"When you save your answers here, your letter will be sealed and no longer visible to you until the date you picked, when we'll email you that it's ready to open."** You gave us "…until it is sent to you on the planned date"; the letter is never sent, it opens on its page and an email says so, so we worded it that way. Say if you would rather have yours.
+- **"Your consent"**, for someone who pressed "Save my answers": **"Sharing your ratings. You chose to share your ratings, without your name, so we can report on how well the journey works. You can stop that at any time."** and a button, **"Stop sharing my ratings"**.
+- **The privacy page**, in "Why we are allowed to use it", a new point: **"Your ratings at the start and at the end, to see how well the journey works: your consent, given by pressing "Save my answers" on those pages; "Save my answers privately" keeps them out. Where you share them, we use them without your name, with how long the journey took, how many of the people you asked answered, and whether a coach accepted. You can stop sharing at any time from "Your consent"."**
+- Nothing is reported or copied out yet: this only records each person's choice.
+
+### The hub once answers are in (18 December)
+
+From your feedback of 24–26 November and the answers of 18 December.
+
+- **The Five trusted voices card**, once everyone invited has answered: the pill "All answers received" becomes the number, such as **"3 answers received"**, and the card says **"You can still invite more people."**
+- **The hub's next step:**
+  - Until a coach has been asked, it is "Walk with a coach", as now.
+  - Once a coach has been asked and five people have answered, it is **"Your gifts, seen together"**, ahead of "The shape of your life".
+  - With three or four answers in, it is as before: whatever else is open comes first, since looking at the comparison stops any more answers being added.
+
+### The privacy page, as the bases were settled, and what is kept from Google (18 December, later)
+
+From the developer's answers in ticket 139. The adviser has still to confirm them.
+
+- **Signing in with Google:** we no longer keep Google's copy of the person's name or their profile picture. "If you take the journey" now reads: **"Google tells us who you are there, your email address and your name. We use your first name once, to start your account with it, which you can then change, and keep only who you are at Google and your address: not Google's copy of your name, and not your profile picture."**
+- **"Why we are allowed to use it":**
+  - **Your account** now covers three things that had points of their own or none: that you said you are 18 or over, the record of what you agreed to and when, and who you are at Google. All rest on giving you the service: **"without an account, and without being an adult, you can't take the journey."**
+  - A new point: **"The emails we send you about your account and your journey: your consent, given by asking for them: a password reset when you ask for one, and one email on the day you pick for your letter, saying it is ready."**
+  - **What someone you asked sends about you** now rests on two consents: theirs, **"and yours: by inviting someone to rate you, you consent to us keeping what they send about you and showing it to you as this notice describes. If they ask to have their own link emailed to them, that is sent by their consent too."**
+  - **"Stay in touch"** adds: **"nothing is ticked for you unless you pressed a link that says what it is for, such as "Join the waitlist"."**
+
+### The waitlist opens unticked, and agreeing at sign-up covers our emails (18 December, later still)
+
+From the developer's answers of 18 December.
+
+- **"Join the waitlist" and "Contact us"** used to open "Stay in touch" with their box already ticked. They now open it with **nothing ticked**, with that box highlighted, ready to be ticked. Each tick is a consent, so it has to be the person's own.
+- **"About you", the tick:** "…such as my faith or my health, as set out in the privacy notice." becomes **"…such as my faith or my health, and emailing me about my account and my journey, as set out in the privacy notice."**
+- **"Your consent"**, a new part above "Who sees what": **"What we email you. By agreeing, you also agree to us emailing you about your account and your journey: a link to reset your password when you ask for one, and one email on the day you pick for your letter to your future self, saying it is ready to open. We send nothing else to you unless you ask for it."**
+- **The privacy page:** the emails point now reads "your consent, **given when you agree at sign-up**", and the "Stay in touch" point says **"nothing is ticked for you."**
+
+### The privacy page names who is responsible (18 December)
+
+- **"Who we are":** the controller is now named, **New Community Church**, with its full name, postal address and contact email address still marked to be confirmed.
+- **"Who else handles it"**, a new first point: **"Inconceivable R and D builds and runs this service for New Community Church, under an agreement with it, and so are "the people who run this service" wherever this notice says that."**
+
+### How long we keep it (18 December)
+
+From the developer's rule of 18 December: a participant's data is removed 12 months after they finish, unless they choose to keep it, and they are emailed beforehand. All these words are ours, for you to change.
+
+- **"Your consent"**, a new part: **"How long we keep it. We keep what you have written for 12 months after you finish, then delete your account and everything in it. We email you a month before, so you can choose to keep it."** For someone who has finished, it goes on **"You finished on [date], so yours is due to be deleted on [date]."**, with a button **"Keep my data"**. Once they have pressed it: **"You chose on [date] to keep yours, so it stays until you say otherwise."** and **"Stop keeping my data"**.
+- **The consent text**, a new part: **"How long it is kept. For 12 months after you finish. Then your account and everything in it is deleted. We email you a month before, and you can choose to have it kept, from "Your consent"."**
+- **The email, a month before**: subject **"Your Whatever You Do account will be removed on [date]"**; **"Hello [name], You finished Whatever You Do on [date]. We keep what you wrote for 12 months after that, so on [date] we will delete your account and everything in it: your answers and results, your letter to your future self, what the people you asked sent about you, and your sign-in. If you would like us to keep it, sign in and choose "Keep my data" on "Your consent": [link] If you do nothing, it will be deleted on [date] and can't be recovered. You don't need to reply."**
+- **The privacy page, "How long it is kept"**: **"If you take the journey: for 12 months after you finish it. Then we delete your account and everything in it, as withdrawing does, below. We email you a month before, and you can choose "Keep my data" on "Your consent" to have it kept until you say otherwise. If you sealed a letter to open later than those 12 months, we keep everything until a month after the letter opens."** One part is still marked to be confirmed: an unfinished journey, the "Stay in touch" list, and backups.
+- **One thing we added:** a letter can be sealed for up to two years, so removing everything at 12 months would delete it before it opened. We hold the removal until a month after the letter opens. Say if you would rather the 12 months held regardless.

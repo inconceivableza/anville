@@ -81,6 +81,20 @@ def privacy_notice(document, name):
     return text_for(notice, "observer").replace("{name}", name)
 
 
+def invitation(document, name):
+    """✨ What opens an observer's landing page where the document words it apart from the notice (ticket 135), as
+    {"asked", "in_brief"}, naming the participant, or None for a document that gives the notice alone, which is then
+    shown whole as before. `in_brief` may be missing."""
+    told = document.get("observers", {})
+    if "invitation" not in told:
+        return None
+    return {
+        part: text_for(told[field], "observer").replace("{name}", name)
+        for part, field in (("asked", "invitation"), ("in_brief", "in_brief"))
+        if field in told
+    }
+
+
 def reminder_email(document, name, observer, until):
     """✨ The reminder email's wording, as {"subject", "body", "stop", "answer", "details"}, in the observer's wording, naming the participant
     as {name}, the observer as {observer} and the day their link stops working as {until} (ticket 43a). Each field the

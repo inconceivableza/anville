@@ -34,15 +34,11 @@
       <span>{{ form.consents.label }}</span>
     </label>
     {% for error in form.consents.errors %}<p class="first-page-refusal" role="alert">{{ error }}</p>{% endfor %}
-    <details class="first-page-details">
-      <summary>What this means</summary>
-      {% include "access/consent_text.html" %}
-      <p>Version {{ version }} of this text.</p>
-    </details>
   </div>
 
   {% if text_changed %}
-    <p class="consent-changed" role="alert">The text has changed since you opened this page. Please read it again.</p>
+    {# ✨ The page doesn't show the consent text (1 Dec), so this sends them to the notice its tick agrees to. #}
+    <p class="consent-changed" role="alert">What you’re agreeing to has changed since you opened this page. Please read the <a href="{% url 'privacy' %}">privacy notice</a> again.</p>
   {% endif %}
   <div class="way-on">
     <button type="submit" id="about-you-continue" class="pill full">Continue →</button>

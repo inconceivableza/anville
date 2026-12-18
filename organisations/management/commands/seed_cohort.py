@@ -6,7 +6,7 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.urls import reverse
 
-from access.consent import current_text_version, withdraw
+from access.consent import current_text_version, pause
 from access.models import Account, Consent
 from engine.document.blocks import (
     BLOCK_TYPES,
@@ -73,7 +73,7 @@ MEMBERS = [
     ("Kemi", FINISHED),
     ("Liam", FINISHED),
 ]
-# ✨ The one member who has withdrawn consent: part-way, so their progress would otherwise be worth showing.
+# ✨ The one member who has paused: part-way, so their progress would otherwise be worth showing.
 WITHDRAWN = "Femi"
 SEEDED_TEXT = "A seeded answer, written for a demonstration."
 
@@ -103,7 +103,7 @@ class Command(BaseCommand):
                 if stage.started:
                     _work_through(member, version, stage)
                 if name == WITHDRAWN:
-                    withdraw(member)
+                    pause(member)
 
         join_link = reverse("join", args=[cohort.join_token])
         self.stdout.write(

@@ -1,17 +1,21 @@
 {# Copyright (C) New Community Church SE London 2026. #}
 {# For licensing information see ../../../LICENSE.md #}
 {% comment %}
-  ✨ The consent text (ADR 0004), shown on the consent page and in "What this means" on the entry page (ADR 0021), so
-  both read the same. Owned by the engine, not the pathway: every pathway on this deployment is covered by it.
+  ✨ The consent text (ADR 0004), shown on the consent page. The entry page, where consent is first given, showed it
+  too, in "What this means", until 1 Dec: its tick agrees to the privacy notice, which says the same, so the two change
+  together (ADR 0021's note). Owned by the engine, not the pathway: every pathway on this deployment is covered by it.
 
   DRAFT. This wording was written with AI assistance for fake-data demos and has had no legal review. It must
   be rewritten before any real participant uses Anville (spec, "Legalities are parked"): it names no
-  controller and no retention period, and what withdrawing does to stored answers is still undecided.
+  controller and no retention period. What withdrawing does was decided on 18 Dec, on legal advice (ticket 140, ADR
+  0028): it deletes everything, the account included, and pausing is a separate choice; that is version 4. Version
+  4 also takes in the consent to emails about the account and the journey (ticket 139; the developer, 18 Dec), added
+  before it was deployed, so the number did not rise again.
   Raise CONSENT_TEXT_VERSION in access/consent.py whenever a change alters what is agreed to.
 
   Version 3 leaves out group admins, true only while no organisation is set up: before one is, their paragraph goes
-  back in and the version goes up (ADR 0021). The withdrawal sentence, the same on both pages, says where to withdraw
-  rather than the wording sheet's "from this page" (Onboarding › Consent), untrue on the entry page (fix-3). That
+  back in and the version goes up (ADR 0021). The withdrawal sentence says where to withdraw rather than the wording
+  sheet's "from this page" (Onboarding › Consent), untrue on the entry page while it showed this text (fix-3). That
   rewording kept version 3: it was made before version 3 was deployed (staging ran version 2), so nobody had agreed to
   version 3's earlier wording.
 
@@ -30,6 +34,19 @@
   Everything you write or choose in the pathway is saved to your account, so you can come back to it. Some
   of it may be personal: your faith, your work, your health, or hard times you have been through. Because
   it can be this sensitive, nothing is stored until you agree.
+</p>
+
+<h2>What we email you</h2>
+<p>
+  By agreeing, you also agree to us emailing you about your account and your journey: a link to reset your password
+  when you ask for one, and one email on the day you pick for your letter to your future self, saying it is ready to
+  open. We send nothing else to you unless you ask for it.
+</p>
+
+<h2>How long it is kept</h2>
+<p>
+  For 12 months after you finish. Then your account and everything in it is deleted. We email you a month before, and
+  you can choose to have it kept, from “Your consent”.
 </p>
 
 <h2>Who sees what</h2>
@@ -53,5 +70,10 @@
 <p>
   Agreeing is up to you. If you do not agree, nothing you write in the pathway is stored, only your account: your
   first name and email address, your password (stored scrambled, so nobody can read it), and when you signed up and
-  last signed in. You can agree later. You can withdraw at any time from “Your consent”, linked at the foot of your hub.
+  last signed in. You can agree later.
+</p>
+<p>
+  You can pause or withdraw at any time from “Your consent”, linked at the foot of your hub. Pausing closes your
+  pathway and keeps what you have written. Withdrawing deletes everything you have written, what other people sent
+  about you, and your account, straight away. Copies may remain in our backups until those backups expire.
 </p>

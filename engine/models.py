@@ -11,7 +11,7 @@ from django.db.models import F, Func, Value
 from django.db.models.functions import Lower
 from django.utils import timezone
 
-from access.consent import withdrawn_participants
+from access.consent import paused_participants
 from engine.document.blocks import with_current_names
 from engine.document.contacts import EMAIL_MAX_LENGTH
 from engine.document.gates import (
@@ -20,6 +20,7 @@ from engine.document.gates import (
     comparison_visit_key,
     links_issued_key,
     observers_answered,
+    observers_counts,
     opened_key,
 )
 from engine.document.observers import counts, minimum_observers
@@ -98,6 +99,10 @@ class Response(models.Model):
     # card's completion is, so a section once open stays open whatever later happens to its conditions, such as the
     # coach's link revoked. Empty on a response from before opening conditions, whose sections carry none.
     sections_opened = models.JSONField(default=dict)
+    # ✨ Whether the ratings a section ends in may be analysed, by section: {section: {"shared": bool, "at": when}}
+    # (ticket 144). Set by which of the two presses finished the section; "Save my answers" is the participant's
+    # consent, and anything else, or nothing, is not. Stopped from "Your consent", which sets every one to false.
+    ratings_shared = models.JSONField(default=dict)
     # ✨ That the participant's coach withdrew their acceptance (ADR 0024), and nothing about that coach: they are
     # deleted as they withdraw. Kept so the participant is told, until they choose a coach again.
     coach_withdrew = models.BooleanField(default=False)
@@ -144,6 +149,22 @@ class Response(models.Model):
         with transaction.atomic():
             Result.objects.create(response=self, block_id=block_id, scores=scores)
             self.save_answer(block_id, sort)
+
+    def share_ratings(self, section_id, shared):
+        """✨ Record whether the ratings `section_id` ends in may be analysed, and when that was said, in one UPDATE."""
+        said = {section_id: {"shared": bool(shared), "at": timezone.now().isoformat()}}
+        Response.objects.filter(pk=self.pk).update(
+            ratings_shared=_MergeJson(F("ratings_shared"), Value(said, output_field=models.JSONField()))
+        )
+
+    def stop_sharing_ratings(self):
+        """✨ Take back the consent to analysis for every section's ratings (ticket 144), keeping when."""
+        stopped = {section: {"shared": False, "at": timezone.now().isoformat()} for section in self.ratings_shared}
+        Response.objects.filter(pk=self.pk).update(ratings_shared=stopped)
+
+    @property
+    def shares_any_ratings(self):
+        return any(said.get("shared") for said in self.ratings_shared.values())
 
     def complete_section(self, section_id, fixed_block_ids=()):
         """✨ Record that the participant completed a section, and fix the answers to `fixed_block_ids`, in one UPDATE.
@@ -355,7 +376,12 @@ class Response(models.Model):
         visits = {comparison_visit_key(block_id): at for block_id, at in self.comparisons_visited.items()}
         viewed = {comparison_viewed_key(block_id): at for block_id, at in self.comparisons_viewed.items()}
         opened = {opened_key(section_id): at for section_id, at in self.sections_opened.items()}
-        answered = observers_answered(self.version.document, ObserverResponse.counted(self))
+        counted = ObserverResponse.counted(self)
+        answered = {
+            **observers_answered(self.version.document, counted),
+            # ✨ And how many, for the hub's next step once every row has an answer (ticket 131).
+            **observers_counts(self.version.document, counted),
+        }
         return {**self.answers, **kept, **visits, **viewed, **links, **coach_answers, **answered, **opened}
 
 
@@ -437,6 +463,9 @@ class Invitation(models.Model):
     # ✨ The week of this link's own clock, counted from when it was issued, that its observer was last reminded for; 0
     # before any reminder (ticket 43a). A reissue makes a new record, so the clock starts again.
     reminded_week = models.PositiveSmallIntegerField(default=0)
+    # ✨ When the observer last had their own link emailed to them, at their asking (ticket 135), so a press repeated
+    # at once sends nothing more.
+    own_link_emailed_at = models.DateTimeField(null=True, blank=True)
 
     def works(self, now=None):
         """✨ Whether this link still works: it has not expired. A revoked link has no record to ask."""
@@ -471,7 +500,7 @@ class Invitation(models.Model):
     @classmethod
     def _while_consent_stands(cls):
         """✨ Every link but those of a participant whose consent is withdrawn."""
-        return cls.objects.exclude(contact__response__participant__in=withdrawn_participants())
+        return cls.objects.exclude(contact__response__participant__in=paused_participants())
 
     @classmethod
     def claim(cls, token):
@@ -910,16 +939,39 @@ class SealedLetter(models.Model):
         SealedLetter.objects.filter(pk=self.pk, opened_at__isnull=True).update(opened_at=timezone.now())
 
 
+CHURCH_WEBSITE_MAX_LENGTH = 200
+
+
 class SignUp(models.Model):
     """✨ An email address left under "Stay in touch" on the homepage (ticket 74, ADR 0023): one list for the
     newsletter, contact and the churches' waitlist, kept here for the operator to export from the admin, and nothing
     sent from the app. Kept with when it was first left and the version of the form's wording it was left under, and
     since ticket 111 with what it asked for (`SignUpChoice`, ADR 0027). Belongs to no account. One row per address,
-    whatever its case, so a repeat address adds only the choices it had not made."""
+    whatever its case, so a repeat address adds only the choices it had not made. Since 1 Dec, joining the waitlist
+    also asks what best describes the person in their church (`role`); blank for anyone not asked. Since ticket 129 it
+    also offers, and never requires, the church's website and its size by Sunday attendance; blank where not given."""
+
+    class Role(models.TextChoices):
+        # ✨ In the form's order and words, which the admin and its export use too.
+        MEMBER = "member", "A member"
+        LEADER = "leader", "A group or ministry leader"
+        SENIOR = "senior", "A senior leader"
 
     email = models.EmailField(max_length=EMAIL_MAX_LENGTH)
     signed_up_at = models.DateTimeField(default=timezone.now)
     wording_version = models.PositiveSmallIntegerField()
+    class Size(models.TextChoices):
+        # ✨ Bands of Sunday attendance (the developer, 18 Dec), in the form's order and words.
+        UNDER_50 = "under50", "Fewer than 50"
+        FROM_50 = "50to99", "50 to 99"
+        FROM_100 = "100to249", "100 to 249"
+        FROM_250 = "250to499", "250 to 499"
+        FROM_500 = "500plus", "500 or more"
+
+    role = models.CharField(max_length=6, choices=Role.choices, blank=True, default="")
+    # ✨ As typed, trimmed: it is for a person to read and follow, so nothing checks that it is an address.
+    church_website = models.CharField(max_length=CHURCH_WEBSITE_MAX_LENGTH, blank=True, default="")
+    church_size = models.CharField(max_length=8, choices=Size.choices, blank=True, default="")
 
     class Meta:
         ordering = ["-signed_up_at"]

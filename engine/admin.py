@@ -39,10 +39,20 @@ class SignUpAdmin(admin.ModelAdmin):
     """✨ The "Stay in touch" list (ticket 74, ADR 0023), newest first, for the operator to export and to delete anyone
     who asks to be removed. Addresses come only through the homepage's form, which records the wording they were left
     under, so none is added or changed here. Since ticket 111 (ADR 0027) each lists what it asked for, and the list
-    filters by it, so each use's list can be exported on its own; one left before there were choices lists none."""
+    filters by it, so each use's list can be exported on its own; one left before there were choices lists none. The
+    role given with the waitlist (1 Dec) is listed and filtered by in the same way, and so is the church's size; its
+    website is listed as text, never as a link, since anyone can type anything there (ticket 129)."""
 
-    list_display = ("email", "signed_up_at", "wording_version", "choices_listed")
-    list_filter = ("choices__choice",)
+    list_display = (
+        "email",
+        "signed_up_at",
+        "wording_version",
+        "choices_listed",
+        "role",
+        "church_website",
+        "church_size",
+    )
+    list_filter = ("choices__choice", "role", "church_size")
     search_fields = ("email",)
     inlines = [SignUpChoiceInline]
     actions = ["export_as_csv"]
@@ -63,11 +73,23 @@ class SignUpAdmin(admin.ModelAdmin):
 
     @admin.action(description="Export selected sign-ups as CSV", permissions=["view"])
     def export_as_csv(self, request, queryset):
-        """✨ One row per sign-up, then a column for each choice holding when it was ticked, empty if it was not."""
+        """✨ One row per sign-up, with a column for each choice holding when it was ticked, empty if it was not, then
+        the role, the church's website and its size, each empty if none was given. Each new column came last, so the
+        others keep their places."""
         response = HttpResponse(content_type="text/csv; charset=utf-8")
         response["Content-Disposition"] = 'attachment; filename="stay-in-touch.csv"'
         writer = csv.writer(response)
-        writer.writerow(["Email address", "Signed up at", "Wording version", *SignUpChoice.Choice.labels])
+        writer.writerow(
+            [
+                "Email address",
+                "Signed up at",
+                "Wording version",
+                *SignUpChoice.Choice.labels,
+                "Role",
+                "Church website",
+                "Sunday attendance",
+            ]
+        )
         for sign_up in queryset.prefetch_related("choices").order_by("signed_up_at"):
             made = sign_up.choices_made()
             writer.writerow(
@@ -76,6 +98,9 @@ class SignUpAdmin(admin.ModelAdmin):
                     sign_up.signed_up_at.isoformat(),
                     sign_up.wording_version,
                     *(made[choice].chosen_at.isoformat() if choice in made else "" for choice in SignUpChoice.Choice),
+                    sign_up.get_role_display(),
+                    _as_cell(sign_up.church_website),
+                    sign_up.get_church_size_display(),
                 ]
             )
         return response

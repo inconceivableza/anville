@@ -256,25 +256,6 @@ def test_an_open_hub_row_is_one_link_to_its_section_and_a_locked_row_has_none(si
     assert "<button" in locked_row
 
 
-@pytest.mark.django_db
-def test_an_open_part_row_is_its_own_link_and_its_section_row_still_has_one(signed_in_client, load_pathway):
-    """✨ A part's row sits within its section's, so each must carry its own link and arrow for the click to reach the
-    part (fix-6)."""
-    from tests.journeys.test_results import STRENGTHS  # ✨ here, as that module imports this one
-
-    document = sort_pathway()
-    next(section for section in document["content"]["sections"] if section["id"] == STRENGTHS)["part_of"] = "calling"
-    load_pathway(document)
-    signed_in_client.post("/sections/onboarding/complete/")
-    page = signed_in_client.get("/hub/").content.decode()
-
-    parts = re.findall(r'<li class="hub-section srow hub-part.*?</li>', page, re.S)
-    part = next(row for row in parts if f'href="/sections/{STRENGTHS}/"' in row)
-    assert len(re.findall(r"<a ", part)) == 1
-    assert 'class="srow-arrow"' in part
-    assert 'href="/sections/calling/"' in page  # ✨ and the section's own row still links to it
-
-
 @pytest.fixture
 def trusted_voices(signed_in_client, load_pathway):
     """✨ A participant past Before we begin, whose hub has Five trusted voices beside it, over the sort pathway so that
@@ -496,10 +477,13 @@ def test_the_voices_card_says_some_answers_are_in_while_fewer_than_three_have_an
 
 
 @pytest.mark.django_db
-def test_the_voices_card_says_all_answers_are_in_once_everyone_with_a_link_has_answered(trusted_voices):
+def test_once_everyone_with_a_link_has_answered_the_voices_card_counts_them_and_says_more_can_be_asked(trusted_voices):
+    """✨ Ticket 131: "All answers received" discouraged asking more than three (the content owner, 24–26 Nov)."""
     answer_through(*add_people_with_links(trusted_voices, *PEOPLE))
 
-    assert tag_of(voices_card(trusted_voices)) == "All answers received"
+    card = voices_card(trusted_voices)
+    assert tag_of(card) == f"{len(PEOPLE)} answers received"
+    assert "You can still invite more people." in card
 
 
 @pytest.mark.django_db

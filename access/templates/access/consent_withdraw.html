@@ -1,0 +1,66 @@
+{# Copyright (C) New Community Church SE London 2026. #}
+{# For licensing information see ../../../LICENSE.md #}
+{% extends "allauth/layouts/base.html" %}
+{% comment %}
+  ✨ What withdrawing consent means, before anything is deleted (ticket 140, ADR 0028; the legal advice of 18 Dec):
+  what is deleted, that it can't be undone, and the pause as the other way on, offered while there is a pathway to
+  pause. "Continue" needs the tick and leads to the last step, where DELETE is typed. Draft wording, for the content
+  owner and the adviser.
+{% endcomment %}
+{% block head_title %}Withdraw your consent{% endblock head_title %}
+
+{% block content %}
+  <h1>Withdraw your consent</h1>
+
+  {% if runs_the_service %}
+    <p>
+      This account can sign in to run the service, so it can’t be deleted from here. Ask another person who runs
+      the service to remove it.
+    </p>
+    <p><a class="pill ghost full" href="{% url 'consent' %}">Back to your consent</a></p>
+  {% else %}
+    <p>If you withdraw your consent, we delete all of this straight away:</p>
+    <ul class="withdraw-deletes">
+      <li>everything you have written or chosen in the journey, and your results</li>
+      <li>your letter to your future self, sealed or not</li>
+      <li>the names and email addresses of the people you asked to rate you, and everything they sent</li>
+      <li>your coach’s name and their answer</li>
+      <li>your account: your name, your email address and your password</li>
+    </ul>
+    <p>
+      <strong>This can’t be undone.</strong> You won’t be able to sign in, and the links you gave your coach and the
+      people you asked will stop working. To take the journey again you would sign up afresh and start from the
+      beginning.
+    </p>
+    <p>
+      Copies may remain in our backups until those backups expire. We don’t use them for anything else. See our
+      <a href="{% url 'privacy' %}">privacy notice</a>.
+    </p>
+    <p>
+      If you left your email address under “Stay in touch” on the homepage, that list is separate and is not deleted
+      by this.
+    </p>
+
+    {% if can_pause %}
+      <form method="post" action="{% url 'consent' %}" class="consent-choices withdraw-pause">
+        {% csrf_token %}
+        <p>
+          <strong>Not sure? You can pause instead.</strong> Pausing closes your pathway and keeps everything, and you
+          can resume whenever you like.
+        </p>
+        <button type="submit" name="decision" value="pause" class="pill full">Pause my pathway instead</button>
+      </form>
+    {% endif %}
+
+    <form method="post" action="{% url 'withdraw_consent' %}" class="consent-choices">
+      {% csrf_token %}
+      <label class="withdraw-understood">
+        <input type="checkbox" name="understood"{% if refusal %} aria-invalid="true" aria-describedby="withdrawRefusal"{% endif %}>
+        <span>I understand that this deletes my account and everything in it, and that it can’t be undone.</span>
+      </label>
+      {% if refusal %}<p class="consent-changed" role="alert" id="withdrawRefusal">{{ refusal }}</p>{% endif %}
+      <button type="submit" name="step" value="understood" class="pill ghost full">Continue</button>
+      <a class="pill ghost full" href="{% url 'consent' %}">Keep my account</a>
+    </form>
+  {% endif %}
+{% endblock content %}

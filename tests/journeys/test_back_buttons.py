@@ -89,14 +89,14 @@ def test_while_section_2_is_locked_its_comparison_is_refused_as_its_pages_are(pa
 @pytest.mark.django_db
 def test_the_results_pages_one_way_back_leads_to_the_section_holding_its_signpost(participant):  # noqa: F811
     """✨ Once Section 1 is finished, its "Back to the hub" at the foot gives way to it. The one link to the hub left is
-    the way on, "I've finished Section 1", which marks nothing (ticket 119), as the comparison's end does (fix-18)."""
+    the way on, "I've finished this section" (ticket 136), which marks nothing (ticket 119), as the comparison's end does (fix-18)."""
     client = through_section_1(participant)
 
     href, words = the_way_back(client, RESULTS)
 
     assert href == "/sections/designed/"
     assert TITLES["designed"] in words
-    assert leads_elsewhere_to(client, RESULTS, "/hub/") == [("pill", "/hub/", "I've finished Section 1")]
+    assert leads_elsewhere_to(client, RESULTS, "/hub/") == [("pill", "/hub/", "I've finished this section")]
 
 
 @pytest.mark.django_db

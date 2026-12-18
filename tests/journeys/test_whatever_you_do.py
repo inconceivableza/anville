@@ -367,7 +367,12 @@ def test_the_coach_step_asks_the_mock_ups_six_questions_word_for_word():
     questions = the_coach_step(the_pathway())["questions"]
 
     assert len(questions) == 6
-    assert questions == the_mock_ups_questions()
+    # ✨ But for which "Not sure" stops, which is Whatever You Do's own rule (ticket 132), on the faith question alone.
+    assert [question["id"] for question in questions if question.get("stops_if_unsure")] == ["faith"]
+    as_the_mock_up_has_them = [
+        {field: value for field, value in question.items() if field != "stops_if_unsure"} for question in questions
+    ]
+    assert as_the_mock_up_has_them == the_mock_ups_questions()
     assert [question["id"] for question in questions if question["critical"]] == ["faith", "objectivity", "coaching"]
 
 
@@ -587,6 +592,8 @@ def test_the_pathway_is_the_faithful_port_with_a_fifth_rating_and_nothing_else()
     expected = without_the_observers_notice(in_the_new_words(without_the_cards(as_one_reason(expected))))
 
     pathway = without_the_coachs_wording(the_pathway())
+    # ✨ Its own ending for the finished hub (ticket 137): the faithful port keeps the engine's.
+    pathway["presentation"].pop("finished")
     ours = without_what_finishing_takes(
         without_the_comparison_signpost(
             without_the_next_step_and_photos(
@@ -641,6 +648,9 @@ def without_the_observers_notice(document):
     """✨ The observers' notice is this pathway's own (ticket 109), written for the two-round sort, "Haven't seen this"
     and the retake, without the draft marker the faithful port's keeps; the tests above hold what it must keep."""
     document["observers"].pop("privacy_notice")
+    # ✨ And so are the two passages that open the landing page ahead of it (ticket 135), where this pathway has them.
+    document["observers"].pop("invitation", None)
+    document["observers"].pop("in_brief", None)
     return document
 
 
@@ -694,6 +704,7 @@ def without_what_finishing_takes(document):
     sections by title, and its Section 1 and letter have the engine's own button."""
     for section in document["content"]["sections"]:
         section.pop("to_finish", None)
+        section.pop("shares_ratings", None)  # ✨ and so are the two presses that end its rating screens (ticket 144)
         if section["id"] in ("designed", "letter"):
             section.pop("complete_label")
     return document
@@ -967,52 +978,43 @@ def test_once_the_evaluation_is_done_section_1_shows_no_results_and_section_2_th
     page = section_2(client)
     in_order = [page.index(f'id="block-{block_id}"') for block_id in in_section_2]
     assert in_order == sorted(in_order)
-    assert "hub-comparison" in hub_entry(client.get("/hub/").content.decode(), TITLES["others"])
+    assert f'href="{SECTION_2}"' in hub_entry(client.get("/hub/").content.decode(), TITLES["others"])
 
 
 COMPARISON_LINK = re.compile(r'(href|action)="/results/strengths-sort/comparison/')
-# ✨ Where an open row leads: the comparison, by its press or to its waiting page, or, while a press would freeze answer
+# ✨ Where an open entry leads: the comparison, by its press or to its waiting page, or, while a press would freeze answer
 # collection, Section 2's card for it, which has room for the warning beside the press (ticket 106).
 TO_THE_COMPARISON = re.compile(r'(href|action)="(/results/strengths-sort/comparison/|/sections/others/#block-how-)')
 
 
-def comparison_row(html, kind):
-    """✨ The comparison's row in the hub's or the sidebar's markup (`kind` "hub" or "pathway-nav"), and the markup
-    after Section 2's title and before Section 3's, which holds it when it is listed under Section 2."""
-    row = re.search(rf'<li class="[^"]*{kind}-comparison.*?</li>', html, re.S).group(0)
-    return row, html[html.index(TITLES["others"]) : html.index(TITLES["shape"])]
+def comparison_entry(sidebar):
+    """✨ The comparison's entry in the sidebar's markup, and the markup after Section 2's title and before Section 3's,
+    which holds it when it is listed under Section 2."""
+    entry = re.search(r'<li class="[^"]*pathway-nav-comparison.*?</li>', sidebar, re.S).group(0)
+    return entry, sidebar[sidebar.index(TITLES["others"]) : sidebar.index(TITLES["shape"])]
 
 
 @pytest.mark.django_db
-def test_the_comparisons_row_is_listed_under_section_2_and_locked_with_it(participant, settings):
-    """✨ Fix-19: on the hub and in the sidebar, the row is Section 2's, "Locked" with its lock note and leading nowhere
-    while Section 2 is locked, and so is every other way to the comparison; once open, the row leads to it (fix-16), or
-    while a press would freeze answer collection, to Section 2's card for it (ticket 106)."""
+def test_the_comparisons_entry_is_listed_under_section_2_and_locked_with_it(participant, settings):
+    """✨ Fix-19: in the sidebar, the entry is Section 2's, "Locked" with its lock note and leading nowhere while
+    Section 2 is locked, and so is every other way to the comparison, on the hub too; once open, the entry leads to it
+    (fix-16), or while a press would freeze answer collection, to Section 2's card for it (ticket 106)."""
     settings.ANVILLE_SIDEBAR = True
     answer_onboarding(participant)
     complete(participant, "onboarding")
     submit_the_sort(participant)  # ✨ which completes Section 1 (ticket 119), so Section 2 waits on answers alone
-    hub = main_of(participant.get("/hub/").content.decode())
+    assert not COMPARISON_LINK.search(main_of(participant.get("/hub/").content.decode()))
     sidebar = sidebar_of(participant.get("/sections/designed/").content.decode())
-    for html, kind in ((hub, "hub"), (sidebar, "pathway-nav")):
-        row, section_2 = comparison_row(html, kind)
-        assert row in section_2
-        assert "Locked" in row and section_2_note() in row
-        assert not COMPARISON_LINK.search(html)
+    entry, section_2 = comparison_entry(sidebar)
+    assert entry in section_2
+    assert "Locked" in entry and section_2_note() in entry
+    assert not COMPARISON_LINK.search(sidebar)
 
     people_answer(participant)
 
-    for html, kind in (
-        (main_of(participant.get("/hub/").content.decode()), "hub"),
-        (sidebar_of(participant.get("/sections/designed/").content.decode()), "pathway-nav"),
-    ):
-        row, section_2 = comparison_row(html, kind)
-        assert row in section_2
-        assert "Locked" not in row and TO_THE_COMPARISON.search(row)
-        # ✨ Fix-23: one control, the link or the press, and the arrow at the right like the other open rows
-        if kind == "hub":
-            assert 'class="srow-arrow"' in row
-            assert len(re.findall(r"<a |<button", row)) == 1
+    entry, section_2 = comparison_entry(sidebar_of(participant.get("/sections/designed/").content.decode()))
+    assert entry in section_2
+    assert "Locked" not in entry and TO_THE_COMPARISON.search(entry)
 
 
 @pytest.mark.django_db
@@ -1254,6 +1256,29 @@ def test_the_hub_lists_six_numbered_sections_and_counts_only_them(participant):
 
 def pathway_section(section_id):
     return next(section for section in the_pathway()["content"]["sections"] if section["id"] == section_id)
+
+
+def authored_words(part):
+    """✨ Every string authored anywhere within a part of the document."""
+    if isinstance(part, str):
+        return [part]
+    values = part.values() if isinstance(part, dict) else part if isinstance(part, list) else []
+    return [words for value in values for words in authored_words(value)]
+
+
+def test_no_section_is_called_by_its_number_in_its_own_words_where_a_workbooks_number_would_clash():
+    """✨ Ticket 136 (the content owner, 24–26 Nov, image 68: "Workbook 3" above "I've finished Section 4"). Away
+    from the hub a section goes by its name or as "this section"; the workbooks keep their numbers, and the hub its own
+    (test_the_hub_lists_six_numbered_sections_and_counts_only_them)."""
+    numbered = [
+        words
+        for section in the_pathway()["content"]["sections"]
+        for words in authored_words(section)
+        if re.search(r"\bSection \d", words)
+    ]
+
+    assert numbered == []
+
 
 
 @pytest.mark.parametrize("section_id", WORKBOOKS)
@@ -1531,7 +1556,7 @@ def test_until_the_comparison_is_viewed_section_2_says_why_in_place_of_the_first
     assert escape(workbook_1_wait()) in page
     assert f'href="{WORKBOOK_1}"' not in page
     # ✨ Its button shown greyed, so what opens is in sight, as the comparison's greyed press is (29 Oct).
-    assert '<span class="pill is-waiting" role="link" aria-disabled="true">Download Workbook 1 (PDF)</span>' in page
+    assert '<span class="pill is-waiting" role="link" aria-disabled="true">Download Workbook 1: Your gifts, seen together (PDF)</span>' in page
     assert client.get(WORKBOOK_1).status_code == 403
 
 
@@ -1598,6 +1623,48 @@ def test_while_section_2_waits_only_on_the_comparison_the_hubs_next_step_is_the_
     panel = next_step(client.get("/hub/").content.decode())
 
     assert f'href="{SECTION_3}"' in panel
+
+
+def five_people_answer(client):
+    """✨ Five people on the list, each sending the whole sort through a fresh link of their own."""
+    add_people(client, 5)
+    for number in range(5):
+        browser = Client()
+        claim(browser, issue_link(client, f"Person {number}"))
+        assert send(browser, a_whole_sort()).status_code == 303
+
+
+@pytest.mark.django_db
+def test_with_five_answers_in_and_a_coach_asked_the_next_step_is_the_comparisons_section(participant):
+    """✨ Ticket 131 (the content owner, 24–26 Nov, image 67; the developer, 18 Dec): once all five have answered there
+    is nobody left to wait for, so "Your gifts, seen together" comes ahead of what follows it."""
+    client = to_section_2(participant)
+    choose(client)
+    five_people_answer(client)
+
+    assert f'href="{SECTION_2}"' in next_step(client.get("/hub/").content.decode())
+
+
+@pytest.mark.django_db
+def test_with_five_answers_in_and_no_coach_asked_the_next_step_is_still_to_ask_one(participant):
+    """✨ The developer, 18 Dec: "Walk with a coach" is the next step while nobody has been asked."""
+    client = to_section_2(participant)
+    five_people_answer(client)
+
+    panel = next_step(client.get("/hub/").content.decode())
+
+    assert f'href="{SECTION_2}"' not in panel
+    assert "/sections/walk-with-a-coach/" in panel
+
+
+@pytest.mark.django_db
+def test_with_only_three_answers_in_the_comparisons_section_still_gives_way(participant):
+    """✨ Looking freezes the answers, so with fewer than five in, the hub does not hurry anyone to look."""
+    client = to_section_2(participant)
+    choose(client)
+    people_answer(client, 3)
+
+    assert f'href="{SECTION_2}"' not in next_step(client.get("/hub/").content.decode())
 
 
 @pytest.mark.django_db
@@ -1707,9 +1774,9 @@ def test_a_press_with_the_minimum_in_freezes_answer_collection_and_shows_the_com
 def test_while_a_press_would_freeze_answer_collection_the_hub_and_sidebar_offer_it_only_beside_the_warning(
     participant, settings
 ):
-    """✨ The next step's press carries the warning; the comparison's row, the sidebar's entry and the voices card, with
-    no room for it, lead to Section 2's card for the comparison instead, which carries it too. Once collection is
-    frozen there is nothing to warn of, and the row presses again."""
+    """✨ The next step's press carries the warning; the sidebar's entry and the voices card, with no room for it, lead
+    to Section 2's card for the comparison instead, which carries it too. Once collection is frozen there is nothing to
+    warn of, and the sidebar's entry presses again."""
     settings.ANVILLE_SIDEBAR = True
     nothing_else_open(participant, answered=minimum_observers(the_pathway()))
     warning = escape(FREEZE_WARNINGS["everyone"])  # ✨ the three invited have all answered
@@ -1722,8 +1789,8 @@ def test_while_a_press_would_freeze_answer_collection_the_hub_and_sidebar_offer_
 
     press_compare(participant)
 
-    row, _ = comparison_row(main_of(participant.get("/hub/").content.decode()), "hub")
-    assert VISIT in row
+    entry, _ = comparison_entry(sidebar_of(participant.get(SECTION_2).content.decode()))
+    assert VISIT in entry
 
 
 @pytest.mark.django_db

@@ -262,6 +262,17 @@ document.addEventListener("input", (event) => {
   words.textContent = chosen ? OPENS_ON_IN_WORDS.format(chosen).replace(",", "") : "";
 });
 
+// ✨ A link or button naming a dialog on the page opens it as a pop-up (ticket 135): an observer's fuller notice, and
+// having their own link emailed. Without JavaScript the link's fragment shows the dialog in place (the stylesheet's
+// :target), so its words are there to read either way.
+document.addEventListener("click", (event) => {
+  const opener = event.target.closest?.("[data-opens-dialog]");
+  const dialog = opener && document.getElementById(opener.dataset.opensDialog);
+  if (!dialog?.showModal) return;
+  event.preventDefault();
+  dialog.showModal();
+});
+
 // ✨ A dialog in a contact list's row (a link just issued, or asking before someone is removed) shows open in the row
 // without JavaScript; once it has loaded, as a modal, on the page and in each row htmx sends back (fix-2).
 htmx.onLoad((content) => {
@@ -324,6 +335,18 @@ document.addEventListener("change", (event) => {
   document.addEventListener("keyup", cancel);
   document.addEventListener("pointerdown", cancel);
   window.addEventListener("blur", cancel); // ✨ Alt-Tab away never sends the keyup
+
+  // ✨ The demo notice says how (ticket 142): its sentence shows only here, where there is something to reveal, and
+  // its press reveals it, for a tablet, a phone or a keyboard, then takes the focus to what it showed.
+  document.querySelectorAll("[data-demo-shortcuts-hint]").forEach((hint) => (hint.hidden = false));
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest?.("[data-demo-shortcuts-press]")) return;
+    event.stopPropagation();
+    show(true);
+    const first = hidden[0];
+    first.scrollIntoView({ block: "center" });
+    first.querySelector("select, button, a, input")?.focus();
+  });
 
   const title = document.querySelector("[data-demo-reveal-hold]");
   title?.addEventListener("pointerdown", (event) => {
@@ -424,11 +447,11 @@ if (document.querySelector("main.page") && !reducedMotion) {
   });
 }
 
-// --- "Join the waitlist" and "Contact us": "Stay in touch" opened with their own choice ticked (ticket 111) ---
+// --- "Join the waitlist" and "Contact us": "Stay in touch" opened at their own choice's box (tickets 111, 139) ---
 // ✨ Each link names its choice for the server to tick, and to put the focus on the address, which reloads the homepage
 // at the box. With JavaScript the page stays as it is and the box is brought to the top of the window with the focus
 // on the address (fix-4), whichever the box is showing:
-//   - the form on the page: tick the choice here, leaving any other tick and anything typed as it was;
+//   - the form on the page: put the focus on the choice's box, unticked, leaving any tick and anything typed as it was;
 //   - the thanks in the form's place: ask the server for the form again by the link's own query, with htmx, and swap it
 //     in, the choice ticked and the address empty as on a fresh visit. Following the link itself would load the page
 //     again, restarting the hero video.
@@ -440,16 +463,17 @@ document.addEventListener("click", (event) => {
   const box = document.getElementById("stay-in-touch");
   if (!link || !box) return;
   event.preventDefault();
+  const named = () =>
+    [...document.querySelectorAll('#stay-in-touch input[name="choice"]')].find(
+      (input) => input.value === link.dataset.stayChoice,
+    );
   const show = () => {
     // ✨ as the page's other links jump, by the stylesheet's scroll padding
     document.getElementById("stay-in-touch").scrollIntoView({ block: "start" });
-    document.getElementById("stayEmail").focus({ preventScroll: true });
+    // ✨ On the choice's own box, unticked: ticking it is the visitor's to do, as it is their consent (ticket 139).
+    named()?.focus({ preventScroll: true });
   };
-  const choice = [...box.querySelectorAll('input[name="choice"]')].find(
-    (input) => input.value === link.dataset.stayChoice,
-  );
-  if (choice) {
-    choice.checked = true;
+  if (named()) {
     show();
     return;
   }
@@ -458,6 +482,38 @@ document.addEventListener("click", (event) => {
     .then(show)
     .catch(() => window.location.assign(link.href)); // ✨ as without JavaScript
 });
+
+// --- Sign-up: why an email address can't be used, on the page (1 Dec) ---
+// ✨ The browser refuses an address such as "sam@example/com" before the server sees it, and says so only in a bubble of
+// its own, in its own words, that soon goes. In its place, the server's words (`data-refusal`) are shown where the
+// server's own refusal would be, and stay until the field is left with an address the browser accepts; nothing typed is
+// lost. An empty field keeps the browser's bubble, as the form's others do. Without JavaScript, so does every refusal.
+(() => {
+  const address = document.querySelector('input[type="email"][data-refusal]');
+  if (!address) return;
+  const id = `${address.id}_error`; // ✨ as Django names its own
+  address.addEventListener("invalid", (event) => {
+    if (!address.validity.typeMismatch) return;
+    event.preventDefault();
+    document.getElementById(id)?.remove();
+    const refusal = document.createElement("div");
+    refusal.id = id;
+    refusal.className = "errorlist";
+    refusal.setAttribute("role", "alert");
+    refusal.textContent = address.dataset.refusal;
+    address.closest("p").before(refusal);
+    address.setAttribute("aria-invalid", "true");
+    address.setAttribute("aria-describedby", id);
+    address.focus({ preventScroll: true });
+    refusal.scrollIntoView({ block: "nearest" });
+  });
+  address.addEventListener("change", () => {
+    if (address.validity.typeMismatch) return;
+    document.getElementById(id)?.remove();
+    address.removeAttribute("aria-invalid");
+    address.removeAttribute("aria-describedby");
+  });
+})();
 
 // --- "The difference it makes": each figure and its bar count up from 0 as it scrolls into view, as v3's do ---
 // ✨ The page holds the final figures, so with JavaScript off, with reduced motion, or in a browser without

@@ -55,7 +55,7 @@ A top-level division of a pathway, presented to the participant as one unit of w
 _Avoid_: pillar, chapter, step, module.
 
 **Part** (of a section):
-A section that belongs within another, as the strengths evaluation belongs within Section 1. It is listed under that section, has no completion of its own (it is complete once its gate passes), and leads back to that section.
+A section that belongs within another, as the strengths evaluation belongs within Section 1. The sidebar lists it under that section and the hub doesn't list it. It has no completion of its own (it is complete once its gate passes), and leads back to that section.
 _Avoid_: subsection, child section.
 
 **Track**:
@@ -295,5 +295,9 @@ A shared code that admits a person to sign up to a deployment, required unless t
 _Avoid_: invite code, access code, password.
 
 **Consent**:
-A participant's explicit, withdrawable agreement to how their answers are processed, recorded against the version of the text they agreed to and kept separate from enrolment.
+A participant's explicit, withdrawable agreement to how their answers are processed, recorded against the version of the text they agreed to and kept separate from enrolment. **Withdrawing** it deletes the participant's account and everything kept because of it, at once (ADR 0028).
 _Avoid_: opt-in, agreement, terms.
+
+**Pause**:
+A participant's choice to close their pathway while keeping everything: the pathway waits on the consent page, their coach's and observers' links are closed and nothing is emailed, until they resume. It is not a withdrawal of consent, and nothing ends it but the participant (ADR 0028).
+_Avoid_: withdrawal, suspension, deactivation.

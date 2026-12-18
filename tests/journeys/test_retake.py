@@ -45,7 +45,7 @@ SORT_PAGE = "/sections/strengths/"
 VOICES_PAGE = "/sections/trusted-voices/"
 CARD = "how-others-see-you"
 UNSORTED = " ".join(COMPARISON_UNSORTED)
-# ✨ The hub's row and the sidebar say it as a pill, which has no full stop.
+# ✨ The sidebar says it as a pill, which has no full stop.
 UNSORTED_PILL = UNSORTED.removesuffix(".")
 # ✨ The press on to the comparison greyed: a span that cannot be followed, in place of the form posting the visit.
 GREYED = '<span class="pill is-waiting" role="link" aria-disabled="true">'
@@ -200,19 +200,34 @@ def card_of(page):
 
 
 @pytest.mark.django_db
-def test_after_retaking_the_hub_keeps_the_how_others_see_you_row_saying_to_finish_the_sort_first(
-    live, participant  # noqa: F811
-):
+def test_after_retaking_the_hubs_next_step_leads_back_to_the_sort(live, participant):  # noqa: F811
+    """✨ Every section it finished still reads "Complete", so without it nothing on the hub would say the sort is not
+    in: the hub's row for How others see you, which did too, went on 1 Dec."""
     compared(participant)
 
     participant.post(RETAKE)
 
     page = main_of(participant.get("/hub/").content.decode())
-    row = re.search(r'<li class="hub-section srow hub-part hub-comparison.*?</li>', page, re.S)
-    assert row, "the hub has no How others see you row"
-    assert f'<span class="tag status-waiting">{escape(UNSORTED_PILL)}</span>' in row.group(0)
-    assert f'href="{SORT_PAGE}"' in row.group(0)
+    next_step = page[page.index('class="panel next') : page.index('<ol class="slist">')]
+    assert f'href="{SORT_PAGE}"' in next_step
+    assert f'href="{SORT_PAGE}"' not in page[page.index('<ol class="slist">') :]
+
+
+@pytest.mark.django_db
+def test_after_retaking_the_sidebar_says_to_finish_the_sort_first_and_leads_back_to_it(
+    live, participant, settings  # noqa: F811
+):
+    settings.ANVILLE_SIDEBAR = True
+    compared(participant)
+
+    participant.post(RETAKE)
+
+    page = participant.get("/hub/").content.decode()
+    entry = re.search(r'<li class="[^"]*pathway-nav-comparison.*?</li>', page, re.S).group(0)
+    assert f'<span class="status-chip status-waiting">{escape(UNSORTED_PILL)}</span>' in entry
     assert UNSORTED_PILL != UNSORTED, "the pill keeps the sentence's full stop"
+    opened = participant.get(re.search(r'href="([^"]+)"', entry).group(1))
+    assert (opened.status_code, opened["Location"]) == (302, SORT_PAGE)
 
 
 @pytest.mark.django_db

@@ -8,7 +8,8 @@
 
   DRAFT. Every sentence is meant to be true of the app as built, and is checked against the ADRs on consent (0004,
   0021), observers (0005, 0007, 0008, 0014, 0016), the coach (0010, 0011, 0022, 0024), Google (0015) and Stay in touch
-  (0023, 0027). The controller, the ICO registration, retention and the companies that host the site and send its email are
+  (0023, 0027). The controller is named (New Community Church, 18 Dec), with Inconceivable R and D as its processor;
+  its address and contact, the ICO registration, retention and the companies that host the site and send its email are
   marked placeholders until the content owner answers (spec, Legalities are parked, not forgotten), and the "Draft
   wording" notice stays until the content owner signs the page off. Like the consent text, it leaves out group admins
   while no organisation is set up (ADR 0021); their paragraph comes back when the consent text's does. A change to
@@ -36,7 +37,8 @@
     <h2>Who we are</h2>
     <p>
       The controller, who decides how your information is used and is responsible for it, is
-      <mark class="placeholder">To be confirmed: the controller’s name, postal address and contact email address</mark>.
+      <strong>New Community Church</strong>
+      (<mark class="placeholder">to be confirmed: its full name, postal address and contact email address</mark>).
       Ask them anything about this notice, or about what is kept about you.
     </p>
     <p>
@@ -56,7 +58,7 @@
         you signed up and last signed in, and when you confirmed you are 18 or over.
       </li>
       <li>
-        Your consent: which version of the consent text you agreed to and when, and when you withdrew, if you did.
+        Your consent: which version of the consent text you agreed to and when, and when you paused your journey, if you did.
       </li>
       <li>
         Everything you write or choose in the journey, and your results, so you can come back to them. Some of it may
@@ -69,9 +71,10 @@
       </li>
     </ul>
     <p>
-      If you choose to sign in with Google, Google handles your sign-in under its own terms. We ask Google only for
-      your email address and basic profile (your name and profile picture), and keep what it sends with your account.
-      Nobody has to use Google: you can sign up with an email address and password instead.
+      If you choose to sign in with Google, Google handles your sign-in under its own terms. Google tells us who you
+      are there, your email address and your name. We use your first name once, to start your account with it, which
+      you can then change, and keep only who you are at Google and your address: not Google’s copy of your name, and
+      not your profile picture. Nobody has to use Google: you can sign up with an email address and password instead.
     </p>
     <h3>Who sees it</h3>
     <ul>
@@ -121,11 +124,16 @@
     <h2>If you leave your email address on the homepage</h2>
     <p>
       If you sign up under “Stay in touch”, we keep your email address, what you ticked, when you ticked each, and
-      which version of the box’s wording you saw. Only the people who run this service see the list. Each thing you
-      can tick leads to one thing, and we use your email for nothing you did not tick:
+      which version of the box’s wording you saw. If you put your church on the waitlist, we also keep which best
+      describes you: a member, a group or ministry leader, or a senior leader; and, if you choose to give them, your
+      church’s website and about how many people come on a Sunday. Only the people who run this service
+      see the list. Each thing you can tick leads to one thing, and we use your email for nothing you did not tick:
     </p>
     <ul>
-      <li><strong>Your church on the waitlist:</strong> we email you about next steps for your church.</li>
+      <li>
+        <strong>Your church on the waitlist:</strong> we email you about next steps for your church, and use what best
+        describes you, and what you tell us about your church, only for this.
+      </li>
       <li>
         <strong>News by email:</strong> we send you occasional writing on vocation, faith and work, and news of
         Whatever You Do for churches.
@@ -133,7 +141,8 @@
       <li><strong>To be contacted:</strong> someone who runs this service emails you.</li>
     </ul>
     <p>
-      If you sign up again with the same address, we add anything new you tick and keep what you ticked before.
+      If you sign up again with the same address, we add anything new you tick and keep what you ticked before. If
+      you have already told us what best describes you, or your church’s website or size, we keep your first answer.
     </p>
 
     <h2>What we send by email</h2>
@@ -144,35 +153,132 @@
       <li>If someone asks you to rate them: the weekly reminders above, until you answer, stop them or your link runs out.
         Each has a button that gives you a fresh link of your own, and the one you were sent then stops working.</li>
       <li>If you left your email address on the homepage: only what you ticked, as above. None of it is sent by this
-        site: the people who run this service copy the list into a mailing tool, or write from their own email.</li>
+        site: the people who run this service copy the list into Mailjet, our email service, or write from their own email.</li>
     </ul>
     <p>
       The first link for each person you ask to rate you, and your coach’s link, are never sent by us: you send them
       yourself.
     </p>
 
+    <h2>Why we are allowed to use it</h2>
+    {% comment %}
+      ✨ The legal basis for each use (Article 13; ticket 139, ADR 0029). Those the adviser set out on 18 Dec, and
+      those the advice did not name, which are our proposals, stated as the developer asked (18 Dec) while the adviser's
+      view of them is still open in the ticket.
+    {% endcomment %}
+    <p>Data protection law asks us to say what allows each use of your information.</p>
+    <ul>
+      <li>
+        <strong>What you write or choose in the journey, and your results:</strong> your explicit consent, because
+        some of it may be about your faith, your health or hard times you have been through. Agreeing is up to you.
+        If you don’t agree, nothing you write is stored and only your account is kept, and you can agree later. You
+        can withdraw at any time, as below. This notice and the text you agree to are version {{ consent_version }}.
+      </li>
+      <li>
+        <strong>Your ratings at the start and at the end, to see how well the journey works:</strong> your consent,
+        given by pressing “Save my answers” on those pages; “Save my answers privately” keeps them out. Where you
+        share them, we use them without your name, with how long the journey took, how many of the people you asked
+        answered, and whether a coach accepted. You can stop sharing at any time from “Your consent”.
+      </li>
+      <li>
+        <strong>Your account:</strong> your first name, email address and password, when you signed up and last
+        signed in, that you said you are 18 or over, the record of what you agreed to and when, and, if you sign in
+        with Google, who you are at Google and your address there. We need these to give you the service you signed up
+        for: without an account, and without being an adult, you can’t take the journey.
+      </li>
+      <li>
+        <strong>The emails we send you about your account and your journey:</strong> your consent, given when you
+        agree at sign-up: a password reset when you ask for one, and one email on the day you pick for your letter,
+        saying it is ready.
+      </li>
+      <li>
+        <strong>The names and email addresses of the people you ask to rate you, the name of your coach, and the
+        reminder emails to people you asked:</strong> our legitimate interest, and yours, in your being able to ask
+        people you choose for their view. They can object, and can stop the reminders from any one of them.
+      </li>
+      <li>
+        <strong>What someone you asked sends about you:</strong> their consent, given when they choose to answer after
+        reading what happens to it, which they can withdraw; and yours: by inviting someone to rate you, you consent
+        to us keeping what they send about you and showing it to you as this notice describes. If they ask to have
+        their own link emailed to them, that is sent by their consent too.
+      </li>
+      <li>
+        <strong>That your coach accepted,</strong> which includes a commitment about their own faith: their explicit
+        consent, given when they accept, which they can withdraw.
+      </li>
+      <li>
+        <strong>“Stay in touch” on the homepage:</strong> your consent, for each thing you tick: nothing is ticked
+        for you. “News by email” is
+        marketing, and is sent only because you ticked it. What best describes you and what you tell us about your
+        church are used only for the waitlist.
+      </li>
+      <li>
+        <strong>The people who run this service reaching what is stored:</strong> our legitimate interest in keeping
+        it working and putting things right when they go wrong.
+      </li>
+    </ul>
+
     <h2>Who else handles it</h2>
     <p>
       This site’s fonts, photos and video are served from the site itself, and it has no analytics or advertising
-      cookies: only the ones it needs to work, such as the one that keeps you signed in. The site is hosted, and its
-      emails sent, by companies acting on our behalf:
-      <mark class="placeholder">To be confirmed: the hosting company, the email service, and the mailing tool the sign-up list is sent from, and where they
-        keep the data</mark>.
+      cookies: only the ones it needs to work, such as the one that keeps you signed in. These companies handle
+      information on our behalf (<mark class="placeholder">to be confirmed: that each has accepted a data
+        processing agreement with us</mark>):
+    </p>
+    <ul>
+      <li>
+        <strong>Inconceivable R and D</strong> builds and runs this service for New Community Church, under an
+        agreement with it, and so are “the people who run this service” wherever this notice says that.
+      </li>
+      <li>
+        <strong>Hetzner</strong> hosts the site and its backups, in the European Union.
+      </li>
+      <li>
+        <strong>Mailjet</strong> sends the emails this site sends itself: those about your account, reminders to
+        people asked to rate someone, and a link someone asks to have emailed to them. It is also what the “Stay in
+        touch” list is sent from. It keeps its data in the European Union.
+      </li>
+    </ul>
+    <p>
+      <strong>Google</strong> is different: if you choose to sign in with Google, Google handles your sign-in under
+      its own terms and privacy policy, not on our behalf.
+    </p>
+    <p>
+      <strong>Outside the UK.</strong> The European Union is outside the UK, but UK law treats it as protecting
+      personal information adequately, so nothing further is needed for information kept there. We do not send your
+      information anywhere else.
     </p>
 
     <h2>How long it is kept</h2>
-    <p>
-      <mark class="placeholder">To be confirmed: how long each kind of information is kept, and what is deleted when</mark>.
-      Until that is decided, nothing is deleted after a set time.
-    </p>
+    <ul>
+      <li>
+        <strong>If you take the journey:</strong> for 12 months after you finish it. Then we delete your account and
+        everything in it, as withdrawing does, below. We email you a month before, and you can choose “Keep my data”
+        on “Your consent” to have it kept until you say otherwise. If you sealed a letter to open later than those 12
+        months, we keep everything until a month after the letter opens.
+      </li>
+      <li>What you withdraw is deleted at once, as below.</li>
+      <li>
+        <mark class="placeholder">To be confirmed: how long an unfinished journey, an address left under “Stay in
+          touch”, and backups are kept</mark>.
+      </li>
+    </ul>
 
     <h2>How to withdraw</h2>
     <ul>
       <li>
         <strong>If you take the journey:</strong> withdraw your consent at any time from “Your consent”, linked at the
-        foot of your hub. That closes the journey until you agree again, and the links you gave your coach and the
-        people you asked to rate you stop working. For now, what you have already written is kept. To have your
-        account and everything kept with it deleted, ask the controller.
+        foot of your hub. Withdrawing deletes, straight away, everything you have written or chosen and your results,
+        your letter to your future self, the names and email addresses of the people you asked to rate you and
+        everything they sent, your coach’s name and their answer, and your account. It can’t be undone, and the links
+        you gave your coach and the people you asked stop working. You are told all this, and asked to confirm, before
+        anything is deleted. Copies may remain in our backups until those backups expire; we don’t use them for
+        anything else.
+      </li>
+      <li>
+        <strong>If you would rather pause:</strong> “Your consent” also lets you pause your journey. Pausing closes it
+        until you resume, and your coach and the people you asked to rate you can’t use their links meanwhile.
+        Everything you have written is kept, and a pause lasts until you end it.
       </li>
       <li>
         <strong>If someone asked you to rate them:</strong> withdraw through the link of your own you were shown when
@@ -189,8 +295,27 @@
         list.
       </li>
     </ul>
+    <h2>Your rights</h2>
+    <p>You can ask the controller, by writing to the contact address above:</p>
+    <ul>
+      <li>for a copy of what is kept about you;</li>
+      <li>to have it corrected, or deleted;</li>
+      <li>
+        to restrict how it is used: to have it kept but not used, for instance while something you have questioned is
+        looked into;
+      </li>
+      <li>
+        for what you gave us yourself in a form you can take elsewhere (data portability), where we hold it by your
+        consent or to give you the service;
+      </li>
+      <li>
+        to object to any use that rests on our legitimate interests, above. We then stop unless we have a compelling
+        reason not to, and tell you which.
+      </li>
+    </ul>
     <p>
-      You can also ask the controller for a copy of what is kept about you, or to have it corrected or deleted.
+      Where a use rests on your consent you can withdraw it at any time, as above. That does not undo what was done
+      before you withdrew. We answer within a month, and it costs nothing.
     </p>
 
     <h2>How to complain</h2>

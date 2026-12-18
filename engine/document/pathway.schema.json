@@ -224,6 +224,14 @@
           "type": "integer",
           "minimum": 3
         },
+        "invitation": {
+          "description": "What opens the page an observer's link leads to: who is asking, what is asked and how long it takes, with nothing of privacy (ticket 135). With it, `privacy_notice` is the fuller notice behind `in_brief`'s link, on the same page. `_words_` is italics. {name} is replaced with the participant's name. Paragraphs are separated by a blank line.",
+          "$ref": "#/$defs/text"
+        },
+        "in_brief": {
+          "description": "With `invitation`: a short word on confidentiality beneath it. `[words](privacy)` links to the privacy page and `[words](details)` opens the fuller notice, `privacy_notice`; `_words_` is italics. {name} is replaced with the participant's name.",
+          "$ref": "#/$defs/text"
+        },
         "privacy_notice": {
           "description": "What an observer is told before any question: who asked, what is stored, what the participant will and will not see, and how to withdraw. Paragraphs are separated by a blank line. {name} is replaced with the participant's name. The engine's own draft when left out.",
           "$ref": "#/$defs/text"
@@ -319,6 +327,43 @@
         "results_title": {
           "description": "The results page's title. {name} is replaced with the participant's name.",
           "$ref": "#/$defs/text"
+        },
+        "finished": {
+          "description": "What the hub says in place of its next step once every section is complete (ticket 137). Without it, the engine's 'Nothing is waiting for you right now.'",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["heading"],
+          "properties": {
+            "heading": { "description": "The congratulation.", "$ref": "#/$defs/text" },
+            "sentence": { "description": "A sentence beneath the heading.", "$ref": "#/$defs/text" },
+            "letter": { "description": "Shown only while a letter is sealed and not yet open. {date} is the day it opens.", "$ref": "#/$defs/text" },
+            "after": { "description": "What the authors hope comes next. A blank line starts a new paragraph.", "$ref": "#/$defs/text" },
+            "ratings": {
+              "description": "A link from the finished hub to a page showing each rating asked in the first section beside the same question asked again later (ticket 56). Shown only once everything is finished, so the first never anchors the second.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["link", "heading", "start", "end"],
+              "properties": {
+                "link": { "description": "The words of the link on the finished hub.", "$ref": "#/$defs/text" },
+                "heading": { "description": "The page's heading.", "$ref": "#/$defs/text" },
+                "intro": { "description": "A sentence under the heading.", "$ref": "#/$defs/text" },
+                "start": { "description": "The column of ratings given at the start.", "$ref": "#/$defs/text" },
+                "end": { "description": "The column of ratings given at the end.", "$ref": "#/$defs/text" }
+              }
+            },
+            "feedback": { "description": "The words of the link that opens an email for feedback, to the deployment's feedback address. Shown only where there is an address.", "$ref": "#/$defs/text" },
+            "share": {
+              "description": "A way to share the course: by an email the participant sends themselves, by copying the homepage's link, or by copying an invitation. Nothing is sent by the site.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["heading", "invitation"],
+              "properties": {
+                "heading": { "description": "What opens the ways to share.", "$ref": "#/$defs/text" },
+                "invitation": { "description": "The invitation to copy, and the body of the email. {link} is the homepage's address.", "$ref": "#/$defs/text" },
+                "email_subject": { "description": "The subject of the email.", "$ref": "#/$defs/text" }
+              }
+            }
+          }
         },
         "disclaimer": { "$ref": "#/$defs/text" },
         "generalist": {
@@ -696,6 +741,18 @@
           "description": "A line shown just above the button that completes the section, until it is complete, such as when to come back and press it.",
           "$ref": "#/$defs/text"
         },
+        "shares_ratings": {
+          "description": "For a section that ends in ratings (ticket 144): its finish is two presses in place of one. One lets the ratings be analysed, without the participant's name, and is their consent to it; the other keeps them out. A press that says neither keeps them out.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["note", "share_label", "private_label"],
+          "properties": {
+            "note": { "description": "What sharing means, said just above the two presses.", "$ref": "#/$defs/text" },
+            "share_label": { "description": "The press that finishes the section and lets the ratings be analysed.", "$ref": "#/$defs/text" },
+            "private_label": { "description": "The press that finishes the section and keeps the ratings out of analysis.", "$ref": "#/$defs/text" },
+            "seal_note": { "description": "Said above them where the press also seals a letter, since neither press's words say so.", "$ref": "#/$defs/text" }
+          }
+        },
         "to_finish": {
           "description": "What finishing this section takes, as the hub's note under a section requiring it says it after 'Opens once you've', such as 'added at least {min} people in {title}'. {title} is the section's title, in italics; {section} is what the hub calls it, such as 'Section 1'; {min} is the minimum of the section's own links_issued clause, of which it must have exactly one. Unfinished sections sharing one are named together, as 'completed Sections 1 and 2'. Without one, the note says 'finished' and the title.",
           "$ref": "#/$defs/text"
@@ -966,6 +1023,15 @@
         },
         "coach_accepted": { "description": "What the coach reads once they accept. {name} is the participant's name.", "$ref": "#/$defs/text" },
         "coach_declined": { "description": "What the coach reads once they decline, said as a good outcome. {name} is the participant's name.", "$ref": "#/$defs/text" },
+        "most_doubts": {
+          "description": "The most answers other than Yes that still give a second thought, which the participant may go past; one more means trying someone else. Without it, the prototype's 2 (ticket 132).",
+          "type": "integer",
+          "minimum": 1
+        },
+        "second_thought_heading": { "description": "The heading of the second thought, in place of the engine's 'Worth a second thought' (ticket 132).", "$ref": "#/$defs/text" },
+        "second_thought_body": { "description": "What the second thought says above the answers that gave pause, in place of the engine's sentences. {name} is the candidate's name.", "$ref": "#/$defs/text" },
+        "second_thought_go": { "description": "The button that chooses the candidate anyway. {name} is the candidate's name.", "$ref": "#/$defs/text" },
+        "second_thought_back": { "description": "The button that starts again with someone else.", "$ref": "#/$defs/text" },
         "questions": {
           "description": "Asked in order as 'Do you think <name>…', then the question.",
           "type": "array",
@@ -981,6 +1047,11 @@
               },
               "critical": {
                 "description": "A No to a critical question means trying someone else, whatever the other answers.",
+                "type": "boolean",
+                "default": false
+              },
+              "stops_if_unsure": {
+                "description": "A Not sure to this question means trying someone else too, as its No does (ticket 132). Elsewhere a Not sure only counts toward `most_doubts`.",
                 "type": "boolean",
                 "default": false
               },

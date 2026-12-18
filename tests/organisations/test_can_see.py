@@ -4,7 +4,7 @@ consent, and only through a permission on a group they are a member of or on tha
 
 import pytest
 
-from access.consent import current_text_version, withdraw
+from access.consent import current_text_version, pause
 from access.models import Consent
 from organisations.models import Group, Membership, Organisation, Permission
 from organisations.visibility import PROGRESS, can_see
@@ -83,7 +83,7 @@ def test_an_organisation_admin_does_not_see_a_participant_in_none_of_its_groups(
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize("consent", ["missing", "withdrawn", "outdated"])
+@pytest.mark.parametrize("consent", ["missing", "paused", "outdated"])
 def test_a_member_without_current_consent_is_not_seen(church, admin, django_user_model, monkeypatch, consent):
     Permission.objects.create(holder=admin, capability=Permission.Capability.MANAGE, organisation=church)
     if consent == "missing":
@@ -91,8 +91,8 @@ def test_a_member_without_current_consent_is_not_seen(church, admin, django_user
     else:
         member = consented(django_user_model, "member")
     Membership.objects.create(participant=member, group=group_in(church))
-    if consent == "withdrawn":
-        withdraw(member)
+    if consent == "paused":
+        pause(member)
     if consent == "outdated":
         monkeypatch.setattr("access.consent.CONSENT_TEXT_VERSION", current_text_version() + 1)
 

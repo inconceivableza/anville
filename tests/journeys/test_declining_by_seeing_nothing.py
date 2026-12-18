@@ -158,7 +158,7 @@ def test_with_a_decline_the_voices_card_has_all_answers_once_the_rest_have_answe
     decline_through(links[0])
     answer_through(*links[1:])
 
-    assert tag_of(voices_card(voices)) == "All answers received"
+    assert tag_of(voices_card(voices)) == f"{len(PEOPLE)} answers received"  # ✨ "All answers received" until ticket 131
 
 
 @pytest.mark.django_db

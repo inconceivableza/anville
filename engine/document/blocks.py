@@ -445,6 +445,10 @@ BLOCK_TYPES = {
                 "coach_invitation",
                 "coach_accepted",
                 "coach_declined",
+                "second_thought_heading",
+                "second_thought_body",
+                "second_thought_go",
+                "second_thought_back",
             ),
             text_lists=(("questions", ("question", "note", "why", "coach_note", "coach_why", "commitment")),),
             # ✨ An anchor on the checklist that opens its page would scroll past the page's title (ticket 82).
@@ -531,8 +535,8 @@ COMPARISON_STATUSES = {
 
 
 # ✨ What a comparison signpost says in place of its status between a retake and the new sort, as `(link, rest)`: the
-# words leading back to the sort, then the rest of the sentence. Its card makes the first part the link; the hub's row
-# and the sidebar show the two as one pill, without the full stop, as their other pills have none. Short, so the pill
+# words leading back to the sort, then the rest of the sentence. Its card makes the first part the link; the
+# sidebar shows the two as one pill, without the full stop, as its other pills have none. Short, so the pill
 # wraps over no more than three lines in its narrow column (hand check of 18 Nov).
 COMPARISON_UNSORTED = ("Finish your evaluation", "first.")
 

@@ -5,9 +5,12 @@ import hashlib
 import json
 import mimetypes
 from datetime import date
+from email.utils import parseaddr
 from typing import NamedTuple
+from urllib.parse import quote
 
 from django.conf import settings
+from django.utils.formats import date_format
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.humanize.templatetags.humanize import apnumber
@@ -19,10 +22,10 @@ from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.debug import sensitive_post_parameters
-from django.views.decorators.http import require_http_methods, require_POST
+from django.views.decorators.http import require_GET, require_http_methods, require_POST
 from django.views.decorators.vary import vary_on_headers
 
-from access.consent import consent_required
+from access.consent import consent_required, current_text_version
 from access.models import name_shown_for
 from engine.document import (
     BLOCK_TYPES,
@@ -64,6 +67,7 @@ from engine.document.coach import (
     candidate_name_from_form,
     checklist_answers,
     checklist_answers_from_form,
+    MOST_DOUBTS,
     checklist_outcome,
     coach_answer_from_form,
     coach_confirmed,
@@ -117,6 +121,7 @@ from engine.hub import (
 from engine.document.observers import (
     link_lifetime,
     minimum_observers,
+    invitation as observer_invitation,
     privacy_notice,
     relationship_from_form,
     relationship_question,
@@ -135,7 +140,7 @@ from engine.models import (
     Result,
     SealedLetter,
 )
-from engine import demo_shortcuts, reminders, scenario_loading, stay_in_touch
+from engine import demo_shortcuts, enquiry, reminders, scenario_loading, stay_in_touch
 from engine.document.tie_break import pair_plan, reweigh
 from engine.results import comparison_page, pair_page, results_page
 
@@ -218,6 +223,14 @@ def home(request):
         return render(request, "engine/stay_in_touch.html", {"stay": stay}, status=status)
     begin = reverse("hub") if request.user.is_authenticated else reverse("account_signup")
     return render(request, "engine/home.html", {"begin": begin, "stay": stay}, status=status)
+
+
+@require_GET
+def spiritual_direction_enquiry(request):
+    """✨ Where the homepage's "Enquire about spiritual direction" leads (ticket 130): on to an email in the visitor's
+    own email program, to the spiritual director, with its subject and opening words filled in. Nothing is sent or
+    kept here, and the page it came from stays as it was, since a `mailto:` opens no page."""
+    return enquiry.opens_the_email()
 
 
 # ✨ The photographs the stylesheet draws on the homepage and behind the hub's next step, and the two the homepage's
@@ -391,8 +404,9 @@ def credits_page(request):
 
 def privacy(request):
     """✨ The privacy notice (ticket 100), open to anyone: visitors, observers and coaches have no account, and a
-    participant reads it before consenting."""
-    return render(request, "engine/privacy.html")
+    participant reads it before consenting. It says which version it is, the one a consent is recorded against
+    (ticket 139)."""
+    return render(request, "engine/privacy.html", {"consent_version": current_text_version()})
 
 
 @login_required
@@ -434,10 +448,92 @@ def hub(request):
             "waiting_sentence": waiting.waiting_sentence(minimum) if waiting is not None else None,
             "waiting_way": _waiting_way(state.version.document, hub),
             "name": name_shown_for(state.response.participant) if state.response else None,
+            "finished": _finished(state, hub),
             # ✨ Demo only (ticket 113): the sections the hidden shortcut offers to open.
             "demo_shortcut": demo_shortcuts.offered(state.version.document, hub) if demo_shortcuts.tools_on() else [],
         },
     )
+
+
+def _finished(state, hub):
+    """✨ What the hub says once every counted section is complete (ticket 137), in the pathway's own words
+    (`presentation.finished`), or None while a section remains or where the pathway words none, when the hub says what
+    it always did. The day a sealed letter opens is said only while one is sealed and still shut.
+
+    Sharing and feedback are the participant's own acts: an email from their own email program, or their own
+    clipboard. The link shared is the homepage's, the same for everyone, so nothing offered names them. Feedback goes
+    to the deployment's feedback address, or else where the site's own email comes from.
+    """
+    wording = state.version.document.get("presentation", {}).get("finished")
+    if wording is None or hub.total == 0 or hub.complete < hub.total:
+        return None
+    said = {
+        part: text_for(wording[part], "participant") for part in ("heading", "sentence", "after") if part in wording
+    }
+    letter = None
+    if state.response is not None and "letter" in wording:
+        letter = state.response.sealed_letters.filter(opened_at__isnull=True).order_by("opens_on").first()
+    if letter is not None:
+        opens_on = date_format(letter.opens_on, "j F Y")
+        said["letter"] = text_for(wording["letter"], "participant").replace("{date}", opens_on)
+    if "ratings" in wording and _rating_pairs(state):
+        said["ratings"] = text_for(wording["ratings"]["link"], "participant")
+    address = settings.ANVILLE_FEEDBACK_EMAIL or parseaddr(settings.DEFAULT_FROM_EMAIL)[1]
+    if "feedback" in wording and address:
+        subject = quote(f"Feedback on {text_for(state.version.document['title'], 'participant')}", safe="")
+        label = text_for(wording["feedback"], "participant")
+        said["feedback"] = {"label": label, "href": f"mailto:{address}?subject={subject}"}
+    if "share" in wording:
+        share = wording["share"]
+        link = f"{settings.ANVILLE_SITE_URL}/"
+        invitation = text_for(share["invitation"], "participant").replace("{link}", link)
+        subject = text_for(share.get("email_subject", share["heading"]), "participant")
+        said["share"] = {
+            "heading": text_for(share["heading"], "participant"),
+            "link": link,
+            "invitation": invitation,
+            "email": f"mailto:?subject={quote(subject, safe='')}&body={quote(invitation, safe='')}",
+        }
+    return said
+
+
+def _rating_pairs(state):
+    """✨ Each agreement scale of the track's first section whose question is asked again, word for word, in a later
+    one, beside that later one, with what the participant answered to each (ticket 56): [{"prompt", "start", "end"}].
+    Paired by the question itself, so a pathway's five are five and the prototype's four are four, and one asked
+    only once has no pair. A pair missing either answer is left out."""
+    def scales(sections):
+        return [block for section in sections for block in section["blocks"] if block["type"] == "agreement_scale"]
+
+    first, later = state.sections[:1], state.sections[1:]
+    asked_again = {text_for(block["prompt"], "participant"): block for block in scales(later)}
+    pairs = []
+    for block in scales(first):
+        prompt = text_for(block["prompt"], "participant")
+        again = asked_again.get(prompt)
+        start, end = state.answers.get(block["id"]), state.answers.get(again["id"]) if again else None
+        if start is not None and end is not None:
+            pairs.append({"prompt": prompt, "start": start, "end": end})
+    return pairs
+
+
+@login_required
+@consent_required
+def ratings(request):
+    """✨ The participant's starting ratings beside the same questions answered at the end (ticket 56; the content
+    owner, 18 Dec), from the finished hub's link. Only once every section is complete, when both sets are fixed:
+    before then it leads back to the hub, so the first set can never anchor the second. A pathway that words no such
+    page has none."""
+    state = _participant(request.user)
+    if state.version is None:
+        return redirect("hub")
+    hub = _hub_of(state)
+    wording = state.version.document.get("presentation", {}).get("finished", {}).get("ratings")
+    pairs = _rating_pairs(state) if wording else []
+    if not pairs or hub.total == 0 or hub.complete < hub.total:
+        return redirect("hub")
+    said = {part: text_for(text, "participant") for part, text in wording.items()}
+    return render(request, "engine/ratings.html", {"said": said, "pairs": pairs})
 
 
 def _comparison_next(hub, comparison):
@@ -485,9 +581,9 @@ def _next_look(hub, coach_wait):
 
 
 def _hub_comparison(state):
-    """✨ The document's comparison signpost as the hub shows it, in a row and beside "Invite people" on the Five trusted
-    voices card (ticket 67b): its status and press as its section's card has them (`_comparison_signpost_shown`), with
-    its title, the section it is in and the part of that section holding its sort, after which its row is listed, or
+    """✨ The document's comparison signpost as the sidebar lists it and the hub shows it beside "Invite people" on the
+    Five trusted voices card (ticket 67b; the hub had a row for it too until 1 Dec): its status and press as its section's card has them (`_comparison_signpost_shown`), with
+    its title, the section it is in and the part of that section holding its sort, after which the sidebar lists it, or
     None where its sort is not in a part of that section, as in *Whatever You Do*'s Section 2, which lists it first
     (ticket 87), and whether the comparison is `locked`, shut with its section (fix-19), when nothing leads to it. None
     before there is a result, and for a pathway without one."""
@@ -839,6 +935,9 @@ def complete_section(request, section_id):
     with transaction.atomic():
         participant_response = state.stored_response(request.user)
         participant_response.complete_section(section_id, fixed_block_ids=fixed_block_ids)
+        if "shares_ratings" in section:
+            # ✨ Only the press that says so shares them (ticket 144): any other press, or none, keeps them private.
+            participant_response.share_ratings(section_id, request.POST.get("ratings") == "shared")
         if letter is not None:
             SealedLetter.seal(participant_response, letter["id"], opens_on)
     if letter is not None:
@@ -1236,7 +1335,7 @@ def _checklist_step(block, to, posted, coach_kept=None):
         given = checklist_answers_from_form(questions, posted)
     except AnswerRefused as refused:
         return {"screen": "questions", "name": name, "answers": given, "refusal": str(refused)}
-    outcome = checklist_outcome(questions, given)
+    outcome = checklist_outcome(questions, given, block.get("most_doubts", MOST_DOUBTS))
     if outcome.verdict == "stop" or (outcome.verdict == "confirm" and to == "outcome"):
         return {"screen": outcome.verdict, "name": name, "answers": given, "outcome": outcome}
     # ✨ Going ahead: all Yes, or "I'm still confident" past a second thought.
@@ -1287,6 +1386,11 @@ def _checklist_screen(
         "count": apnumber(len(questions)),
         "flags": [question for question in questions if question["id"] in flagged],
         "critical_no": bool(outcome and outcome.critical_no),
+        # ✨ The second thought's own wording, where the checklist gives any (ticket 132), naming the candidate.
+        "second_thought": {
+            part: text.get(f"second_thought_{part}", "").replace("{name}", name or "")
+            for part in ("heading", "body", "go", "back")
+        },
         "confident": confident,
         "refusal": refusal,
         "coach": coach,
@@ -2481,7 +2585,13 @@ def _landing(request, invitation, action, frozen=None):
     shown = render(
         request,
         "engine/observer_landing.html",
-        {"notice": privacy_notice(document, name), "name": name, "action": action, "frozen": frozen},
+        {
+            "notice": privacy_notice(document, name),
+            "invitation": observer_invitation(document, name),
+            "name": name,
+            "action": action,
+            "frozen": frozen,
+        },
     )
     shown["Cache-Control"] = "no-store"
     return shown
@@ -2842,6 +2952,12 @@ def _observers_page(request, secret, came_by_link=False):
     context = {
         "name": name,
         "own_link": request.build_absolute_uri(reverse("observe", args=[secret])) if came_by_link else None,
+        # ✨ Where the line under the sort posts to have the link emailed (ticket 135), or None where it can't be.
+        "email_link_at": (
+            reverse("email_own_link", args=[secret])
+            if came_by_link and reminders.can_be_emailed(invitation.contact)
+            else None
+        ),
         "assessment": assessment,
         "sent": sent,
         "declined": declined,
@@ -2849,6 +2965,23 @@ def _observers_page(request, secret, came_by_link=False):
         "withdraw_at": withdraw_at,
     }
     shown = render(request, "engine/observer.html", context)
+    shown["Cache-Control"] = "no-store"
+    return shown
+
+
+@require_POST
+def email_own_link(request, token):
+    """✨ An observer asking for their own link to be emailed to them (ticket 135), from the line under their sort. It
+    goes only to the address the participant gave for them, which no page shows, and only for a link that is theirs
+    and working; anything else gets the one refusal, naming nobody. A press soon after another sends nothing more,
+    and is told the same as one that sent, so the answer says nothing of the address either way. The answer is the
+    pop-up's words alone, for htmx to put in its place, so the sort under it is left as it is."""
+    invitation = Invitation.claimed_by(token)
+    if invitation is None or not reminders.can_be_emailed(invitation.contact):
+        return _refuse_link(request)
+    reminders.email_own_link(invitation, settings.ANVILLE_SITE_URL + reverse("observe", args=[token]))
+    _, name = _asked_by(invitation)
+    shown = render(request, "engine/own_link_emailed.html", {"name": name})
     shown["Cache-Control"] = "no-store"
     return shown
 
@@ -3208,6 +3341,12 @@ def _section_page(state, section, page=1, issued=None, demo=None, rows_back=None
             "complete_label": press["label"] if press else _complete_label(section),
             # ✨ The line above the finish, such as when to come back and press it (ticket 106), or None.
             "complete_note": text_for(section["complete_note"], "participant") if "complete_note" in section else None,
+            # ✨ Its finish as two presses, one sharing its ratings for analysis and one not (ticket 144), or None.
+            "shares_ratings": (
+                {part: text_for(text, "participant") for part, text in section["shares_ratings"].items()}
+                if "shares_ratings" in section
+                else None
+            ),
             "is_part": "part_of" in section,
             # ✨ On a part's last page, the finish of the section it is the last thing in, if it is (ticket 88).
             "finish": _finish_of(state, section) if is_last else None,
@@ -3443,8 +3582,8 @@ def _comparison_signpost_shown(state, block):
     to the sort (29 Oct), in `COMPARISON_UNSORTED`'s words. That is while the sort's section, or the one it is part
     of, stays finished, as a retake leaves it; before the first sort it cannot be. Where the document puts the freeze
     warning beside the press, `warning` is that warning while a press would freeze answer collection, or None; and
-    `signpost` is the address of the signpost on its page, where a hub row or sidebar entry with no room for the
-    warning leads meanwhile (ticket 106)."""
+    `signpost` is the address of the signpost on its page, where the sidebar's entry and the voices card, with no room
+    for the warning, lead meanwhile (ticket 106)."""
     if block["type"] != "comparison_signpost":
         return None
     sort = block["sort"]

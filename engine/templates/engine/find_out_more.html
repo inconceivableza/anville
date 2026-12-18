@@ -1,0 +1,8 @@
+{# Copyright (C) New Community Church SE London 2026. #}
+{# For licensing information see ../../../LICENSE.md #}
+{% comment %}
+  ✨ A way to the homepage for someone who never signed up: an observer, once they have sent, and a coach (ticket 134).
+  In a new tab, so their own link stays open, and with no referrer, since the address they are on holds their link's
+  token, which the homepage must not be handed.
+{% endcomment %}
+<p class="find-out-more"><a href="{% url 'home' %}" target="_blank" rel="noopener noreferrer">Find out more about Whatever You Do (opens in a new tab)</a></p>

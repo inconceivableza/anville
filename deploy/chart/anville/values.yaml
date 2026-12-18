@@ -65,6 +65,9 @@ email:
   # The address messages come from (DEFAULT_FROM_EMAIL), Django's own included (SERVER_EMAIL). The provider is the EMAIL_URL secret; without it
   # email is fake, and each message is written to the pod's log.
   from: ""
+  # Where a participant who has finished is invited to send feedback (ANVILLE_FEEDBACK_EMAIL), by an email of their
+  # own. Empty, it goes to `from`, which someone should then read.
+  feedback: ""
   # What every message from a staging environment says, in its subject as [TEST] and at the top of its body.
   # A staging environment may reword it and may not empty it; a production environment never carries it.
   disclaimer: >-
@@ -103,9 +106,19 @@ reminders:
   # When the daily run goes, in UTC: morning in the UK, clear of the backup's and the session clearing's hours.
   schedule: "0 8 * * *"
 
+retention:
+  # Whether data is removed 12 months after a participant finishes, unless they chose to keep it, each told by email a
+  # month before (remove_old_data, run daily; ticket 145). On by default, as it is what the privacy notice says is
+  # done. Needs a hostname and EMAIL_URL to tell anyone, and nobody is removed who was not told, so without email it
+  # removes nothing. Addresses at example domains are never told, so a demo's made-up people stay.
+  enabled: true
+  # When the daily run goes, in UTC, after the letters'.
+  schedule: "30 8 * * *"
+
 letters:
   # Whether a participant is emailed, at their own address, that their sealed letter has reached its date and is ready
-  # (send_letter_emails, run daily). Needs a hostname and EMAIL_URL, as reminders do. Waits on ticket 62.
-  enabled: false
+  # (send_letter_emails, run daily). Needs a hostname and EMAIL_URL, as reminders do. On by default (the developer, 18
+  # Dec): it emails only the participant, at their own address, about their own letter. Set false to switch it off.
+  enabled: true
   # When the daily run goes, in UTC: morning in the UK, after the reminders.
   schedule: "15 8 * * *"

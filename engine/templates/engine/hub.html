@@ -98,6 +98,43 @@
                 <span class="pill-arrow"><svg width="10" height="10"><use href="#arrow"/></svg></span>
               </a>
             </section>
+          {% elif finished %}
+            {% comment %}
+              ✨ Every section is complete (ticket 137): the pathway's own ending, in place of "Nothing is waiting".
+              Sharing is behind its own heading, a <details>, so it opens without JavaScript: an email the participant
+              sends themselves, the homepage's link, and an invitation, each of the last two with the Copy button the
+              coach's link has. Feedback is an email of their own too. Nothing here is sent by the site.
+            {% endcomment %}
+            <section class="panel next finished {{ next_look }}">
+              <h2>{{ finished.heading }}</h2>
+              {% if finished.sentence %}<p>{{ finished.sentence }}</p>{% endif %}
+              {% if finished.letter %}<p>{{ finished.letter }}</p>{% endif %}
+              {% if finished.after %}{{ finished.after|linebreaks }}{% endif %}
+              {% if finished.ratings %}
+                <p><a class="finished-feedback" href="{% url 'ratings' %}">{{ finished.ratings }}</a></p>
+              {% endif %}
+              {% if finished.feedback %}
+                <p><a class="finished-feedback" href="{{ finished.feedback.href }}">{{ finished.feedback.label }}</a></p>
+              {% endif %}
+              {% if finished.share %}
+                <details class="finished-share">
+                  <summary class="pill">{{ finished.share.heading }}</summary>
+                  <div class="finished-share-ways">
+                    <a class="pill ghost" href="{{ finished.share.email }}">Share by email</a>
+                    <div class="invitation-link-row">
+                      <label class="sr" for="share-link">The link to share</label>
+                      <input type="text" id="share-link" value="{{ finished.share.link }}" readonly>
+                      <button type="button" class="pill ghost invitation-copy" data-copy="share-link">Copy link</button>
+                    </div>
+                    <div class="invitation-link-row">
+                      <label class="sr" for="share-invitation">An invitation to share</label>
+                      <textarea id="share-invitation" rows="5" readonly>{{ finished.share.invitation }}</textarea>
+                      <button type="button" class="pill ghost invitation-copy" data-copy="share-invitation">Copy invitation</button>
+                    </div>
+                  </div>
+                </details>
+              {% endif %}
+            </section>
           {% else %}
             <div class="panel next {{ next_look }}">
               <h2>Nothing is waiting for you right now.</h2>
@@ -106,7 +143,7 @@
           {% endif %}
           <ol class="slist">
             {% for entry in hub.outline %}
-              {% include "engine/hub_section.html" with section=entry.section parts=entry.parts %}
+              {% include "engine/hub_section.html" with section=entry.section %}
             {% endfor %}
           </ol>
           <aside class="side">

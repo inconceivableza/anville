@@ -38,6 +38,11 @@
         "once_only": true,
         "estimate": "About 10 minutes",
         "complete_label": "Continue →",
+        "shares_ratings": {
+          "note": "Sharing these ratings with Whatever You Do is done anonymously and allows us to report on how effective the process is.",
+          "share_label": "Save my answers",
+          "private_label": "Save my answers privately"
+        },
         "wizard_steps": [
           {
             "verse": "For we are his workmanship, created in Christ Jesus for good works, which God prepared beforehand, that we should walk in them.",
@@ -58,7 +63,7 @@
         ],
         "welcome": {
           "heading": "Welcome, {name}",
-          "sentence": "You’re all set. Section 1 starts with the strengths evaluation, which takes about 7 minutes.",
+          "sentence": "You’re all set. How you've been designed starts with the strengths evaluation, which takes about 7 minutes.",
           "button": "Continue →",
           "verse": "Whatever you do, work heartily, as for the Lord and not for men",
           "reference": "Colossians 3:23",
@@ -147,7 +152,7 @@
         "number": "01",
         "requires": ["onboarding"],
         "to_finish": "completed {section}",
-        "complete_label": "I've finished Section 1",
+        "complete_label": "I've finished this section",
         "next_step": {
           "heading": "Start with your gifts.",
           "sentence": "Start with the strengths evaluation, which takes about 7 minutes."
@@ -262,7 +267,7 @@
           "with_sections": "Opens once you've {sections}, and at least {minimum} people you invite have answered."
         },
         "to_finish": "completed {section}",
-        "complete_label": "I've finished Section 2",
+        "complete_label": "I've finished this section",
         "complete_note": "When you've finished Workbook 1, come back here to say so.",
         "next_step": {
           "waiting": "{section}'s Workbook 1 opens once at least {minimum} of the people you invited have answered and you've seen how others see you."
@@ -279,7 +284,7 @@
             "type": "download",
             "file": "whatever-you-do-workbook-1.pdf",
             "body": "Workbook 1, to work through on paper: two readings on how you've been designed, then a conversation with your coach about your results, your own answers and the answers others gave.\n\nIt is the first of four for the middle of the course, one for each of Sections 2 to 5.",
-            "button_label": "Download Workbook 1 (PDF)",
+            "button_label": "Download Workbook 1: Your gifts, seen together (PDF)",
             "after_comparison": {
               "sort": "strengths-sort",
               "message": "This opens once you've seen how others see you. That needs at least 3 of the people you invited to answer."
@@ -294,7 +299,7 @@
         "estimate": "About 30–40 minutes",
         "requires": ["designed", "walk-with-a-coach", "trusted-voices"],
         "to_finish": "completed {section}",
-        "complete_label": "I've finished Section 3",
+        "complete_label": "I've finished this section",
         "complete_note": "When you've finished Workbook 2, come back here to say so.",
         "blocks": [
           {
@@ -302,7 +307,7 @@
             "type": "download",
             "file": "whatever-you-do-workbook-2.pdf",
             "body": "Workbook 2, to work through on paper: mapping your story, and what has happened in each season of it.\n\nYou will need a pen, a Bible, and somewhere you’re unlikely to be interrupted. Your ‘gifts and talents’ results may not be fully complete, as it can take a while to get others to provide their evaluations of you – don’t let that stop you making progress on your journey.",
-            "button_label": "Download Workbook 2 (PDF)"
+            "button_label": "Download Workbook 2: The shape of your life (PDF)"
           }
         ]
       },
@@ -323,15 +328,15 @@
           "with_sections": "Opens once you've {sections}, and your coach has accepted."
         },
         "to_finish": "completed {section}",
-        "complete_label": "I've finished Section 4",
-        "complete_note": "When you've finished Workbook 3, come back here to say so, and Section 5 opens.",
+        "complete_label": "I've finished this section",
+        "complete_note": "When you've finished Workbook 3, come back here to say so, and Growth plan opens.",
         "blocks": [
           {
             "id": "calling-pdf",
             "type": "download",
             "file": "whatever-you-do-workbook-3.pdf",
             "body": "Workbook 3, to work through on paper: narrowing your calling to a sentence, then opening it back up.",
-            "button_label": "Download Workbook 3 (PDF)"
+            "button_label": "Download Workbook 3: Putting your calling into words (PDF)"
           }
         ]
       },
@@ -342,15 +347,15 @@
         "estimate": "About 30–40 minutes",
         "requires": ["calling"],
         "to_finish": "completed {section}",
-        "complete_label": "I've finished Section 5",
-        "complete_note": "When you've finished Workbook 4, come back here to say so, and Section 6, a letter to your future self, opens.",
+        "complete_label": "I've finished this section",
+        "complete_note": "When you've finished Workbook 4, come back here to say so, and A letter to your future self opens.",
         "blocks": [
           {
             "id": "growth-pdf",
             "type": "download",
             "file": "whatever-you-do-workbook-4.pdf",
             "body": "Workbook 4, to work through on paper: turning all of it into something you will actually do.",
-            "button_label": "Download Workbook 4 (PDF)"
+            "button_label": "Download Workbook 4: Growth plan (PDF)"
           }
         ]
       },
@@ -360,7 +365,13 @@
         "number": "06",
         "estimate": "About 15 minutes",
         "requires": ["growth"],
-        "complete_label": "I've finished Section 6",
+        "complete_label": "I've finished this section",
+        "shares_ratings": {
+          "note": "Sharing these ratings with Whatever You Do is done anonymously and allows us to report on how effective the process is.",
+          "share_label": "Save my answers",
+          "private_label": "Save my answers privately",
+          "seal_note": "When you save your answers here, your letter will be sealed and no longer visible to you until the date you picked, when we'll email you that it's ready to open."
+        },
         "blocks": [
           {
             "id": "lt-task",
@@ -499,11 +510,17 @@
             "name_hint": "Just a first name for now. Six quick questions follow — answer them honestly rather than generously.",
             "coach_invitation": "They're working through Whatever You Do, a course on discerning vocational calling. It asks some searching questions, and it works far better with someone alongside.\n\nBefore you say yes, read what's actually being asked. It's a real commitment, and saying no now is much better than fading out halfway.",
             "coach_accepted": "You've agreed to all six. That's the contract, and it's worth returning to if a conversation starts drifting into advice.",
+            "most_doubts": 3,
+            "second_thought_heading": "This may be worth a second thought",
+            "second_thought_body": "The answers above indicate it's worth thinking about whether this person is a suitable potential coach for you.",
+            "second_thought_go": "Choose {name} anyway",
+            "second_thought_back": "Think about someone else",
             "coach_declined": "Saying no now is far better than agreeing and fading out halfway. {name} will simply be told you weren't able to, with no detail.\n\nIf it's only the time commitment, it's worth telling them directly — they may be able to work around it. If it's that you'd struggle to ask rather than advise, that's genuinely useful for them to know, and there's no shame in it. Most people would.",
             "questions": [
               {
                 "id": "faith",
                 "critical": true,
+                "stops_if_unsure": true,
                 "question": "Is a genuine, practising Christian whose faith you'd want to learn from",
                 "note": "The material is rooted in scripture. This only works if you share that starting point.",
                 "why": "The whole course reads your life against what the Bible says about work and calling. Without shared ground there, the conversations have nowhere to stand.",
@@ -737,7 +754,9 @@
     }
   },
   "observers": {
-    "privacy_notice": "{name} has asked you to help them see their strengths as others see them. You'll sort short statements about {name} into buckets, from \"Definitely not {name}\" to \"Real strength\", in two quick rounds, with nothing to adjust afterwards. If a statement describes something you haven't seen, choose \"Haven’t seen this\" rather than guessing: it isn't counted. If you haven't seen enough of {name} to place any of them, put every one there and send it: we'll keep only that you couldn't answer, and {name} sees only how many people couldn't. It takes about 7 minutes.\n\nWhat we keep: your answers. You don't give your name: we know who this link was sent to because {name} added you to their list. {name} never sees which answers are whose, though the people who run the service can.\n\nWhat {name} sees of your answers: nothing until enough people have answered. Then, the average of everyone's answers, and each person's answers without their name, lowest first, as a word such as \"Strong\" and a dot on a line. {name} may also choose to show this to a trusted third party. Your name is never shown with your answers. Once {name} has looked at the combined results, no new answers are added. If {name} later retakes the strengths evaluation, what you sent is deleted, and you can answer again through your link while it works.\n\nIf you change your mind, you can withdraw at any time, and your answers will be removed: through the link of your own you're shown when you start, even after it has expired, or by asking the people who run the service. If you haven't answered, we may email you a reminder once a week until your link runs out, and every reminder lets you stop them. This link is yours alone, so you answer only once and can stop the reminders or withdraw. {name} sees your answers among everyone else's, never with your name on them.",
+    "invitation": "{name} has asked you to help them see their strengths as others see them. You'll sort short statements about {name} into buckets, from _Definitely not {name}_ to _Real strength_, in two quick rounds. If a statement describes something you haven't seen, choose _Haven’t seen this_ rather than guessing: it isn't counted. If you don't feel you have enough experience of {name} to place any of them, then just choose _Haven’t seen this_ for all of them. It takes about 7 minutes.",
+    "in_brief": "This feedback is confidential but for the process to work {name} needs to see summaries of it. How it is handled, and how it is processed in terms of privacy law is described in detail in our [privacy policy](privacy). In brief: {name} sees nothing until a few people have answered, then the average of everyone's answers and each person's answers without their name, and won't be told who answered what. If you change your mind and want to withdraw your answers, you can do so. [More details](details)",
+    "privacy_notice": "What we keep: your answers. If you choose _Haven’t seen this_ for every statement, we keep only that you couldn't answer, and {name} sees only how many people couldn't. You don't give your name: we know who this link was sent to because {name} added you to their list. {name} never sees which answers are whose, though the people who run the service can.\n\nWhat {name} sees of your answers: nothing until enough people have answered. Then, the average of everyone's answers, and each person's answers without their name, lowest first, as a word such as _Strong_ and a dot on a line. {name} may also choose to show this to a trusted third party. Your name is never shown with your answers. Once {name} has looked at the combined results, no new answers are added. If {name} later retakes the strengths evaluation, what you sent is deleted, and you can answer again through your link while it works.\n\nIf you change your mind, you can withdraw at any time, and your answers will be removed: through the link of your own you're shown when you start, even after it has expired, or by asking the people who run the service. If you haven't answered, we may email you a reminder once a week until your link runs out, and every reminder lets you stop them. This link is yours alone, so you answer only once and can stop the reminders or withdraw. {name} sees your answers among everyone else's, never with your name on them.",
     "reminder": {
       "subject": "How do you see {name}'s strengths?",
       "body": "Hi {observer}, {name} asked how you see {name}'s strengths, as part of Whatever You Do. It takes about 7 minutes. Please answer through the link {name} sent you, or with the button below. Your link works until {until}.\n\nYour name is never shown to {name} with your answers. {name} gave us your name and email address; we use them only to remind you, once a week until you answer or your link runs out.",
@@ -748,6 +767,25 @@
   },
   "presentation": {
     "results_title": "{name}, here’s your profile",
+    "finished": {
+      "heading": "You’ve finished working through Whatever You Do.",
+      "sentence": "Well done for putting in the effort, we hope this was helpful to you!",
+      "letter": "Your letter to your future self opens on {date}. We’ll email you that day to say it’s ready.",
+      "after": "We hope that this process and the conversations with your coach and other people in your community were rewarding and will continue in the future.\n\nLet us know if you have any feedback or suggestions on how Whatever You Do could improve!",
+      "ratings": {
+        "link": "If you're interested, have a look at how you answered the questions about calling at the beginning and end of this process",
+        "heading": "Where you were, and where you are now",
+        "intro": "The five questions you answered before you began, beside your answers at the end. 1 is “Strongly disagree” and 10 is “Strongly agree”.",
+        "start": "At the start",
+        "end": "At the end"
+      },
+      "feedback": "Email us your feedback",
+      "share": {
+        "heading": "Share Whatever You Do",
+        "email_subject": "Whatever You Do: a course on discerning your calling",
+        "invitation": "I’ve just finished Whatever You Do, a course on discerning what you’re called to do, through your strengths, your story and the people who know you. I thought you might like it: {link}"
+      }
+    },
     "frameworks": [
       {
         "framework": "apest",

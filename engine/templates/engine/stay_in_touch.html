@@ -5,9 +5,14 @@
   with JavaScript the press goes in the background and this section comes back in its own place, thanks or refusal, so
   the page neither reloads nor moves; without, the homepage comes back opened here, by the action's fragment.
   It asks what the visitor wants, at least one of three (ticket 111, ADR 0027), each choice's value one of
-  SignUpChoice.Choice's, and the thanks says what happens next for each one ticked. "Join the waitlist" and the
-  footer's "Contact us" lead here, naming their own choice for the server to tick (`stay` in the query), and the
-  address takes the focus, by `autofocus`, only in a form a link opened that way (stay.focus_email): a plain visit
+  SignUpChoice.Choice's, and the thanks says what happens next for each one ticked. Under the waitlist's box, and shown
+  only while it is ticked, is what best describes the visitor (the content owner, 1 Dec), required with the waitlist:
+  the stylesheet alone shows and hides it, so it works without JavaScript and when main.js ticks the box. With it,
+  and shown and hidden the same way, are the church's website and its size by Sunday attendance, neither required
+  (ticket 129); the website is `church_website`, since `website` is the trap's name.
+  "Join the waitlist" and the footer's "Contact us" lead here, naming their own choice (`stay` in the query). Since
+  ticket 139 the server ticks nothing for them: that choice's box takes the focus, by `autofocus`, unticked, for the
+  visitor to tick, as each is a consent. Only in a form a link opened that way (stay.focus_choice): a plain visit
   does not take the focus, and a refusal leaves it on the button pressed (sprint-3d-r1-fix-4). The links carry no
   fragment: a browser applies no `autofocus` on a page whose address has a fragment naming an element (the HTML
   standard's rule), and taking the focus scrolls the address into view, the box around it, by itself (hand check of
@@ -41,15 +46,37 @@
         <fieldset class="stay-choices"{% if stay.choice_refusal %} aria-describedby="stayChoiceRefusal"{% endif %}>
           <legend>What would you like?</legend>
           <label>
-            <input type="checkbox" name="choice" value="waitlist"{% if "waitlist" in stay.chosen %} checked{% endif %}>
+            <input type="checkbox" name="choice" value="waitlist"{% if "waitlist" in stay.chosen %} checked{% endif %}{% if stay.focus_choice == "waitlist" %} autofocus{% endif %}>
             Put my church on the waitlist
           </label>
+          <fieldset class="stay-role"{% if stay.role_refusal %} aria-describedby="stayRoleRefusal"{% endif %}>
+            <legend>What best describes you?</legend>
+            {% for value, label in stay.roles %}
+              <label>
+                <input type="radio" name="role" value="{{ value }}"{% if value == stay.role %} checked{% endif %}>
+                {{ label }}
+              </label>
+            {% endfor %}
+          </fieldset>
+          {# ✨ About the church, offered and never required (ticket 129), shown and hidden with the question above. #}
+          <div class="stay-church">
+            <label for="stayChurchWebsite">Your church’s website (optional)</label>
+            <input id="stayChurchWebsite" type="text" name="church_website" inputmode="url" autocomplete="off"
+                   maxlength="{{ stay.website_max_length }}" value="{{ stay.church_website }}">
+            <label for="stayChurchSize">About how many people come on a Sunday? (optional)</label>
+            <select id="stayChurchSize" name="church_size">
+              <option value="">Choose…</option>
+              {% for value, label in stay.sizes %}
+                <option value="{{ value }}"{% if value == stay.church_size %} selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
           <label>
-            <input type="checkbox" name="choice" value="news"{% if "news" in stay.chosen %} checked{% endif %}>
+            <input type="checkbox" name="choice" value="news"{% if "news" in stay.chosen %} checked{% endif %}{% if stay.focus_choice == "news" %} autofocus{% endif %}>
             Send me occasional writing and news by email
           </label>
           <label>
-            <input type="checkbox" name="choice" value="contact"{% if "contact" in stay.chosen %} checked{% endif %}>
+            <input type="checkbox" name="choice" value="contact"{% if "contact" in stay.chosen %} checked{% endif %}{% if stay.focus_choice == "contact" %} autofocus{% endif %}>
             Get in touch with me
           </label>
         </fieldset>
@@ -69,6 +96,7 @@
         {# ✨ Each refusal once, in the order of the fields it is about. #}
         <div class="stay-refusal" role="alert">
           {% if stay.choice_refusal %}<p id="stayChoiceRefusal">{{ stay.choice_refusal }}</p>{% endif %}
+          {% if stay.role_refusal %}<p id="stayRoleRefusal">{{ stay.role_refusal }}</p>{% endif %}
           {% if stay.address_refusal %}<p id="stayRefusal">{{ stay.address_refusal }}</p>{% endif %}
         </div>
       {% endif %}

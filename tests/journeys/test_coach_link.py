@@ -23,7 +23,7 @@ from engine.models import Contact, Invitation, ObserverResponse, Response
 from tests.documents import pathway_document
 from tests.journeys.test_answers import shown
 from tests.journeys.test_coach_checklist import QUESTION_IDS, choose, step, text, the_coach_checklist
-from tests.journeys.test_consent import withdraw_consent
+from tests.journeys.test_consent import pause_consent
 from tests.journeys.test_contact_list import JO, ONBOARDING, save_contacts, with_a_contact_list
 from tests.journeys.test_hub import (  # noqa: F401  (signed_in_client is a fixture, used by name)
     a_fresh_participant,
@@ -227,6 +227,31 @@ def test_the_chosen_coach_card_has_one_button_row_and_no_back_to_the_hub(
     assert page.index("Lost the link?") > page.index(row.group(0))
 
 
+def way_on(page):
+    """✨ The line under the chosen coach's buttons that leads back to the hub (ticket 133), or None."""
+    found = re.search(r'<p class="coach-way-on">.*?</p>', page, re.S)
+    return found.group(0) if found else None
+
+
+@pytest.mark.django_db
+def test_while_the_coach_has_not_answered_their_card_leads_back_to_the_hub(participant):
+    """✨ Ticket 133 (the content owner, 24–26 Nov, image 66): with the link sent there is nothing more to do here, and
+    it wasn't clear that the hub is where to go. Below the button row, which fix-13 keeps to the link's own buttons."""
+    page = shown(participant, ONBOARDING)
+
+    assert told(participant) == "waiting"
+    assert way_on(page) and 'href="/hub/"' in way_on(page)
+    assert page.index(way_on(page)) > page.index("Lost the link?")
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("answer", ["accept", "decline"])
+def test_once_the_coach_has_answered_their_card_no_longer_says_to_wait_on_the_hub(participant, observer, answer):
+    answer_as_coach(observer, issue_coach_link(participant), answer)
+
+    assert way_on(shown(participant, ONBOARDING)) is None
+
+
 @pytest.mark.django_db
 def test_the_coach_can_be_invited_and_their_link_reissued_once_before_we_begin_is_complete(
     signed_in_client, load_pathway, observer  # noqa: F811
@@ -307,7 +332,7 @@ def test_while_the_participant_has_withdrawn_the_coachs_link_is_refused_as_a_dea
     """✨ Ticket 45."""
     link = issue_coach_link(participant)
     refused_as_wrong = observer.get(f"/coaching/{A_WRONG_TOKEN}/").content.decode()
-    withdraw_consent(participant)
+    pause_consent(participant)
 
     refused = observer.get(link)
 
@@ -492,7 +517,7 @@ def test_the_coach_can_withdraw_while_the_participant_has_withdrawn_their_own_co
     """✨ Closing the coach's link never stops them taking back their consent, as it never stops an observer."""
     link = issue_coach_link(participant)
     answer_as_coach(observer, link, "accept")
-    withdraw_consent(participant)
+    pause_consent(participant)
 
     assert withdraw_as_coach(observer, link).status_code == 200
 

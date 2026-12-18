@@ -23,7 +23,7 @@ from django.core.mail.backends import locmem
 from engine.models import Contact, Invitation, Response
 from engine.reminders import send_due_reminders, stop_link
 from tests.documents import complete_sort
-from tests.journeys.test_consent import withdraw_consent
+from tests.journeys.test_consent import pause_consent
 from tests.journeys.test_contact_list import ONBOARDING, save_contacts, save_person
 from tests.journeys.test_invitations import invitation_action, issue_link
 from tests.journeys.test_observer_assessment import send
@@ -95,8 +95,8 @@ def at_an_example_domain(client):
 @pytest.mark.django_db
 @pytest.mark.parametrize(
     "act",
-    [freeze, withdraw_consent, stop_from_the_email, at_an_example_domain],
-    ids=["frozen", "consent withdrawn", "stopped", "example domain"],
+    [freeze, pause_consent, stop_from_the_email, at_an_example_domain],
+    ids=["frozen", "paused", "stopped", "example domain"],
 )
 def test_nobody_is_reminded_while_frozen_or_withdrawn_once_stopped_or_at_an_example_domain(participant, act):
     as_participant(participant, 3, act)

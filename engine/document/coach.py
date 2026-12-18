@@ -19,7 +19,8 @@ from engine.document.contacts import NAME_MAX_LENGTH
 
 # ✨ Yes, Not sure and No, as each answer is sent.
 ANSWERS = ("yes", "maybe", "no")
-# ✨ The most answers other than Yes, and the most Nos, that still leave room for a second thought.
+# ✨ The most answers other than Yes, unless the checklist sets its own (`most_doubts`), and the most Nos, that still
+# leave room for a second thought.
 MOST_DOUBTS = 2
 MOST_NOS = 1
 
@@ -36,13 +37,21 @@ class Outcome:
     critical_no: bool = field(default=False, compare=False)
 
 
-def checklist_outcome(questions, answers):
-    """✨ Any critical No, two or more Nos, or three or more answers that are not Yes stop; any other answer that
-    is not Yes asks for a second thought; all Yes proceeds. A question is soft unless marked critical."""
+def checklist_outcome(questions, answers, most_doubts=MOST_DOUBTS):
+    """✨ Any critical No, two or more Nos, or more answers that are not Yes than `most_doubts` stop; any other
+    answer that is not Yes asks for a second thought, which the participant may go past; all Yes proceeds. A question
+    is soft unless marked critical.
+
+    The prototype's rule, which a checklist keeps unless it says otherwise, allows two doubts, and "Not sure" alone
+    never stops. A checklist may allow more (`most_doubts`), and may mark a question whose "Not sure" stops as its No
+    does (`stops_if_unsure`), as *Whatever You Do* does for three doubts and the faith question (ticket 132)."""
     flagged = [question["id"] for question in questions if answers[question["id"]] != "yes"]
     nos = [question for question in questions if answers[question["id"]] == "no"]
     critical_no = any(question.get("critical", False) for question in nos)
-    if critical_no or len(nos) > MOST_NOS or len(flagged) > MOST_DOUBTS:
+    unsure_of_what_must_be_sure = any(
+        question.get("stops_if_unsure", False) and answers[question["id"]] == "maybe" for question in questions
+    )
+    if critical_no or unsure_of_what_must_be_sure or len(nos) > MOST_NOS or len(flagged) > most_doubts:
         return Outcome("stop", flagged, critical_no)
     return Outcome("confirm" if flagged else "proceed", flagged)
 

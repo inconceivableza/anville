@@ -3,7 +3,7 @@
 {% extends "engine/base.html" %}
 {% load static %}
 {# ✨ The public homepage, copied from the original prototype's, with the content owner's newer "How it works" (ticket 32a). Static until ticket 32b generates it from content. #}
-{# ✨ v3's heading and pillars where the hackathon's earlier copy differed; no donations or contact address, which do not exist yet (ticket 53c). The newsletter, contact and churches' waitlist are the one "Stay in touch" form (ticket 74). #}
+{# ✨ v3's heading and pillars where the hackathon's earlier copy differed; no donations, which do not exist yet (ticket 53c). The one contact address is the spiritual direction enquiry's, in "Go further" (1 Dec). The newsletter, contact and churches' waitlist are the one "Stay in touch" form (ticket 74). #}
 
 {% block head_title %}Whatever You Do{% endblock head_title %}
 
@@ -133,7 +133,7 @@
       <div class="ch-copy">
         <span class="tagline">For churches</span>
         <h2 id="churchesTitle">Releasing and equipping your members to do whatever they do for the glory of God.</h2>
-        <p>Most church members spend <b>95%</b> of their week outside the church building. Whatever You Do equips them to see that everyday work as ministry.</p>
+        <p>Most church members spend at least <b>95%</b> of their week outside the church building. Whatever You Do equips them to see that everyday work as ministry.</p>
         <ul class="ch-points">
           <li><b>Run it together</b><span>Take your congregation, small group or staff team through it as a course.</span></li>
           {# ✨ Reworded by the developer (fix-6, 28 Oct); on the wording sheet. #}
@@ -185,6 +185,35 @@
 
     <!-- =================== STAY IN TOUCH =================== -->
     {% include "engine/stay_in_touch.html" %}
+
+    <!-- =================== GO FURTHER =================== -->
+    {% comment %}
+      ✨ The content owner's copy (1 Dec), laid out as in the original prototype, with what to expect in a second column.
+      The enquiry is an email the visitor sends from their own account, so the site neither sends nor keeps anything.
+    {% endcomment %}
+    <section class="panel further" id="further" aria-labelledby="furtherTitle">
+      <div class="in">
+        <div class="fu-copy">
+          <span class="label">Go further</span>
+          <h2 id="furtherTitle">One-to-one spiritual direction</h2>
+          <p>The course gives you the framework. Spiritual direction gives you the space to go deeper – with a trained companion who listens for what God might be saying through your story.</p>
+          <p>Our spiritual directors are trained practitioners who specialise in vocational discernment. They won’t tell you what to do – they’ll help you notice what God is already doing.</p>
+          <p>Sessions are available online or in person, typically monthly, and can run alongside or after the course.</p>
+        </div>
+        <div class="fu-expect">
+          <h3 class="label">What to expect</h3>
+          <ul>
+            <li><span class="fu-icon" aria-hidden="true">🕊️</span><div><b>Unhurried space</b><p>60-minute sessions with no agenda except what the Spirit brings.</p></div></li>
+            <li><span class="fu-icon" aria-hidden="true">👂</span><div><b>Deep listening</b><p>A director trained to listen for the movements of God in your life and work.</p></div></li>
+            <li><span class="fu-icon" aria-hidden="true">🗺️</span><div><b>Vocational focus</b><p>Specifically oriented toward discerning calling, navigating transitions, and integrating faith and work.</p></div></li>
+            <li><span class="fu-icon" aria-hidden="true">📅</span><div><b>Flexible rhythm</b><p>Monthly sessions, online or in person. Start anytime, continue as long as it’s helpful.</p></div></li>
+          </ul>
+          {# ✨ Not a `mailto:` here: this address of ours sends the browser on to it, so the page holds no email address to harvest (ticket 130). #}
+          <a class="pill" data-magnetic rel="nofollow" href="{% url 'spiritual_direction_enquiry' %}">
+            Enquire about spiritual direction <span class="pill-arrow"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+        </div>
+      </div>
+    </section>
 
     <!-- =================== MEET =================== -->
     <section class="panel meet" id="about">
