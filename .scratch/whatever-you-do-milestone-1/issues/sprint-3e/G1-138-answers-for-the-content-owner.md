@@ -48,10 +48,25 @@ The answers, as the build stands on `feedback-1-dec`:
 - **Whether the closing questions show the starting scores** (image 70). No: they start empty, and the screenshot shows the tester's own new answers. Ticket 56 (before-and-after ratings, untriaged) would show the two side by side, after answering; to ask whether that is still wanted, and triage 56 to match.
 - **Where "Before we begin" and other data goes** ("I don't know where this (or any other) data goes, in terms of being able to access and analyse it later?"). It is in the app's database, reachable only by the people who run the service, and only directly: the admin lists and copies out the "Stay in touch" sign-ups and nothing else, so nothing a participant answers is copied out or analysed today. Any analysis is a new use of the data, so it belongs in the privacy notice and the DPIA (tickets 139 and 141) before it is built.
 
+## Answer
+
+Where each reply of 18 Dec went:
+
+- The demo shortcuts' sentence in the demo notice: ticket 142.
+- No quick check for people rating someone: nothing to build; the design stands.
+- Section 3 no longer waiting for the coach, with a reminder from Section 3 onwards: ticket 143, which asks where the reminder goes.
+- The starting and closing ratings side by side, from the finished hub: ticket 56, now in this sprint.
+- What is analysed: ticket 144, with the consent switch asked for in ticket 139.
+
 ## Decision Required
 
 - **Is the demo shortcut's hold-to-reveal acceptable for the first testers?** Add a brief sentence to the demo header: Hold <key> or click here for demo shortcuts.
 - **Should people rating someone get the quick check?** No
-- **Is Section 3 waiting for the coach's acceptance still right?** _To be answered by the content owner._
-- **Should the starting and closing ratings ever be shown side by side (ticket 56)?** _To be answered by the content owner._
-- **What should be analysable, by whom, and in what form** (a copied-out list, counts only, with or without names)? _To be answered by the content owner, with the developer; then checked against the legal advice._
+- **Is Section 3 waiting for the coach's acceptance still right?** This shouldn't be enforced, but any section from 3 onwards should contain a reminder that you're still waiting for the coach to connect, propose options as to where.
+- **Should the starting and closing ratings ever be shown side by side (ticket 56)?** Yes, on the finished screen: "If you're interested, have a look at how you answered the questions about calling at the beginning and end of this process" linking to a page showing them.
+- **What should be analysable, by whom, and in what form** (a copied-out list, counts only, with or without names)? The minimum analysis required for now:
+* Answers to the starting and closing ratings, along with:
+  - How long the process took from start to finish
+  - How many observers gave feedback / declined / said they hadn't seen enough
+  - Whether a coach accepted
+

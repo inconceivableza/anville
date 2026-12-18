@@ -4,7 +4,7 @@ status: proposed
 
 # The legal basis for each use of personal data
 
-Each use of personal data rests on one named basis, said in the privacy notice (Article 13). Legal advice of 18 Dec set out the main ones; the rest are proposed here and marked "to be confirmed" in the notice until the adviser confirms them. This ADR is proposed, not accepted, until then, and until the controller is named (ticket 62).
+Each use of personal data rests on one named basis, said in the privacy notice (Article 13). Legal advice of 18 Dec set out the main ones; the rest are proposed here and, at the developer's word (18 Dec), stated in the notice as they stand while the adviser's view of them is asked. This ADR is proposed, not accepted, until then, and until the controller is named (ticket 62).
 
 > ✨ Drafted with AI assistance.
 
@@ -29,9 +29,9 @@ Each option weighed is in ticket 139, under "Decision Required".
 
 ## Consequences
 
-- The privacy notice has "Why we are allowed to use it", saying the basis for each use, the proposed ones marked; "Your rights", adding the rights to restrict use, to data portability and to object beside access, correction and deletion, each used by writing to the contact address; and "Who else handles it", naming Hetzner (hosting, in the EU), Mailjet (the site's own emails) and Google (sign-in, under its own terms, not on our behalf), with the mailing tool for "Stay in touch" still to be named.
+- The privacy notice has "Why we are allowed to use it", saying the basis for each use, the proposed ones marked; "Your rights", adding the rights to restrict use, to data portability and to object beside access, correction and deletion, each used by writing to the contact address; and "Who else handles it", naming Hetzner (hosting and backups, in the EU), Mailjet (the site's own emails and the "Stay in touch" list, its data in the EU) and Google (sign-in, under its own terms, not on our behalf).
 - Information kept in the EU needs no further safeguard, as the UK treats the EEA as adequate; the notice says so. Any supplier outside both needs its safeguard named before it is used.
 - Each use resting on legitimate interests needs a short balancing test, written in the DPIA (ticket 141), and gives the person a right to object, which the notice says.
 - The notice also says what only the entry page's "What this means" said until 1 Dec: that agreeing is up to you, that without it only the account is kept, that you can agree later, and which version this is.
 - The consent version stays at 4. These additions say why and under what rights the same things are done; they change nothing that is kept, shown or sent, so nobody is asked again.
-- Analysis of participants' answers is not a use the notice allows. It would need a basis and an Article 9 condition of its own, or anonymous data, decided before it is built (ticket 138).
+- Analysis of participants' answers is not yet a use the notice allows. It is to rest on consent the participant can switch off (the developer, 18 Dec; ticket 144), and goes into the notice when it is built.
