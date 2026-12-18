@@ -4075,6 +4075,12 @@ body:not(.framed) .question-card > p + form {
   gap: var(--space-sm);
 }
 
+/* ✨ The demo notice's way to the demo shortcuts (ticket 142): in the notice's own text, its press a link in the sentence. */
+.demo-reveal-hint .link-button {
+  color: inherit;
+  text-decoration: underline;
+}
+
 /* ✨ The hub once every section is complete (ticket 137): its ways to share open under their heading, each on a row
    of its own, the fields drawn for the dark panel they sit on. */
 .finished-feedback {

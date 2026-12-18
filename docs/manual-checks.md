@@ -488,6 +488,12 @@ This replaces every earlier check of the hub's "Strengths evaluation" and "How o
 - Without a photo of its own from the pathway, a step is drawn over the stylesheet's photo for it (sprint-3c-r3-fix-8).
 - Phone width: the photo fills the panel without stretching, and the words stay readable.
 
+### 18 Dec: the demo notice says how to find the demo shortcuts (ticket 142; rebuild the frontend first; `ANVILLE_DEMO_NOTICE` set)
+
+- The hub: the notice ends "Hold Alt (Option), or press here, for demo shortcuts.", "press here" underlined. Pressing it shows "Open a section (demo only)" under "Welcome", with the focus in its list. Tab reaches "press here" and Enter presses it. On a phone or tablet it is the way in.
+- The same sentence ends the thin "Demo" strip on a participant's sort and on the sort of someone rating a participant, and its press shows "Load a demo profile (demo only)".
+- On a page with nothing to reveal (a section's page, the homepage, sign-up), the notice is as it was. With JavaScript off the sentence never shows.
+
 ### 18 Dec: the hub once everything is finished (ticket 137; load the pathway again and rebuild the frontend first; a participant with all six sections complete and a letter sealed; wide screen and about 375px)
 
 - In place of "Nothing is waiting for you right now.": "You've finished working through Whatever You Do.", then "Well done for putting in the effort, we hope this was helpful to you!", "Your letter to your future self opens on [its day]. We'll email you that day to say it's ready.", the two paragraphs of what we hope comes next, an underlined "Email us your feedback", and a green "Share Whatever You Do". With no letter sealed, or once it has opened, the letter's sentence is not shown.

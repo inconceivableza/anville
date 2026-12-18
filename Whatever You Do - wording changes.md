@@ -692,3 +692,10 @@ From the legal advice of 18 December. The page is still a draft, and this adds t
 - **A new section, "Your rights"**, in place of the one sentence "You can also ask the controller for a copy of what is kept about you, or to have it corrected or deleted.": a copy; correction or deletion; **restricting how it is used**; **having what you gave in a form you can take elsewhere**; and **objecting to any use that rests on our legitimate interests**; each by writing to the contact address. Then: **"Where a use rests on your consent you can withdraw it at any time, as above. That does not undo what was done before you withdrew. We answer within a month, and it costs nothing."**
 - **Still to come from you:** who the controller is and their contact address; the mailing tool, if any; confirmation from the Mailjet and Hetzner accounts of where they keep data and that their agreements are accepted; and how long things are kept.
 - **Later on 18 December, from your answers:** the marks "to be confirmed with our adviser" are gone from "Why we are allowed to use it"; each basis is stated as proposed, and the adviser is still to be asked. "Who else handles it" says Hetzner hosts the site **and its backups** in the European Union, and that Mailjet **"is also what the "Stay in touch" list is sent from. It keeps its data in the European Union."** Under "What we send by email", "copy the list into a mailing tool" becomes **"copy the list into Mailjet, our email service"**. One mark remains in that section: that each company has accepted a data processing agreement with us.
+
+### The demo notice says how to find the demo shortcuts (18 December)
+
+From your reply of 18 December. Demo site only.
+
+- On the hub, and on the strengths evaluation for a participant or someone rating them, the "Demo" notice now ends **"Hold Alt (Option), or press here, for demo shortcuts."** "press here" is a link: it shows the hidden "Open a section (demo only)", or on the evaluation "Load a demo profile (demo only)", as holding the key does. On a phone or tablet it is the way to them.
+- Pages with no demo shortcut keep the notice as it was.

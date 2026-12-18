@@ -111,3 +111,19 @@ def test_the_notice_is_shown_as_written(settings, client):
     shown = client.get("/accounts/signup/").content.decode()
 
     assert "A demo &lt;for testing&gt; &amp; nothing else" in shown
+
+
+@pytest.mark.django_db
+def test_a_demos_notice_carries_the_way_to_the_demo_shortcuts_hidden_until_a_page_has_one(a_demo, client):
+    """✨ Ticket 142 (the content owner, 18 Dec): the notice ends by saying how to reveal the demo shortcuts, with a
+    press that does it. It comes hidden, as they do, and the page's script shows it only where there is one."""
+    for path in ("/", "/accounts/signup/"):
+        page = client.get(path).content.decode()
+
+        assert 'data-demo-reveal-hint hidden' in page
+        assert "data-demo-reveal-press" in page
+
+
+@pytest.mark.django_db
+def test_with_no_notice_set_nothing_says_how_to_find_demo_shortcuts(client):
+    assert "data-demo-reveal" not in client.get("/").content.decode()

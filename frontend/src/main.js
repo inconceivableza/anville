@@ -336,6 +336,18 @@ document.addEventListener("change", (event) => {
   document.addEventListener("pointerdown", cancel);
   window.addEventListener("blur", cancel); // ✨ Alt-Tab away never sends the keyup
 
+  // ✨ The demo notice says how (ticket 142): its sentence shows only here, where there is something to reveal, and
+  // its press reveals it, for a tablet, a phone or a keyboard, then takes the focus to what it showed.
+  document.querySelectorAll("[data-demo-reveal-hint]").forEach((hint) => (hint.hidden = false));
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest?.("[data-demo-reveal-press]")) return;
+    event.stopPropagation();
+    show(true);
+    const first = hidden[0];
+    first.scrollIntoView({ block: "center" });
+    first.querySelector("select, button, a, input")?.focus();
+  });
+
   const title = document.querySelector("[data-demo-reveal-hold]");
   title?.addEventListener("pointerdown", (event) => {
     if (event.pointerType !== "touch" || revealed) return;
