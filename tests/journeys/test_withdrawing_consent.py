@@ -26,7 +26,7 @@ from engine.models import (
     SignUpChoice,
 )
 from tests.documents import pathway_document
-from tests.journeys.test_access import PASSWORD, sign_up
+from tests.journeys.test_access import PASSWORD, require_the_code, sign_up
 from tests.journeys.test_coach_link import issue_coach_link
 from tests.journeys.test_coach_link import participant as coached  # noqa: F401  (a fixture, used by name)
 from tests.journeys.test_consent import CONSENT, pause_consent
@@ -173,8 +173,9 @@ def test_withdrawing_is_offered_whatever_the_participants_consent(signed_in_clie
 def test_the_same_person_on_another_participants_list_is_untouched(participant, settings):  # noqa: F811
     """✨ The developer, 18 Dec: whoever is connected to other participants is kept. A person asked is a row on one
     participant's own list, so the one on another's list, their link and what they sent there, stays."""
+    require_the_code(settings)  # ✨ so signing up works whatever code, or none, the environment sets
     other = Client()
-    sign_up(other, email="other@example.com", display_name="Ola")
+    assert sign_up(other, email="other@example.com", display_name="Ola").status_code == 302
     pass_the_entry_page(other)
     save_contacts(other, JO)
     jo = Client()
