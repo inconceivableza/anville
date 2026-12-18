@@ -719,3 +719,13 @@ From the developer's instruction of 18 December. It is how a participant agrees,
 - **"Your consent"**, for someone who pressed "Save my answers": **"Sharing your ratings. You chose to share your ratings, without your name, so we can report on how well the journey works. You can stop that at any time."** and a button, **"Stop sharing my ratings"**.
 - **The privacy page**, in "Why we are allowed to use it", a new point: **"Your ratings at the start and at the end, to see how well the journey works: your consent, given by pressing "Save my answers" on those pages; "Save my answers privately" keeps them out. Where you share them, we use them without your name, with how long the journey took, how many of the people you asked answered, and whether a coach accepted. You can stop sharing at any time from "Your consent"."**
 - Nothing is reported or copied out yet: this only records each person's choice.
+
+### The hub once answers are in (18 December)
+
+From your feedback of 24–26 November and the answers of 18 December.
+
+- **The Five trusted voices card**, once everyone invited has answered: the pill "All answers received" becomes the number, such as **"3 answers received"**, and the card says **"You can still invite more people."**
+- **The hub's next step:**
+  - Until a coach has been asked, it is "Walk with a coach", as now.
+  - Once a coach has been asked and five people have answered, it is **"Your gifts, seen together"**, ahead of "The shape of your life".
+  - With three or four answers in, it is as before: whatever else is open comes first, since looking at the comparison stops any more answers being added.

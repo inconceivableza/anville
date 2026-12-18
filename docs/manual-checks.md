@@ -488,6 +488,13 @@ This replaces every earlier check of the hub's "Strengths evaluation" and "How o
 - Without a photo of its own from the pathway, a step is drawn over the stylesheet's photo for it (sprint-3c-r3-fix-8).
 - Phone width: the photo fills the panel without stretching, and the words stay readable.
 
+### 18 Dec: the hub's next step and the voices card once answers are in (ticket 131; five people added on Five trusted voices)
+
+- Once everyone with a link has answered, the Five trusted voices card's pill reads "3 answers received" (the number that answered), in lime, with "You can still invite more people." under the card's title. It read "All answers received".
+- With five people's answers in and a coach chosen (answered or not): the hub's next step is "Your gifts, seen together", ahead of "The shape of your life".
+- With five answers in and no coach chosen: the next step is "Walk with a coach".
+- With three or four answers in: as before, the next step is whatever else is open, and Section 2 is not pressed on anyone.
+
 ### 18 Dec: rating screens end with two buttons (ticket 144; `migrate`, load the pathway again and rebuild the frontend first; someone new)
 
 - Before we begin, "Where are you coming from?": in place of "Continue →", a grey line, "Sharing these ratings with Whatever You Do is done anonymously and allows us to report on how effective the process is.", then "Save my answers privately" (outlined) and "Save my answers" (green), side by side on a wide screen. With a rating missing, either press is refused as "Continue →" was. Either leads on to the welcome.

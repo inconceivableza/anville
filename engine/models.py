@@ -20,6 +20,7 @@ from engine.document.gates import (
     comparison_visit_key,
     links_issued_key,
     observers_answered,
+    observers_counts,
     opened_key,
 )
 from engine.document.observers import counts, minimum_observers
@@ -375,7 +376,12 @@ class Response(models.Model):
         visits = {comparison_visit_key(block_id): at for block_id, at in self.comparisons_visited.items()}
         viewed = {comparison_viewed_key(block_id): at for block_id, at in self.comparisons_viewed.items()}
         opened = {opened_key(section_id): at for section_id, at in self.sections_opened.items()}
-        answered = observers_answered(self.version.document, ObserverResponse.counted(self))
+        counted = ObserverResponse.counted(self)
+        answered = {
+            **observers_answered(self.version.document, counted),
+            # ✨ And how many, for the hub's next step once every row has an answer (ticket 131).
+            **observers_counts(self.version.document, counted),
+        }
         return {**self.answers, **kept, **visits, **viewed, **links, **coach_answers, **answered, **opened}
 
 

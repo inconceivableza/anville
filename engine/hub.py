@@ -19,9 +19,11 @@ from engine.document.gates import (
     clause_message,
     clause_passes,
     clauses_of,
+    coach_answer,
     comparison_viewed,
     gate_passes,
     has_content,
+    observers_count_key,
     opened_key,
     unmet,
     unmet_clauses,
@@ -716,7 +718,11 @@ def hub_for(sections, answers, completed, role="participant", moved_past=None, m
     waiting = {
         state.id
         for state, section in zip(states, listed)
-        if (state.status in (NOT_STARTED, IN_PROGRESS) and _waits_only_on_comparison(section, answers, blocks))
+        if (
+            state.status in (NOT_STARTED, IN_PROGRESS)
+            and _waits_only_on_comparison(section, answers, blocks)
+            and not _nobody_left_to_wait_for(answers, blocks)
+        )
         or (state.is_locked and _shut_only_by_answers(section, answers, completed, sections, moved_past))
     }
     next_step = next((state for state in open_states if state.id not in waiting), None)
@@ -771,6 +777,19 @@ def _waits_only_on_comparison(section, answers, blocks):
     if not clauses and not waiting_messages(section, answers):
         return False
     return all(waits_on_comparison(blocks.get(clause["block"], {}), answers) for clause in clauses)
+
+
+def _nobody_left_to_wait_for(answers, blocks):
+    """✨ Whether a section waiting on its comparison should be the next step all the same (ticket 131; the developer,
+    18 Dec): every row a contact list asks to be filled has an answer, so nobody more is expected and looking loses
+    nothing; and, where the pathway has a coach step, a coach has been asked, since asking one comes first. Until
+    both, the next step passes over it, so nobody is hurried into a look that freezes the answers (ADR 0019)."""
+    from engine.document.contacts import rows_to_fill  # ✨ here, as that module reads this one's statuses
+
+    lists = [block for block in blocks.values() if block["type"] == "contact_list"]
+    coaches = [block for block in blocks.values() if block["type"] == "coach_checklist"]
+    all_in = any(answers.get(observers_count_key(block["id"]), 0) >= rows_to_fill(block) for block in lists)
+    return all_in and all(coach_answer(answers, block["id"]) is not None for block in coaches)
 
 
 def _shut_only_by_answers(section, answers, completed, sections, moved_past):

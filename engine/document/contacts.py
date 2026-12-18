@@ -105,7 +105,7 @@ def voices_card(block, card, invited, answered, minimum, frozen=False, withdrew=
         "tag": tag,
         # ✨ The pill's colours follow the tag's meaning, not the section's status (fix-12, fix-17): "waiting" for a
         # count of people still needed, grey like "Locked"; "ready" for "Links issued" and "Some answers received",
-        # open, black like "Not started"; "complete" for "Enough answers received" and "All answers received", lime
+        # open, black like "Not started"; "complete" for "Enough answers received" and "3 answers received" (all in), lime
         # like done, whether or not the card is the next step; None leaves them following the section's status.
         "tone": _voices_tone(card, needed(block), invited, answered, minimum, frozen, declined),
         "line": line,
@@ -137,7 +137,8 @@ def _voices_tag(card, needed, invited, answered, minimum, frozen, declined):
     if answered < minimum:
         return "Some answers received", None
     if answered + declined == invited:
-        return "All answers received", None
+        # ✨ How many, not "All answers received", which discouraged asking anyone else (ticket 131).
+        return f"{answered} answers received", "You can still invite more people."
     return "Enough answers received", None
 
 

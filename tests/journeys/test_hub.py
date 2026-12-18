@@ -477,10 +477,13 @@ def test_the_voices_card_says_some_answers_are_in_while_fewer_than_three_have_an
 
 
 @pytest.mark.django_db
-def test_the_voices_card_says_all_answers_are_in_once_everyone_with_a_link_has_answered(trusted_voices):
+def test_once_everyone_with_a_link_has_answered_the_voices_card_counts_them_and_says_more_can_be_asked(trusted_voices):
+    """✨ Ticket 131: "All answers received" discouraged asking more than three (the content owner, 24–26 Nov)."""
     answer_through(*add_people_with_links(trusted_voices, *PEOPLE))
 
-    assert tag_of(voices_card(trusted_voices)) == "All answers received"
+    card = voices_card(trusted_voices)
+    assert tag_of(card) == f"{len(PEOPLE)} answers received"
+    assert "You can still invite more people." in card
 
 
 @pytest.mark.django_db

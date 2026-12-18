@@ -77,6 +77,19 @@ def observers_answered(document, answered):
     return {observers_answered_key(block["id"]): enough for block in blocks_of(document) if block["type"] in readable}
 
 
+def observers_count_key(block_id):
+    """✨ Where the answers the hub reads hold how many observers have sent their assessments, for a contact list
+    (ticket 131), beside whether that reaches the minimum (`observers_answered_key`). Never a block's own answer."""
+    return f"{block_id}/answered_count"
+
+
+def observers_counts(document, answered):
+    """✨ How many observer assessments are in, by the key of each contact list, as `observers_answered` gives whether
+    they are enough: one count serves every list (ADR 0007)."""
+    readable = CLAUSE_BLOCK_TYPES["observers_answered"]
+    return {observers_count_key(block["id"]): answered for block in blocks_of(document) if block["type"] in readable}
+
+
 def comparison_viewed_key(block_id):
     """✨ Where the answers the gate reads hold that the participant viewed a sort's comparison: pressed "Compare with how
     others see you →" with the minimum in (ticket 67a). Like `comparison_visit_key`, never a block's own answer."""

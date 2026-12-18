@@ -1625,6 +1625,48 @@ def test_while_section_2_waits_only_on_the_comparison_the_hubs_next_step_is_the_
     assert f'href="{SECTION_3}"' in panel
 
 
+def five_people_answer(client):
+    """✨ Five people on the list, each sending the whole sort through a fresh link of their own."""
+    add_people(client, 5)
+    for number in range(5):
+        browser = Client()
+        claim(browser, issue_link(client, f"Person {number}"))
+        assert send(browser, a_whole_sort()).status_code == 303
+
+
+@pytest.mark.django_db
+def test_with_five_answers_in_and_a_coach_asked_the_next_step_is_the_comparisons_section(participant):
+    """✨ Ticket 131 (the content owner, 24–26 Nov, image 67; the developer, 18 Dec): once all five have answered there
+    is nobody left to wait for, so "Your gifts, seen together" comes ahead of what follows it."""
+    client = to_section_2(participant)
+    choose(client)
+    five_people_answer(client)
+
+    assert f'href="{SECTION_2}"' in next_step(client.get("/hub/").content.decode())
+
+
+@pytest.mark.django_db
+def test_with_five_answers_in_and_no_coach_asked_the_next_step_is_still_to_ask_one(participant):
+    """✨ The developer, 18 Dec: "Walk with a coach" is the next step while nobody has been asked."""
+    client = to_section_2(participant)
+    five_people_answer(client)
+
+    panel = next_step(client.get("/hub/").content.decode())
+
+    assert f'href="{SECTION_2}"' not in panel
+    assert "/sections/walk-with-a-coach/" in panel
+
+
+@pytest.mark.django_db
+def test_with_only_three_answers_in_the_comparisons_section_still_gives_way(participant):
+    """✨ Looking freezes the answers, so with fewer than five in, the hub does not hurry anyone to look."""
+    client = to_section_2(participant)
+    choose(client)
+    people_answer(client, 3)
+
+    assert f'href="{SECTION_2}"' not in next_step(client.get("/hub/").content.decode())
+
+
 @pytest.mark.django_db
 def test_with_nothing_else_open_the_next_step_waits_on_answers_with_a_button_to_the_people_asked(participant):
     """✨ Section 2 is locked until enough of them have answered (ticket 106), so the button leads to Five trusted
