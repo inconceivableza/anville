@@ -749,3 +749,8 @@ From the developer's answers of 18 December.
 - **"About you", the tick:** "…such as my faith or my health, as set out in the privacy notice." becomes **"…such as my faith or my health, and emailing me about my account and my journey, as set out in the privacy notice."**
 - **"Your consent"**, a new part above "Who sees what": **"What we email you. By agreeing, you also agree to us emailing you about your account and your journey: a link to reset your password when you ask for one, and one email on the day you pick for your letter to your future self, saying it is ready to open. We send nothing else to you unless you ask for it."**
 - **The privacy page:** the emails point now reads "your consent, **given when you agree at sign-up**", and the "Stay in touch" point says **"nothing is ticked for you."**
+
+### The privacy page names who is responsible (18 December)
+
+- **"Who we are":** the controller is now named, **New Community Church**, with its full name, postal address and contact email address still marked to be confirmed.
+- **"Who else handles it"**, a new first point: **"Inconceivable R and D builds and runs this service for New Community Church, under an agreement with it, and so are "the people who run this service" wherever this notice says that."**

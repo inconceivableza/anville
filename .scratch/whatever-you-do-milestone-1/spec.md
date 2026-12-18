@@ -513,9 +513,9 @@ The developer does not want the legal detail to bog down the build, and it will 
 
 Still open, to be raised when the design touches them:
 
-- who the controller is once real participants arrive, and whether the arrangement (a Hetzner account owned by the content owner, with the developer deploying into it) works for everyone involved, which has not yet been checked;
+- ~~who the controller is once real participants arrive~~: New Community Church, with an agreement outsourcing the processing to Inconceivable R and D (the developer, 18 Dec); still open is its address, contact and registration, that agreement itself, and whether the arrangement (a Hetzner account owned by the content owner, with the developer deploying into it) works for everyone involved, which has not yet been checked;
 - a retention rule, and export. Deletion when consent is withdrawn is settled (ticket 140, ADR 0028, 18 Dec): withdrawing deletes the account and everything kept because of it at once, and what withdrawing did before, closing the pathway and keeping every answer, is the pause; the journey test that pinned the old behaviour now pins the pause. How long a deleted answer stays in a backup is ticket 76's;
-- a data protection impact assessment (ticket 141, since the legal advice of 18 Dec);
+- a data protection impact assessment, which will be conducted before launch (the developer, 18 Dec; ticket 141);
 - the policy for a participant asking to see observer feedback about them (the Article 15(4) conflict);
 - how an observer withdraws once their link has been revoked or reissued, or they were removed, or without their link (an expired link still withdraws, since 29 Oct: ADR 0026; see Open content and product items);
 - processor agreements with the host and any email provider;

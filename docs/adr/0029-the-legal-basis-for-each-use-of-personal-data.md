@@ -4,7 +4,7 @@ status: proposed
 
 # The legal basis for each use of personal data
 
-Each use of personal data rests on one named basis, said in the privacy notice (Article 13). Legal advice of 18 Dec set out the main ones; the rest were set by the developer the same day and are stated in the notice, the adviser's view of them still to come. This ADR is proposed, not accepted, until then, and until the controller is named (ticket 62).
+Each use of personal data rests on one named basis, said in the privacy notice (Article 13). Legal advice of 18 Dec set out the main ones; the rest were set by the developer the same day and are stated in the notice, the adviser's view of them still to come. This ADR is proposed, not accepted, until then. The controller is New Community Church, with Inconceivable R and D processing on its behalf under an agreement between them, and a DPIA is to be conducted before launch (the developer, 18 Dec).
 
 > ✨ Drafted with AI assistance.
 

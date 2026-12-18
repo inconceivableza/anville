@@ -18,6 +18,7 @@
 
 **Context**
 
+- Answered on 18 Dec (the developer): New Community Church is the controller, with an agreement outsourcing the processing to Inconceivable R and D as its processor, and a DPIA will be conducted before launch (ticket 141). The privacy page names both. Still needed for the first criterion: the controller's full legal name, postal address, contact email and registration number; and for the second, that agreement itself, beside Hetzner's and Mailjet's
 - Legal advice of 18 Dec (`privacy-notice-feedback.md` and `dpia.md` at the repository root) adds to this: what the privacy notice must also say is ticket 139, withdrawal meaning deletion is ticket 140, and the impact assessment is ticket 141. Its retention answer and its suppliers are what those three wait on
 - Moved out of ticket 26 on 19 Oct; cut to this minimum on 30 Oct, for a small pilot
 - Decisions for the content owner, with the developer; not for an agent to make. The wording criterion can be handed to an agent once the answers are in, and the new wording goes to the content owner

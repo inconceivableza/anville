@@ -2,7 +2,7 @@
 
 **What to build:** Legal advice (`dpia.md` at the repository root, 18 Dec) asks whether a data protection impact assessment will be done before launch, and thinks one "may well be required" (Article 35): several features of the platform are ones the ICO's guidance treats as signs of high risk, and "even if one is not strictly required, it would be a good place to record the decisions above." Write it, before any real participant.
 
-**Blocked by:** 62 (Before real participants: the minimum for data protection), for the controller and the suppliers; a draft can start
+**Blocked by:** 62 (Before real participants: the minimum for data protection), for retention and the agreements; the controller and the suppliers are named (18 Dec), so a draft can start
 
 **Status:** needs-info
 
@@ -27,8 +27,8 @@
 
 ## Decision Required
 
-- **Will a DPIA be done before launch?** _To be answered by the content owner; the adviser expects one, and this ticket assumes yes._
-- **Who is the controller, and who signs it?** _Still open (ticket 62)._
+- **Will a DPIA be done before launch?** Yes: a DPIA will be conducted prior to launch (the developer, 18 Dec).
+- **Who is the controller, and who signs it?** New Community Church is the controller. There will be an agreement outsourcing the processing to Inconceivable R and D, as its processor (the developer, 18 Dec). _Who signs the DPIA for New Community Church: to be answered by the controller._
 - **Is there a data protection officer, or someone whose advice the DPIA records?** _To be answered by the controller; the adviser, if they agree._
 - **Should participants, raters or coaches be asked for their views, as Article 35(9) suggests where appropriate?** _To be answered by the controller._ (The first testers could be.)
 - **Can staff access to everything stored, sealed letters included, be reduced** (letters encrypted until their day, access logged, fewer people)? _To be answered by the developer and the controller; any change is a ticket._
