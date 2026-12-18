@@ -58,7 +58,7 @@
         ],
         "welcome": {
           "heading": "Welcome, {name}",
-          "sentence": "You’re all set. Section 1 starts with the strengths evaluation, which takes about 7 minutes.",
+          "sentence": "You’re all set. How you've been designed starts with the strengths evaluation, which takes about 7 minutes.",
           "button": "Continue →",
           "verse": "Whatever you do, work heartily, as for the Lord and not for men",
           "reference": "Colossians 3:23",
@@ -147,7 +147,7 @@
         "number": "01",
         "requires": ["onboarding"],
         "to_finish": "completed {section}",
-        "complete_label": "I've finished Section 1",
+        "complete_label": "I've finished this section",
         "next_step": {
           "heading": "Start with your gifts.",
           "sentence": "Start with the strengths evaluation, which takes about 7 minutes."
@@ -262,7 +262,7 @@
           "with_sections": "Opens once you've {sections}, and at least {minimum} people you invite have answered."
         },
         "to_finish": "completed {section}",
-        "complete_label": "I've finished Section 2",
+        "complete_label": "I've finished this section",
         "complete_note": "When you've finished Workbook 1, come back here to say so.",
         "next_step": {
           "waiting": "{section}'s Workbook 1 opens once at least {minimum} of the people you invited have answered and you've seen how others see you."
@@ -279,7 +279,7 @@
             "type": "download",
             "file": "whatever-you-do-workbook-1.pdf",
             "body": "Workbook 1, to work through on paper: two readings on how you've been designed, then a conversation with your coach about your results, your own answers and the answers others gave.\n\nIt is the first of four for the middle of the course, one for each of Sections 2 to 5.",
-            "button_label": "Download Workbook 1 (PDF)",
+            "button_label": "Download Workbook 1: Your gifts, seen together (PDF)",
             "after_comparison": {
               "sort": "strengths-sort",
               "message": "This opens once you've seen how others see you. That needs at least 3 of the people you invited to answer."
@@ -294,7 +294,7 @@
         "estimate": "About 30–40 minutes",
         "requires": ["designed", "walk-with-a-coach", "trusted-voices"],
         "to_finish": "completed {section}",
-        "complete_label": "I've finished Section 3",
+        "complete_label": "I've finished this section",
         "complete_note": "When you've finished Workbook 2, come back here to say so.",
         "blocks": [
           {
@@ -302,7 +302,7 @@
             "type": "download",
             "file": "whatever-you-do-workbook-2.pdf",
             "body": "Workbook 2, to work through on paper: mapping your story, and what has happened in each season of it.\n\nYou will need a pen, a Bible, and somewhere you’re unlikely to be interrupted. Your ‘gifts and talents’ results may not be fully complete, as it can take a while to get others to provide their evaluations of you – don’t let that stop you making progress on your journey.",
-            "button_label": "Download Workbook 2 (PDF)"
+            "button_label": "Download Workbook 2: The shape of your life (PDF)"
           }
         ]
       },
@@ -323,15 +323,15 @@
           "with_sections": "Opens once you've {sections}, and your coach has accepted."
         },
         "to_finish": "completed {section}",
-        "complete_label": "I've finished Section 4",
-        "complete_note": "When you've finished Workbook 3, come back here to say so, and Section 5 opens.",
+        "complete_label": "I've finished this section",
+        "complete_note": "When you've finished Workbook 3, come back here to say so, and Growth plan opens.",
         "blocks": [
           {
             "id": "calling-pdf",
             "type": "download",
             "file": "whatever-you-do-workbook-3.pdf",
             "body": "Workbook 3, to work through on paper: narrowing your calling to a sentence, then opening it back up.",
-            "button_label": "Download Workbook 3 (PDF)"
+            "button_label": "Download Workbook 3: Putting your calling into words (PDF)"
           }
         ]
       },
@@ -342,15 +342,15 @@
         "estimate": "About 30–40 minutes",
         "requires": ["calling"],
         "to_finish": "completed {section}",
-        "complete_label": "I've finished Section 5",
-        "complete_note": "When you've finished Workbook 4, come back here to say so, and Section 6, a letter to your future self, opens.",
+        "complete_label": "I've finished this section",
+        "complete_note": "When you've finished Workbook 4, come back here to say so, and A letter to your future self opens.",
         "blocks": [
           {
             "id": "growth-pdf",
             "type": "download",
             "file": "whatever-you-do-workbook-4.pdf",
             "body": "Workbook 4, to work through on paper: turning all of it into something you will actually do.",
-            "button_label": "Download Workbook 4 (PDF)"
+            "button_label": "Download Workbook 4: Growth plan (PDF)"
           }
         ]
       },
@@ -360,7 +360,7 @@
         "number": "06",
         "estimate": "About 15 minutes",
         "requires": ["growth"],
-        "complete_label": "I've finished Section 6",
+        "complete_label": "I've finished this section",
         "blocks": [
           {
             "id": "lt-task",

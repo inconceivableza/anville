@@ -1252,6 +1252,29 @@ def pathway_section(section_id):
     return next(section for section in the_pathway()["content"]["sections"] if section["id"] == section_id)
 
 
+def authored_words(part):
+    """✨ Every string authored anywhere within a part of the document."""
+    if isinstance(part, str):
+        return [part]
+    values = part.values() if isinstance(part, dict) else part if isinstance(part, list) else []
+    return [words for value in values for words in authored_words(value)]
+
+
+def test_no_section_is_called_by_its_number_in_its_own_words_where_a_workbooks_number_would_clash():
+    """✨ Ticket 136 (the content owner, 24–26 Nov, image 68: "Workbook 3" above "I've finished Section 4"). Away
+    from the hub a section goes by its name or as "this section"; the workbooks keep their numbers, and the hub its own
+    (test_the_hub_lists_six_numbered_sections_and_counts_only_them)."""
+    numbered = [
+        words
+        for section in the_pathway()["content"]["sections"]
+        for words in authored_words(section)
+        if re.search(r"\bSection \d", words)
+    ]
+
+    assert numbered == []
+
+
+
 @pytest.mark.parametrize("section_id", WORKBOOKS)
 def test_sections_2_to_5_each_offer_their_workbook_exactly_as_the_content_owner_sent_it(section_id):
     """✨ Copied unchanged into the pathway's files, so the participant downloads the content owner's PDF itself."""
@@ -1527,7 +1550,7 @@ def test_until_the_comparison_is_viewed_section_2_says_why_in_place_of_the_first
     assert escape(workbook_1_wait()) in page
     assert f'href="{WORKBOOK_1}"' not in page
     # ✨ Its button shown greyed, so what opens is in sight, as the comparison's greyed press is (29 Oct).
-    assert '<span class="pill is-waiting" role="link" aria-disabled="true">Download Workbook 1 (PDF)</span>' in page
+    assert '<span class="pill is-waiting" role="link" aria-disabled="true">Download Workbook 1: Your gifts, seen together (PDF)</span>' in page
     assert client.get(WORKBOOK_1).status_code == 403
 
 

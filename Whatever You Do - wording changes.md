@@ -629,3 +629,19 @@ From your feedback of 24–26 November and your answers of 18 December. Only Wha
 - **Everything else short of six Yeses** gives the amber card, which lets the participant go ahead: one No to one of the other three questions, or up to three "Not sure" answers (three used to give "Try someone else").
 - **The amber card's words.** The heading "Worth a second thought" becomes **"This may be worth a second thought"**. The answers that gave pause are listed first, each with why it matters, as before. Under them, in place of "Most of this looks right, but … gave you pause. That hesitation is usually worth listening to." and "None of this rules [name] out. …": **"The answers above indicate it's worth thinking about whether this person is a suitable potential coach for you."** The button "I'm still confident — ask [name]" becomes **"Choose [name] anyway"**; "Think about someone else" is unchanged.
 - "Try someone else" and its words are unchanged.
+
+### Sections by name, workbooks with a title (18 December)
+
+From your feedback of 24–26 November ("Workbook 3" above "I've finished Section 4") and your answers of 18 December. Away from the hub, no section is called by its number.
+
+- **Every finish button**, "I've finished Section 1" to "I've finished Section 6", becomes **"I've finished this section"**. This includes Section 1's link on from the strengths results and the letter's button.
+- **The workbook buttons** keep their number and gain their section's title:
+  - **"Download Workbook 1: Your gifts, seen together (PDF)"**
+  - **"Download Workbook 2: The shape of your life (PDF)"**
+  - **"Download Workbook 3: Putting your calling into words (PDF)"**
+  - **"Download Workbook 4: Growth plan (PDF)"**
+- **Above Section 4's finish button**, "…and Section 5 opens." becomes **"When you've finished Workbook 3, come back here to say so, and Growth plan opens."**
+- **Above Section 5's**, "…and Section 6, a letter to your future self, opens." becomes **"When you've finished Workbook 4, come back here to say so, and A letter to your future self opens."**
+- **The welcome at the end of Before we begin**, "You're all set. Section 1 starts with the strengths evaluation, which takes about 7 minutes." becomes **"You're all set. How you've been designed starts with the strengths evaluation, which takes about 7 minutes."**
+- **Unchanged:** the hub and "Your pathway" still number the sections, and the notes there about what a locked section waits on still say "Section 3" and so on.
+- **For you to look at:** "…and A letter to your future self opens." reads a little oddly with its capital A; "…and the last section, your letter to your future self, opens." may read better.

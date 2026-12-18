@@ -701,6 +701,16 @@ Changed by ticket 106 (above, under the hub's layout): Section 2 also waits for 
 - Phone width: the title and button wrap within the card, and the chip stays a small pill the width of its words.
 - On the faithful port (load `pathways/whatever-you-do-faithful-port.json`): there is no such card.
 
+### 18 Dec: sections go by name away from the hub (ticket 136; load the pathway again first)
+
+In every check in this document, read "I've finished Section N" as "I've finished this section", and "Download Workbook N (PDF)" as "Download Workbook N: [its section's title] (PDF)".
+
+- Each of Sections 1 to 6: the finish button, or Section 1's link on from its results, reads "I've finished this section".
+- Sections 2 to 5: the workbook's button reads "Download Workbook 1: Your gifts, seen together (PDF) (opens in a new tab)", "Download Workbook 2: The shape of your life…", "Download Workbook 3: Putting your calling into words…" and "Download Workbook 4: Growth plan…". No page shows a workbook's number beside a different section number.
+- Section 4, above its finish button: "When you've finished Workbook 3, come back here to say so, and Growth plan opens." Section 5: "…Workbook 4, come back here to say so, and A letter to your future self opens."
+- The welcome at the end of Before we begin: "You're all set. How you've been designed starts with the strengths evaluation, which takes about 7 minutes."
+- The hub and "Your pathway" still number the sections 01 to 06, and their lock notes and waiting lines still say "Section N".
+
 ## Sections 3–5 on paper (after Section 1, with a coach's link and three people's links made)
 
 - The hub lists Section 1, the Strengths evaluation within it, "Your gifts, seen together", "The shape of your life", "Putting your calling into words", "Growth plan" and the letter, and no "The Workbook".
