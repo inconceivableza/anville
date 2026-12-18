@@ -24,10 +24,10 @@ As the developer set them on 18 Dec:
 - **What Google sends:** only who the account is there and its address are kept. Google's given name starts the account's own first name, which the participant can change, and Google's copy of the name and the profile picture are never stored; a migration removed them from accounts made earlier.
 - **What a rater sends about the participant:** two consents. The rater's, given by choosing to answer after the notice, withdrawable through their link (ADRs 0005, 0026); and the participant's, given by inviting them, which the notice says.
 - **The waitlist, with what describes the visitor and their church, and "To be contacted":** consent, each by its own tick, opted into (ADR 0027).
-- **Emails about the account and the journey** (a password reset, the letter's email) and **an observer's own link emailed to them** (ticket 135): consent, given by asking for them.
+- **Emails about the account and the journey** (a password reset, the letter's email): consent, given at sign-up, where the tick on "About you" and the consent text both say so. **An observer's own link emailed to them** (ticket 135): their consent, given by asking for it.
 - **The people who run the service reaching what is stored:** legitimate interests.
 
-Two things for the adviser beyond the bases themselves. "Join the waitlist" opens the form with the waitlist's box already ticked: the press is the person's own act, but a box that arrives ticked is what recital 32 warns of, so it may need to arrive unticked. And the letter's email is sent to everyone who seals a letter, told on the page that it will be, with no way to seal without it: if that is to rest on consent it may need its own choice.
+Two things this raised were settled by the developer the same day. "Join the waitlist" and "Contact us" opened the form with their box already ticked, which recital 32 warns is not consent: they now open it with nothing ticked and the focus on that box, for the visitor to tick. And the letter's email, sent to everyone who seals a letter, is covered by the consent given at sign-up, whose tick now names emails about the account and the journey. For the adviser: whether consent bundled into the sign-up tick is specific enough for that email, or whether it should be a choice of its own.
 
 Each option weighed is in ticket 139, under "Decision Required".
 

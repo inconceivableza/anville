@@ -42,10 +42,12 @@ def role_picked(section):
 
 
 def takes_the_focus(section):
-    """✨ Whether the section's address field is set to take the focus as the page or the section arrives."""
-    field = re.search(r'<input\b[^>]*\bname="email"[^>]*>', section)
-    assert field, "no address field"
-    return bool(re.search(r"\sautofocus[\s/>]", field.group(0)))
+    """✨ The choice whose box is set to take the focus as the page or the section arrives, or None (ticket 139: the
+    box of the choice a link named, unticked; until then the address did, with the box ticked for the visitor)."""
+    boxes = re.findall(r'<input\b[^>]*\bname="choice"[^>]*>', section)
+    focused = [re.search(r'\bvalue="([^"]*)"', box).group(1) for box in boxes if re.search(r"\sautofocus[\s/>]", box)]
+    assert len(focused) <= 1 and not re.search(r'<input\b[^>]*\bname="email"[^>]*\sautofocus', section)
+    return focused[0] if focused else None
 
 
 def stored():
@@ -235,31 +237,32 @@ def test_a_repeat_address_gives_the_churchs_website_and_size_where_none_was_kept
     ],
     ids=["Join the waitlist", "Contact us"],
 )
-def test_join_the_waitlist_and_contact_us_open_the_box_with_their_own_choice_ticked_without_javascript(
+def test_join_the_waitlist_and_contact_us_open_the_box_at_their_own_choice_unticked_without_javascript(
     client, link, choice
 ):
-    """✨ The link asks the server for its choice, so it is ticked with or without JavaScript, and lands at the box: by
-    the address's autofocus, which a fragment naming an element would stop the browser applying (17 Nov)."""
+    """✨ The link names its choice, and lands at that choice's box with or without JavaScript, by its autofocus, which
+    a fragment naming an element would stop the browser applying (17 Nov). Nothing is ticked for the visitor (ticket
+    139; the developer, 18 Dec): each choice is a consent, theirs to give."""
     page = client.get("/").content.decode()
     assert ticked(stay_in_touch(page)) == set(), "nothing is ticked on arrival"
     href = re.search(link, page).group(1)
 
     opened = client.get(href)
 
-    assert href == f"/?stay={choice}", "no fragment, or the browser would not focus the address"
-    assert takes_the_focus(stay_in_touch(opened.content.decode()))
+    assert href == f"/?stay={choice}", "no fragment, or the browser would not focus the box"
+    assert takes_the_focus(stay_in_touch(opened.content.decode())) == choice
     assert opened.status_code == 200
-    assert ticked(stay_in_touch(opened.content.decode())) == {choice}
+    assert ticked(stay_in_touch(opened.content.decode())) == set()
 
 
 @pytest.mark.django_db
-def test_a_link_naming_a_choice_opens_the_form_with_only_that_box_ticked_and_the_address_set_to_take_the_focus(client):
-    """✨ So the visitor can type their address at once, with JavaScript or without (sprint-3d-r1-fix-4)."""
+def test_a_link_naming_a_choice_opens_the_form_with_nothing_ticked_and_that_box_set_to_take_the_focus(client):
+    """✨ So the visitor can tick it at once, with JavaScript or without (sprint-3d-r1-fix-4; unticked since ticket 139)."""
     for choice in CHOICES:
         opened = stay_in_touch(client.get("/", {"stay": choice}).content.decode())
 
-        assert ticked(opened) == {choice}
-        assert takes_the_focus(opened)
+        assert ticked(opened) == set()
+        assert takes_the_focus(opened) == choice
 
 
 @pytest.mark.django_db
@@ -276,7 +279,7 @@ def test_a_form_no_link_opened_with_a_choice_does_not_take_the_focus(client):
 
 
 @pytest.mark.django_db
-def test_with_the_thanks_showing_htmx_asking_by_a_link_is_sent_the_form_alone_fresh_with_that_choice_ticked(client):
+def test_with_the_thanks_showing_htmx_asking_by_a_link_is_sent_the_form_alone_fresh_at_that_choices_box(client):
     """✨ How "Join the waitlist" and "Contact us" bring the form back in place of the thanks (sprint-3d-r1-fix-4):
     following the link would load the page again, restarting the hero video. The server keeps nothing of the sign-up
     the thanks answered, so what comes back is what any visit by the link shows."""
@@ -289,9 +292,9 @@ def test_with_the_thanks_showing_htmx_asking_by_a_link_is_sent_the_form_alone_fr
         page = response.content.decode()
         assert "<main" not in page, "htmx is sent the section alone, not a new page"
         shown = stay_in_touch(page)
-        assert ticked(shown) == {choice}
+        assert ticked(shown) == set()
         assert 'value=""' in shown
-        assert takes_the_focus(shown)
+        assert takes_the_focus(shown) == choice
         assert "HX-Request" in response["Vary"], "a cache must not hand the section alone to a visit for the page"
 
 

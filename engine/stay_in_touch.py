@@ -24,7 +24,7 @@ WORDING_VERSION = 4
 # ✨ The field no person sees or fills: a bot that fills every field is turned away by it.
 TRAP = "website"  # ✨ so the church's own website is sent as `church_website`, never under this name
 
-# ✨ The query a link to the form names a choice by, to open it with that one ticked and the address ready to type in:
+# ✨ The query a link to the form names a choice by, to open it with the focus on that one's box, unticked (ticket 139):
 # "Join the waitlist" and "Contact us" (ticket 111; the address since sprint-3d-r1-fix-4), with or without JavaScript.
 OPENS_WITH = "stay"
 
@@ -49,6 +49,8 @@ class StayInTouch(NamedTuple):
     church_website: str = ""
     church_size: str = ""
     focus_email: bool = False
+    # ✨ The choice a link opened the form for, whose box takes the focus unticked (ticket 139), or "".
+    focus_choice: str = ""
 
     @property
     def refused(self):
@@ -92,10 +94,12 @@ def _church(posted, chosen):
 
 
 def opened_with(query):
-    """✨ The form as a link opens it: with the choice the link names ticked, nothing refused, and, when a choice was
-    named, the address ready to type in. A visit that names none, or none of the three, is a plain one."""
-    chosen = _chosen(query.getlist(OPENS_WITH))
-    return StayInTouch(chosen=chosen, focus_email=bool(chosen))
+    """✨ The form as a link opens it: nothing ticked and nothing refused, with the focus on the box of the choice the
+    link names, for the visitor to tick themselves. A link ticked it for them until ticket 139 (the developer, 18
+    Dec): each choice is a consent, and a box that arrives ticked is not one. A visit that names none, or none of the
+    three, is a plain one."""
+    named = _chosen(query.getlist(OPENS_WITH))
+    return StayInTouch(focus_choice=named[0] if named else "")
 
 
 def subscribe(posted):

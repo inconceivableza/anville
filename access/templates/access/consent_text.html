@@ -8,7 +8,9 @@
   DRAFT. This wording was written with AI assistance for fake-data demos and has had no legal review. It must
   be rewritten before any real participant uses Anville (spec, "Legalities are parked"): it names no
   controller and no retention period. What withdrawing does was decided on 18 Dec, on legal advice (ticket 140, ADR
-  0028): it deletes everything, the account included, and pausing is a separate choice; that is version 4.
+  0028): it deletes everything, the account included, and pausing is a separate choice; that is version 4. Version
+  4 also takes in the consent to emails about the account and the journey (ticket 139; the developer, 18 Dec), added
+  before it was deployed, so the number did not rise again.
   Raise CONSENT_TEXT_VERSION in access/consent.py whenever a change alters what is agreed to.
 
   Version 3 leaves out group admins, true only while no organisation is set up: before one is, their paragraph goes
@@ -32,6 +34,13 @@
   Everything you write or choose in the pathway is saved to your account, so you can come back to it. Some
   of it may be personal: your faith, your work, your health, or hard times you have been through. Because
   it can be this sensitive, nothing is stored until you agree.
+</p>
+
+<h2>What we email you</h2>
+<p>
+  By agreeing, you also agree to us emailing you about your account and your journey: a link to reset your password
+  when you ask for one, and one email on the day you pick for your letter to your future self, saying it is ready to
+  open. We send nothing else to you unless you ask for it.
 </p>
 
 <h2>Who sees what</h2>

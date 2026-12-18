@@ -10,8 +10,9 @@
   the stylesheet alone shows and hides it, so it works without JavaScript and when main.js ticks the box. With it,
   and shown and hidden the same way, are the church's website and its size by Sunday attendance, neither required
   (ticket 129); the website is `church_website`, since `website` is the trap's name.
-  "Join the waitlist" and the footer's "Contact us" lead here, naming their own choice for the server to tick (`stay` in the query), and the
-  address takes the focus, by `autofocus`, only in a form a link opened that way (stay.focus_email): a plain visit
+  "Join the waitlist" and the footer's "Contact us" lead here, naming their own choice (`stay` in the query). Since
+  ticket 139 the server ticks nothing for them: that choice's box takes the focus, by `autofocus`, unticked, for the
+  visitor to tick, as each is a consent. Only in a form a link opened that way (stay.focus_choice): a plain visit
   does not take the focus, and a refusal leaves it on the button pressed (sprint-3d-r1-fix-4). The links carry no
   fragment: a browser applies no `autofocus` on a page whose address has a fragment naming an element (the HTML
   standard's rule), and taking the focus scrolls the address into view, the box around it, by itself (hand check of
@@ -45,7 +46,7 @@
         <fieldset class="stay-choices"{% if stay.choice_refusal %} aria-describedby="stayChoiceRefusal"{% endif %}>
           <legend>What would you like?</legend>
           <label>
-            <input type="checkbox" name="choice" value="waitlist"{% if "waitlist" in stay.chosen %} checked{% endif %}>
+            <input type="checkbox" name="choice" value="waitlist"{% if "waitlist" in stay.chosen %} checked{% endif %}{% if stay.focus_choice == "waitlist" %} autofocus{% endif %}>
             Put my church on the waitlist
           </label>
           <fieldset class="stay-role"{% if stay.role_refusal %} aria-describedby="stayRoleRefusal"{% endif %}>
@@ -71,11 +72,11 @@
             </select>
           </div>
           <label>
-            <input type="checkbox" name="choice" value="news"{% if "news" in stay.chosen %} checked{% endif %}>
+            <input type="checkbox" name="choice" value="news"{% if "news" in stay.chosen %} checked{% endif %}{% if stay.focus_choice == "news" %} autofocus{% endif %}>
             Send me occasional writing and news by email
           </label>
           <label>
-            <input type="checkbox" name="choice" value="contact"{% if "contact" in stay.chosen %} checked{% endif %}>
+            <input type="checkbox" name="choice" value="contact"{% if "contact" in stay.chosen %} checked{% endif %}{% if stay.focus_choice == "contact" %} autofocus{% endif %}>
             Get in touch with me
           </label>
         </fieldset>

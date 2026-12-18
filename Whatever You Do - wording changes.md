@@ -740,3 +740,12 @@ From the developer's answers in ticket 139. The adviser has still to confirm the
   - A new point: **"The emails we send you about your account and your journey: your consent, given by asking for them: a password reset when you ask for one, and one email on the day you pick for your letter, saying it is ready."**
   - **What someone you asked sends about you** now rests on two consents: theirs, **"and yours: by inviting someone to rate you, you consent to us keeping what they send about you and showing it to you as this notice describes. If they ask to have their own link emailed to them, that is sent by their consent too."**
   - **"Stay in touch"** adds: **"nothing is ticked for you unless you pressed a link that says what it is for, such as "Join the waitlist"."**
+
+### The waitlist opens unticked, and agreeing at sign-up covers our emails (18 December, later still)
+
+From the developer's answers of 18 December.
+
+- **"Join the waitlist" and "Contact us"** used to open "Stay in touch" with their box already ticked. They now open it with **nothing ticked**, with that box highlighted, ready to be ticked. Each tick is a consent, so it has to be the person's own.
+- **"About you", the tick:** "…such as my faith or my health, as set out in the privacy notice." becomes **"…such as my faith or my health, and emailing me about my account and my journey, as set out in the privacy notice."**
+- **"Your consent"**, a new part above "Who sees what": **"What we email you. By agreeing, you also agree to us emailing you about your account and your journey: a link to reset your password when you ask for one, and one email on the day you pick for your letter to your future self, saying it is ready to open. We send nothing else to you unless you ask for it."**
+- **The privacy page:** the emails point now reads "your consent, **given when you agree at sign-up**", and the "Stay in touch" point says **"nothing is ticked for you."**

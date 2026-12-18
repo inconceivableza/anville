@@ -87,11 +87,14 @@ class EntryPageForm(forms.Form):
     )
     # ✨ "privacy notice" links to the privacy page (ticket 100); lazy, since the URLs are not loaded at import. Its
     # ✨ wording names health as the participant's choice to share (sprint-3c-r3-fix-7), a change of wording that is
-    # ✨ not one of meaning, so the consent text's version stays (ADR 0004's note of 28 Oct).
+    # ✨ not one of meaning, so the consent text's version stays (ADR 0004's note of 28 Oct). Since ticket 139 it also
+    # ✨ agrees to the emails about the account and the journey (the developer, 18 Dec), within version 4, which had
+    # ✨ not been deployed.
     consents = forms.BooleanField(
         label=format_html_lazy(
             "I agree to Whatever You Do storing my answers, including personal things I choose to share, such as my "
-            'faith or my health, as set out in the <a href="{}">privacy notice</a>.',
+            "faith or my health, and emailing me about my account and my journey, as set out in the "
+            '<a href="{}">privacy notice</a>.',
             reverse_lazy("privacy"),
         ),
         error_messages={"required": "You need to agree to take part."},

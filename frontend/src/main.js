@@ -447,11 +447,11 @@ if (document.querySelector("main.page") && !reducedMotion) {
   });
 }
 
-// --- "Join the waitlist" and "Contact us": "Stay in touch" opened with their own choice ticked (ticket 111) ---
+// --- "Join the waitlist" and "Contact us": "Stay in touch" opened at their own choice's box (tickets 111, 139) ---
 // ✨ Each link names its choice for the server to tick, and to put the focus on the address, which reloads the homepage
 // at the box. With JavaScript the page stays as it is and the box is brought to the top of the window with the focus
 // on the address (fix-4), whichever the box is showing:
-//   - the form on the page: tick the choice here, leaving any other tick and anything typed as it was;
+//   - the form on the page: put the focus on the choice's box, unticked, leaving any tick and anything typed as it was;
 //   - the thanks in the form's place: ask the server for the form again by the link's own query, with htmx, and swap it
 //     in, the choice ticked and the address empty as on a fresh visit. Following the link itself would load the page
 //     again, restarting the hero video.
@@ -463,16 +463,17 @@ document.addEventListener("click", (event) => {
   const box = document.getElementById("stay-in-touch");
   if (!link || !box) return;
   event.preventDefault();
+  const named = () =>
+    [...document.querySelectorAll('#stay-in-touch input[name="choice"]')].find(
+      (input) => input.value === link.dataset.stayChoice,
+    );
   const show = () => {
     // ✨ as the page's other links jump, by the stylesheet's scroll padding
     document.getElementById("stay-in-touch").scrollIntoView({ block: "start" });
-    document.getElementById("stayEmail").focus({ preventScroll: true });
+    // ✨ On the choice's own box, unticked: ticking it is the visitor's to do, as it is their consent (ticket 139).
+    named()?.focus({ preventScroll: true });
   };
-  const choice = [...box.querySelectorAll('input[name="choice"]')].find(
-    (input) => input.value === link.dataset.stayChoice,
-  );
-  if (choice) {
-    choice.checked = true;
+  if (named()) {
     show();
     return;
   }

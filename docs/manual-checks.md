@@ -796,6 +796,14 @@ In every check in this document, read "I've finished Section N" as "I've finishe
 - The ICO link opens ico.org.uk's complaint page.
 - At about 375px, it reads in order, the lists indented, nothing cut off or scrolling sideways.
 
+### 18 Dec: the waitlist opens unticked, and the sign-up tick covers emails (ticket 139; rebuild the frontend first)
+
+- In every earlier check of "Join the waitlist" and "Contact us": the form opens with nothing ticked. The focus is on that link's own box ("Put my church on the waitlist" or "Get in touch with me"), shown by its focus ring, and Space ticks it. "What best describes you?" shows only once the waitlist's box is ticked. The same from the thanks, and with JavaScript blocked.
+- With the form already filled in part, press "Join the waitlist" again: what was typed and ticked is as it was, and the focus is on the waitlist's box.
+- "About you": the tick reads "I agree to Whatever You Do storing my answers, including personal things I choose to share, such as my faith or my health, and emailing me about my account and my journey, as set out in the privacy notice."
+- "Your consent": a new part, "What we email you", above "Who sees what".
+- `/privacy/`, "Why we are allowed to use it": emails rest on consent "given when you agree at sign-up", and "Stay in touch" says "nothing is ticked for you."
+
 ### 18 Dec: what is kept from Google, and the bases as answered (ticket 139; `migrate` first)
 
 - Sign up with Google, with a Google account that has a name and a picture: "About you" offers the Google first name, which can be changed. In the admin, the account's social account holds only `sub`, `email` and `email_verified`. Sign out and in again with Google: still only those.
