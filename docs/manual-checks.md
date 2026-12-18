@@ -796,6 +796,14 @@ In every check in this document, read "I've finished Section N" as "I've finishe
 - The ICO link opens ico.org.uk's complaint page.
 - At about 375px, it reads in order, the lists indented, nothing cut off or scrolling sideways.
 
+### 18 Dec: data is removed twelve months after finishing (ticket 145; `migrate` first; a finished participant at an address you can read)
+
+- "Your consent": a part "How long we keep it." saying 12 months after finishing, the email a month before, and, for someone who has finished, "You finished on [day], so yours is due to be deleted on [a year later]." with "Keep my data". Press it: "You chose on [today] to keep yours…" and "Stop keeping my data".
+- To see the notice: set the response's completion dates 11 months and a day back in `manage.py shell`, then `python manage.py remove_old_data`: "Sent 1 removal notice; removed 0." The email's subject is "Your Whatever You Do account will be removed on [day]", and it says what goes, how to keep it, with a sign-in link to "Your consent". Run it again: "Sent 0 removal notices; removed 0."
+- To see the removal: set the completion dates 13 months back and the account's `removal_notice_sent_at` 31 days back, then run it: "…removed 1." The account, its response and its people are gone from the admin.
+- With "Keep my data" chosen, neither the notice nor the removal happens. A participant at an example address is never told and never removed. A participant part-way is left alone.
+- `/privacy/`, "How long it is kept": the rule, the letter's exception, and one placeholder for what is still undecided.
+
 ### 18 Dec: the waitlist opens unticked, and the sign-up tick covers emails (ticket 139; rebuild the frontend first)
 
 - In every earlier check of "Join the waitlist" and "Contact us": the form opens with nothing ticked. The focus is on that link's own box ("Put my church on the waitlist" or "Get in touch with me"), shown by its focus ring, and Space ticks it. "What best describes you?" shows only once the waitlist's box is ticked. The same from the thanks, and with JavaScript blocked.

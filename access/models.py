@@ -22,6 +22,10 @@ class Account(models.Model):
     # ✨ When "I am 18 or over" was ticked on the entry page (ADR 0021), never a date of birth. Empty for an
     # account made before sprint 3c, which ticked it at sign-up, where it was not kept.
     adult_confirmed_at = models.DateTimeField(null=True, blank=True)
+    # ✨ When the participant chose to have their data kept past the 12 months after they finish (ticket 145, ADR
+    # 0030), until they say otherwise; and when they were last told by email that it is due to be removed.
+    keeps_data_since = models.DateTimeField(null=True, blank=True)
+    removal_notice_sent_at = models.DateTimeField(null=True, blank=True)
 
     def __str__(self):
         return self.display_name

@@ -19,6 +19,7 @@
 **Carried from 140**
 
 - [ ] How long a backup is kept is decided and written down, since a withdrawn participant's data stays in each backup until it expires (ADR 0028): the page before withdrawing and the privacy notice say "until those backups expire", and the privacy notice then says how long that is. Today the newest 30 nightly dumps are kept
+- [ ] The same for an account removed 12 months after finishing (ticket 145): the 30 nightly dumps hold it for a month more
 - [ ] A restore never brings a withdrawn account back into use: the runbook says what is done about accounts deleted since the dump was made
 
 **Carried from 26**

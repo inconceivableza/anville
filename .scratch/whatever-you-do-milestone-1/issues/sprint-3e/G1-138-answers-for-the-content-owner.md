@@ -20,6 +20,10 @@
 
 - [ ] The content owner has checked the clause changed in the observer's "In brief" (the participant sees each person's answers without a name, as well as the average), and the words of the email that sends an observer their link
 
+**Carried from 145**
+
+- [ ] The content owner has seen the email that says data is due to be removed and the words on "Your consent" about keeping it (the wording changes document, 18 December)
+
 **Carried from 137**
 
 - [ ] The content owner has rewritten or approved the invitation a finished participant can share, the share button's and feedback link's words, and given an address for feedback (until then it goes to the address the site's email comes from)

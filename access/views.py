@@ -22,6 +22,7 @@ from access.consent import (
 from access.forms import EntryPageForm
 from access.models import Consent, name_shown_for
 from engine.hub import entry_page_step, track_sections
+from engine import retention
 from engine.models import Publication, Response
 
 
@@ -54,6 +55,10 @@ def consent(request):
             return render(request, "access/consent.html", page, status=400)
         Consent.objects.create(participant=request.user, text_version=version)
         return _see_other(after or "start")
+    if decision in ("keep", "stop-keeping"):
+        # ✨ Whether their data is kept past the 12 months after they finish (ticket 145), theirs to say either way.
+        (retention.keep if decision == "keep" else retention.stop_keeping)(request.user)
+        return _see_other("consent")
     if decision == "stop-sharing":
         # ✨ Taking back the consent to analysis of one's ratings (ticket 144), as easily as it was given.
         for response in Response.objects.filter(participant=request.user):
@@ -166,6 +171,8 @@ def _page(participant, version, given, after, *, text_changed=False):
         "version": version,
         "given": given,
         "previous": previous,
+        # ✨ When their data is due to be removed, and whether they have chosen to keep it (ticket 145).
+        "kept": retention.standing(participant),
         # ✨ Whether any of their ratings are shared for analysis (ticket 144), which this page can stop.
         "shares_ratings": any(r.shares_any_ratings for r in Response.objects.filter(participant=participant)),
         # ✨ Paused with the text as it was agreed to: resuming is one press, with no text to read again.

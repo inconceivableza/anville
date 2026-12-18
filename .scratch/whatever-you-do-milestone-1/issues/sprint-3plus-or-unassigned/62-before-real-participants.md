@@ -18,6 +18,7 @@
 
 **Context**
 
+- Answered on 18 Dec (the developer): a participant's data is removed 12 months after they finish, unless they choose to keep it, told by email a month before (ticket 145, ADR 0030), and the privacy page and the consent text say so. Still to answer for the first criterion: how long an unfinished journey and the "Stay in touch" list are kept
 - Answered on 18 Dec (the developer): New Community Church is the controller, with an agreement outsourcing the processing to Inconceivable R and D as its processor, and a DPIA will be conducted before launch (ticket 141). The privacy page names both. Still needed for the first criterion: the controller's full legal name, postal address, contact email and registration number; and for the second, that agreement itself, beside Hetzner's and Mailjet's
 - Legal advice of 18 Dec (`privacy-notice-feedback.md` and `dpia.md` at the repository root) adds to this: what the privacy notice must also say is ticket 139, withdrawal meaning deletion is ticket 140, and the impact assessment is ticket 141. Its retention answer and its suppliers are what those three wait on
 - Moved out of ticket 26 on 19 Oct; cut to this minimum on 30 Oct, for a small pilot

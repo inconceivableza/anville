@@ -32,4 +32,4 @@
 - **Is there a data protection officer, or someone whose advice the DPIA records?** _To be answered by the controller; the adviser, if they agree._
 - **Should participants, raters or coaches be asked for their views, as Article 35(9) suggests where appropriate?** _To be answered by the controller._ (The first testers could be.)
 - **Can staff access to everything stored, sealed letters included, be reduced** (letters encrypted until their day, access logged, fewer people)? _To be answered by the developer and the controller; any change is a ticket._
-- **How long each kind of data is kept:** _Still open (ticket 62); the DPIA needs it._
+- **How long each kind of data is kept:** A finished participant's, for 12 months, unless they choose to keep it (the developer, 18 Dec; ticket 145, ADR 0030). _An unfinished journey's, the "Stay in touch" list's and backups': still open (tickets 62 and 76)._

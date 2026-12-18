@@ -60,6 +60,29 @@
     </form>
   {% endif %}
 
+  {% comment %}
+    ✨ How long it is kept (ticket 145, ADR 0030): for 12 months after finishing, then removed, unless the participant
+    chooses here to keep it. Said to everyone, with the day once they have finished, and the choice either way.
+  {% endcomment %}
+  <form method="post" action="{% url 'consent' %}" class="consent-choices">
+    {% csrf_token %}
+    <p>
+      <strong>How long we keep it.</strong> We keep what you have written for {{ kept.months }} months after you
+      finish, then delete your account and everything in it. We email you a month before, so you can choose to keep it.
+      {% if kept.kept_since %}
+        You chose on {{ kept.kept_since|date:"j F Y" }} to keep yours, so it stays until you say otherwise.
+      {% elif kept.removal %}
+        You finished on {{ kept.finished|date:"j F Y" }}, so yours is due to be deleted on
+        {{ kept.removal|date:"j F Y" }}.
+      {% endif %}
+    </p>
+    {% if kept.kept_since %}
+      <button type="submit" name="decision" value="stop-keeping" class="pill ghost full">Stop keeping my data</button>
+    {% else %}
+      <button type="submit" name="decision" value="keep" class="pill ghost full">Keep my data</button>
+    {% endif %}
+  </form>
+
   {% if shares_ratings %}
     {# ✨ The consent to analysis given by "Save my answers" on a rating screen (ticket 144), taken back here. #}
     <form method="post" action="{% url 'consent' %}" class="consent-choices">
