@@ -19,7 +19,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.debug import sensitive_post_parameters
-from django.views.decorators.http import require_http_methods, require_POST
+from django.views.decorators.http import require_GET, require_http_methods, require_POST
 from django.views.decorators.vary import vary_on_headers
 
 from access.consent import consent_required
@@ -135,7 +135,7 @@ from engine.models import (
     Result,
     SealedLetter,
 )
-from engine import demo_shortcuts, reminders, scenario_loading, stay_in_touch
+from engine import demo_shortcuts, enquiry, reminders, scenario_loading, stay_in_touch
 from engine.document.tie_break import pair_plan, reweigh
 from engine.results import comparison_page, pair_page, results_page
 
@@ -218,6 +218,14 @@ def home(request):
         return render(request, "engine/stay_in_touch.html", {"stay": stay}, status=status)
     begin = reverse("hub") if request.user.is_authenticated else reverse("account_signup")
     return render(request, "engine/home.html", {"begin": begin, "stay": stay}, status=status)
+
+
+@require_GET
+def spiritual_direction_enquiry(request):
+    """✨ Where the homepage's "Enquire about spiritual direction" leads (ticket 130): on to an email in the visitor's
+    own email program, to the spiritual director, with its subject and opening words filled in. Nothing is sent or
+    kept here, and the page it came from stays as it was, since a `mailto:` opens no page."""
+    return enquiry.opens_the_email()
 
 
 # ✨ The photographs the stylesheet draws on the homepage and behind the hub's next step, and the two the homepage's

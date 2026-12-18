@@ -576,3 +576,18 @@ From your feedback of 24–26 November. These words are ours, for you to change.
 - **For someone asked to be a coach:** a new link, **"Find out more about Whatever You Do (opens in a new tab)"**, to the homepage. Before they answer it is under the opening paragraph, above "What you'd be agreeing to"; afterwards it is under the page's message.
 - **For someone asked to rate a participant:** the same link under "Thank you", once they have sent their evaluation or sent that they couldn't answer. It isn't shown before then, so nothing leads them away from answering.
 - Both links open in a new tab, so the person's own link stays open.
+
+### The waitlist's two new questions, and the enquiry's opening words (18 December)
+
+From your feedback of 24–26 November and your answers of 18 December.
+
+- **"Stay in touch", with "Put my church on the waitlist" ticked:** two new things to fill in under "What best describes you?", neither required:
+  - **"Your church's website (optional)"**, a box to type in.
+  - **"About how many people come on a Sunday? (optional)"**, a list to choose from: **"Fewer than 50"**, **"50 to 99"**, **"100 to 249"**, **"250 to 499"** and **"500 or more"**. Until one is chosen it reads **"Choose…"**. The bands are ours: say if you would like others.
+  - Both are in the admin's list and in two new last columns of the copied-out list, **"Church website"** and **"Sunday attendance"**. As with what best describes you, a first answer is never replaced if the same address signs up again.
+- **The privacy page**, under "If you leave your email address on the homepage":
+  - After "…a member, a group or ministry leader, or a senior leader": **"; and, if you choose to give them, your church's website and about how many people come on a Sunday."**
+  - "…and use what best describes you only for this." becomes **"…and use what best describes you, and what you tell us about your church, only for this."**
+  - "If you have already told us what best describes you, we keep your first answer." becomes **"If you have already told us what best describes you, or your church's website or size, we keep your first answer."**
+- **"Enquire about spiritual direction"** still opens an email in the visitor's own email program with the subject "Referral from Whatever you Do". It now opens with words for them to complete: **"Hi Mike,"** then **"I found you through Whatever You Do. My name is … I'm asking about spiritual direction because …"**. The site still sends and keeps nothing.
+- **The spiritual director's email address is no longer written into the homepage**, where a program collecting addresses could read it. The button leads to it by way of our own site instead; a visitor notices no difference. Please confirm with him that he is happy for enquiries to reach his own address this way before this goes live.

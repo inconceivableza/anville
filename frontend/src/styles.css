@@ -6963,8 +6963,52 @@ body > svg[aria-hidden="true"] {
   min-width: 0;
 }
 
-.stay-choices label:has(input[value="waitlist"]:not(:checked)) + .stay-role {
+.stay-choices label:has(input[value="waitlist"]:not(:checked)) + .stay-role,
+.stay-choices label:has(input[value="waitlist"]:not(:checked)) + .stay-role + .stay-church {
   display: none;
+}
+
+/* ✨ The church's website and size (ticket 129), set in under the waitlist's box as the question above them is, each
+   label over its field. */
+.stay-church {
+  display: grid;
+  gap: 6px;
+  margin: 2px 0 6px 8px;
+  border-left: 1px solid var(--on-dark-22);
+  padding: 0 0 0 19px;
+  min-width: 0;
+}
+
+.stay-church label {
+  display: block;
+}
+
+/* ✨ As the email field below is drawn; the height undoes the tick boxes' 18px, which every input in the choices takes. */
+.stay-choices .stay-church input,
+.stay-choices .stay-church select {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  margin-bottom: 4px;
+  border: 1px solid var(--on-dark-22);
+  border-radius: var(--radius-pill-shape);
+  padding: 9px 16px;
+  background: var(--on-dark-07);
+  color: var(--on-dark);
+  font: inherit;
+  font-size: 14px;
+}
+
+.stay-choices .stay-church input:focus,
+.stay-choices .stay-church select:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 1px;
+}
+
+/* ✨ The list a browser opens is its own, drawn light, so its words are dark. */
+.stay-church select option {
+  color: var(--ink);
+  background: var(--paper);
 }
 
 .stay-send {

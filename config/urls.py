@@ -47,6 +47,7 @@ from engine.views import (
     observer,
     photo,
     privacy,
+    spiritual_direction_enquiry,
     reopen_section,
     results,
     retake,
@@ -119,6 +120,7 @@ urlpatterns = [
     path("sections/<slug:section_id>/welcome/", wizard_welcome, name="wizard_welcome"),
     path("hub/", hub, name="hub"),
     path("hub/demo-shortcut/", demo_shortcut, name="demo_shortcut"),  # ✨ demo only (ticket 113)
+    path("go-further/enquire/", spiritual_direction_enquiry, name="spiritual_direction_enquiry"),
     path("credits/", credits_page, name="credits"),
     path("privacy/", privacy, name="privacy"),
     # ✨ Joining by link, a participant's groups and admins' pages; each adds its routes in organisations/urls.py.

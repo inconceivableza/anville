@@ -208,7 +208,8 @@
             <li><span class="fu-icon" aria-hidden="true">🗺️</span><div><b>Vocational focus</b><p>Specifically oriented toward discerning calling, navigating transitions, and integrating faith and work.</p></div></li>
             <li><span class="fu-icon" aria-hidden="true">📅</span><div><b>Flexible rhythm</b><p>Monthly sessions, online or in person. Start anytime, continue as long as it’s helpful.</p></div></li>
           </ul>
-          <a class="pill" data-magnetic href="mailto:Mikegarf@hotmail.com?subject=Referral%20from%20Whatever%20you%20Do">
+          {# ✨ Not a `mailto:` here: this address of ours sends the browser on to it, so the page holds no email address to harvest (ticket 130). #}
+          <a class="pill" data-magnetic rel="nofollow" href="{% url 'spiritual_direction_enquiry' %}">
             Enquire about spiritual direction <span class="pill-arrow"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
         </div>
       </div>

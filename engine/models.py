@@ -910,13 +910,17 @@ class SealedLetter(models.Model):
         SealedLetter.objects.filter(pk=self.pk, opened_at__isnull=True).update(opened_at=timezone.now())
 
 
+CHURCH_WEBSITE_MAX_LENGTH = 200
+
+
 class SignUp(models.Model):
     """✨ An email address left under "Stay in touch" on the homepage (ticket 74, ADR 0023): one list for the
     newsletter, contact and the churches' waitlist, kept here for the operator to export from the admin, and nothing
     sent from the app. Kept with when it was first left and the version of the form's wording it was left under, and
     since ticket 111 with what it asked for (`SignUpChoice`, ADR 0027). Belongs to no account. One row per address,
     whatever its case, so a repeat address adds only the choices it had not made. Since 1 Dec, joining the waitlist
-    also asks what best describes the person in their church (`role`); blank for anyone not asked."""
+    also asks what best describes the person in their church (`role`); blank for anyone not asked. Since ticket 129 it
+    also offers, and never requires, the church's website and its size by Sunday attendance; blank where not given."""
 
     class Role(models.TextChoices):
         # ✨ In the form's order and words, which the admin and its export use too.
@@ -927,7 +931,18 @@ class SignUp(models.Model):
     email = models.EmailField(max_length=EMAIL_MAX_LENGTH)
     signed_up_at = models.DateTimeField(default=timezone.now)
     wording_version = models.PositiveSmallIntegerField()
+    class Size(models.TextChoices):
+        # ✨ Bands of Sunday attendance (the developer, 18 Dec), in the form's order and words.
+        UNDER_50 = "under50", "Fewer than 50"
+        FROM_50 = "50to99", "50 to 99"
+        FROM_100 = "100to249", "100 to 249"
+        FROM_250 = "250to499", "250 to 499"
+        FROM_500 = "500plus", "500 or more"
+
     role = models.CharField(max_length=6, choices=Role.choices, blank=True, default="")
+    # ✨ As typed, trimmed: it is for a person to read and follow, so nothing checks that it is an address.
+    church_website = models.CharField(max_length=CHURCH_WEBSITE_MAX_LENGTH, blank=True, default="")
+    church_size = models.CharField(max_length=8, choices=Size.choices, blank=True, default="")
 
     class Meta:
         ordering = ["-signed_up_at"]

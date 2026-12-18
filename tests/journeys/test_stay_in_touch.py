@@ -173,6 +173,59 @@ def test_a_repeat_address_gives_a_role_where_none_was_kept_and_never_replaces_on
     assert SignUpChoice.objects.get().wording_version == 2
 
 
+def church():
+    """✨ What each sign-up keeps of its church, as {address: (website, size)}."""
+    kept = SignUp.objects.values_list("email", "church_website", "church_size")
+    return {email: (website, size) for email, website, size in kept}
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "posted, kept",
+    [
+        (
+            {"church_website": " https://stmarks.example.org ", "church_size": "100to249"},
+            ("https://stmarks.example.org", "100to249"),
+        ),
+        ({}, ("", "")),
+        ({"church_website": "", "church_size": "enormous"}, ("", "")),
+    ],
+    ids=["both given", "neither given", "a size not offered"],
+)
+def test_the_waitlist_keeps_the_churchs_website_and_size_and_needs_neither(client, posted, kept):
+    """✨ Ticket 129: both are optional (the content owner, 18 Dec), so joining without them is not refused."""
+    sent = {"email": "sam@example.com", "choice": ["waitlist"], "role": "leader", **posted}
+
+    response = client.post("/", sent, **HTMX)
+
+    assert 'class="stay-thanks"' in stay_in_touch(response.content.decode())
+    assert church() == {"sam@example.com": kept}
+
+
+@pytest.mark.django_db
+def test_without_the_waitlist_nothing_of_the_church_is_kept(client):
+    """✨ As ticket 124's answer: what is left filled in under an unticked box is dropped."""
+    church_left_filled_in = {"church_website": "stmarks.example.org", "church_size": "500plus"}
+
+    client.post("/", {"email": "ada@example.com", "choice": ["news"], **church_left_filled_in})
+
+    assert church() == {"ada@example.com": ("", "")}
+
+
+@pytest.mark.django_db
+def test_a_repeat_address_gives_the_churchs_website_and_size_where_none_was_kept_and_never_replaces_either(client):
+    """✨ As ADR 0027 has it for the choices and the role: anyone can type anyone's address."""
+    joining = {"choice": ["waitlist"], "role": "leader"}
+    client.post("/", {"email": "sam@example.com", **joining, "church_size": "under50"})
+
+    client.post(
+        "/", {"email": "Sam@example.com", **joining, "church_website": "stmarks.example.org", "church_size": "500plus"}
+    )
+    client.post("/", {"email": "sam@example.com", **joining, "church_website": "other.example.org"})
+
+    assert church() == {"sam@example.com": ("stmarks.example.org", "under50")}
+
+
 @pytest.mark.django_db
 @pytest.mark.parametrize(
     "link, choice",
@@ -278,7 +331,8 @@ def test_the_admin_lists_the_sign_ups_with_their_choices_and_exports_them_with_n
     one mail can carry. A sign-up kept before there were choices (wording version 1, on staging) has none, and still
     lists and exports."""
     before = SignUp.objects.create(email="early@example.com", wording_version=1)
-    client.post("/", {"email": "sam@example.com", "choice": ["waitlist", "contact"], "role": "leader"})
+    church = {"church_website": "=stmarks.example.org", "church_size": "100to249"}
+    client.post("/", {"email": "sam@example.com", "choice": ["waitlist", "contact"], "role": "leader", **church})
     client.post("/", {"email": "=1+1@example.com", "choice": ["news"]})
     client.force_login(admin_user)
 
@@ -293,14 +347,16 @@ def test_the_admin_lists_the_sign_ups_with_their_choices_and_exports_them_with_n
     assert exported["Content-Type"].startswith("text/csv")
     header, *rows = list(csv.reader(io.StringIO(exported.content.decode())))
     assert header[:3] == ["Email address", "Signed up at", "Wording version"]
-    assert len(header) == 3 + len(CHOICES) + 1, "a column for each choice, then the role"
+    assert len(header) == 3 + len(CHOICES) + 3, "a column for each choice, then the role and the church's two"
     by_address = {row[0]: row for row in rows}
     assert set(by_address) == {"early@example.com", "sam@example.com", "'=1+1@example.com"}
-    assert by_address["early@example.com"][1:] == [before.signed_up_at.isoformat(), "1", "", "", "", ""]
+    assert by_address["early@example.com"][1:] == [before.signed_up_at.isoformat(), "1", "", "", "", "", "", ""]
     for address, choices in (("sam@example.com", {"waitlist", "contact"}), ("=1+1@example.com", {"news"})):
         row = by_address[address if address[0] != "=" else "'" + address]
         assert row[2] == str(WORDING_VERSION)
         made = {made.choice: made for made in SignUpChoice.objects.filter(sign_up__email=address)}
         assert set(made) == choices
-        assert row[3:-1] == [made[choice].chosen_at.isoformat() if choice in made else "" for choice in CHOICES]
-        assert row[-1] == (SignUp.Role.LEADER.label if "waitlist" in choices else "")
+        assert row[3:-3] == [made[choice].chosen_at.isoformat() if choice in made else "" for choice in CHOICES]
+        assert row[-3] == (SignUp.Role.LEADER.label if "waitlist" in choices else "")
+        church_kept = ["'=stmarks.example.org", SignUp.Size.FROM_100.label]
+        assert row[-2:] == (church_kept if "waitlist" in choices else ["", ""])

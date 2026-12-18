@@ -16,6 +16,10 @@
 - [ ] Each "Decision Required" of tickets 129 to 137 and 139 to 141 is put to whoever it names, the reply written into that ticket, and its status moved on from `needs-info`
 - [ ] The content owner has seen the 1 December wording changes, and the checklist's "24-26 Nov feedback" section is ticked to match
 
+**Carried from 130**
+
+- [ ] The content owner has confirmed with the spiritual director that enquiries may go to their own email address, before the homepage's "Go further" is published; the more formal address replaces it when there is one
+
 **Carried from 127**
 
 - [ ] Onboarding's four pages are checked on a real iPad, upright and on its side, with Safari's toolbars showing and hidden: none slides under the demo strip, and "Where are you coming from?" shows all five statements without scrolling

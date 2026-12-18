@@ -10,6 +10,7 @@ from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
+from engine import enquiry
 from engine.document.blocks import SORT_WORDING
 from engine.views import SITE_PHOTO_CREDITS
 from tests.journeys.test_coach_checklist import text
@@ -331,18 +332,35 @@ def test_for_churches_has_the_new_copy_and_a_waitlist_button_and_the_articles_ar
 
 
 @pytest.mark.django_db
-def test_go_further_follows_stay_in_touch_and_its_enquiry_opens_an_email_with_its_subject(client):
-    """✨ The content owner, 1 Dec."""
+def test_go_further_follows_stay_in_touch_and_its_enquiry_opens_an_email_with_its_subject_and_opening_words(client):
+    """✨ The content owner, 1 Dec; since ticket 130 the email opens with words for the visitor to complete, saying
+    they come from Whatever You Do, and the link leads to it through an address of ours."""
     page = client.get("/").content.decode()
     further = section(page, r'<section class="panel further"')
 
     assert page.index('id="stay-in-touch"') < page.index('class="panel further"') < page.index('class="panel meet"')
     enquire = re.search(r'<a\s[^>]*href="([^"]*)"[^>]*>\s*Enquire about spiritual direction', further)
     assert enquire, "no enquiry link"
-    mailto = urlsplit(enquire.group(1))
-    assert (mailto.scheme, mailto.path) == ("mailto", "Mikegarf@hotmail.com")
+    sent_on = client.get(enquire.group(1))
+    assert sent_on.status_code == 302
+    mailto = urlsplit(sent_on["Location"])
+    assert (mailto.scheme, mailto.path) == ("mailto", enquiry.ADDRESS)
     assert "+" not in mailto.query, "an email program would show it as a plus"
-    assert parse_qs(mailto.query) == {"subject": ["Referral from Whatever you Do"]}
+    opened = parse_qs(mailto.query)
+    assert opened["subject"] == ["Referral from Whatever you Do"]
+    assert "I found you through Whatever You Do. My name is" in opened["body"][0]
+    assert "spiritual direction because" in opened["body"][0]
+
+
+@pytest.mark.django_db
+def test_no_page_holds_the_spiritual_directors_address_for_a_program_to_harvest(client):
+    """✨ Ticket 130 (the developer, 18 Dec): the address is a person's own, so the homepage neither shows it nor
+    links to it by `mailto:`; it is given only to a browser that follows the enquiry's link."""
+    page = client.get("/").content.decode()
+
+    assert enquiry.ADDRESS.lower() not in page.lower()
+    assert enquiry.ADDRESS.partition("@")[0].lower() not in page.lower()
+    assert "mailto:" not in page
 
 
 @pytest.mark.django_db
