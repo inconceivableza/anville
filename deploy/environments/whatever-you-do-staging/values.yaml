@@ -27,3 +27,8 @@ postgres:
 backup:
   enabled: true
   schedule: "15 2 * * *"
+
+# Letter emails on (the developer, 18 Dec): a participant whose sealed letter reaches its date is emailed that it is
+# ready. Fake data only here, and addresses at example domains are skipped. Needs EMAIL_URL; observer reminders stay off.
+letters:
+  enabled: true
