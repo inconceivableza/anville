@@ -338,6 +338,19 @@
             "sentence": { "description": "A sentence beneath the heading.", "$ref": "#/$defs/text" },
             "letter": { "description": "Shown only while a letter is sealed and not yet open. {date} is the day it opens.", "$ref": "#/$defs/text" },
             "after": { "description": "What the authors hope comes next. A blank line starts a new paragraph.", "$ref": "#/$defs/text" },
+            "ratings": {
+              "description": "A link from the finished hub to a page showing each rating asked in the first section beside the same question asked again later (ticket 56). Shown only once everything is finished, so the first never anchors the second.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["link", "heading", "start", "end"],
+              "properties": {
+                "link": { "description": "The words of the link on the finished hub.", "$ref": "#/$defs/text" },
+                "heading": { "description": "The page's heading.", "$ref": "#/$defs/text" },
+                "intro": { "description": "A sentence under the heading.", "$ref": "#/$defs/text" },
+                "start": { "description": "The column of ratings given at the start.", "$ref": "#/$defs/text" },
+                "end": { "description": "The column of ratings given at the end.", "$ref": "#/$defs/text" }
+              }
+            },
             "feedback": { "description": "The words of the link that opens an email for feedback, to the deployment's feedback address. Shown only where there is an address.", "$ref": "#/$defs/text" },
             "share": {
               "description": "A way to share the course: by an email the participant sends themselves, by copying the homepage's link, or by copying an invitation. Nothing is sent by the site.",

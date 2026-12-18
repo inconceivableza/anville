@@ -476,6 +476,8 @@ def _finished(state, hub):
     if letter is not None:
         opens_on = date_format(letter.opens_on, "j F Y")
         said["letter"] = text_for(wording["letter"], "participant").replace("{date}", opens_on)
+    if "ratings" in wording and _rating_pairs(state):
+        said["ratings"] = text_for(wording["ratings"]["link"], "participant")
     address = settings.ANVILLE_FEEDBACK_EMAIL or parseaddr(settings.DEFAULT_FROM_EMAIL)[1]
     if "feedback" in wording and address:
         subject = quote(f"Feedback on {text_for(state.version.document['title'], 'participant')}", safe="")
@@ -493,6 +495,45 @@ def _finished(state, hub):
             "email": f"mailto:?subject={quote(subject, safe='')}&body={quote(invitation, safe='')}",
         }
     return said
+
+
+def _rating_pairs(state):
+    """✨ Each agreement scale of the track's first section whose question is asked again, word for word, in a later
+    one, beside that later one, with what the participant answered to each (ticket 56): [{"prompt", "start", "end"}].
+    Paired by the question itself, so a pathway's five are five and the prototype's four are four, and one asked
+    only once has no pair. A pair missing either answer is left out."""
+    def scales(sections):
+        return [block for section in sections for block in section["blocks"] if block["type"] == "agreement_scale"]
+
+    first, later = state.sections[:1], state.sections[1:]
+    asked_again = {text_for(block["prompt"], "participant"): block for block in scales(later)}
+    pairs = []
+    for block in scales(first):
+        prompt = text_for(block["prompt"], "participant")
+        again = asked_again.get(prompt)
+        start, end = state.answers.get(block["id"]), state.answers.get(again["id"]) if again else None
+        if start is not None and end is not None:
+            pairs.append({"prompt": prompt, "start": start, "end": end})
+    return pairs
+
+
+@login_required
+@consent_required
+def ratings(request):
+    """✨ The participant's starting ratings beside the same questions answered at the end (ticket 56; the content
+    owner, 18 Dec), from the finished hub's link. Only once every section is complete, when both sets are fixed:
+    before then it leads back to the hub, so the first set can never anchor the second. A pathway that words no such
+    page has none."""
+    state = _participant(request.user)
+    if state.version is None:
+        return redirect("hub")
+    hub = _hub_of(state)
+    wording = state.version.document.get("presentation", {}).get("finished", {}).get("ratings")
+    pairs = _rating_pairs(state) if wording else []
+    if not pairs or hub.total == 0 or hub.complete < hub.total:
+        return redirect("hub")
+    said = {part: text_for(text, "participant") for part, text in wording.items()}
+    return render(request, "engine/ratings.html", {"said": said, "pairs": pairs})
 
 
 def _comparison_next(hub, comparison):

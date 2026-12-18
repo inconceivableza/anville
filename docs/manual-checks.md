@@ -488,6 +488,12 @@ This replaces every earlier check of the hub's "Strengths evaluation" and "How o
 - Without a photo of its own from the pathway, a step is drawn over the stylesheet's photo for it (sprint-3c-r3-fix-8).
 - Phone width: the photo fills the panel without stretching, and the words stay readable.
 
+### 18 Dec: the starting and closing ratings side by side (ticket 56; load the pathway again and rebuild the frontend first; a participant with all six sections complete)
+
+- The finished hub has a link above "Email us your feedback": "If you're interested, have a look at how you answered the questions about calling at the beginning and end of this process". It opens "Where you were, and where you are now": a table of the five questions, each with its number "At the start" and "At the end", and "← Back to the hub".
+- Before everything is finished, the hub has no such link, and `/ratings/` leads back to the hub.
+- The faithful port has neither the link nor the page.
+
 ### 18 Dec: the demo notice says how to find the demo shortcuts (ticket 142; rebuild the frontend first; `ANVILLE_DEMO_NOTICE` set)
 
 - The hub: the notice ends "Hold Alt (Option), or press here, for demo shortcuts.", "press here" underlined. Pressing it shows "Open a section (demo only)" under "Welcome", with the focus in its list. Tab reaches "press here" and Enter presses it. On a phone or tablet it is the way in.

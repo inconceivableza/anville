@@ -699,3 +699,10 @@ From your reply of 18 December. Demo site only.
 
 - On the hub, and on the strengths evaluation for a participant or someone rating them, the "Demo" notice now ends **"Hold Alt (Option), or press here, for demo shortcuts."** "press here" is a link: it shows the hidden "Open a section (demo only)", or on the evaluation "Load a demo profile (demo only)", as holding the key does. On a phone or tablet it is the way to them.
 - Pages with no demo shortcut keep the notice as it was.
+
+### The starting and closing ratings, side by side (18 December)
+
+From your reply of 18 December. Shown only once all six sections are complete, so the first answers can never influence the second.
+
+- **On the finished hub**, a new link in your words: **"If you're interested, have a look at how you answered the questions about calling at the beginning and end of this process"**.
+- **The page it opens** (ours): heading **"Where you were, and where you are now"**; under it **"The five questions you answered before you began, beside your answers at the end. 1 is "Strongly disagree" and 10 is "Strongly agree"."**; then a table of the five questions with two columns, **"At the start"** and **"At the end"**, each a number.

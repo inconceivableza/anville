@@ -110,6 +110,9 @@
               {% if finished.sentence %}<p>{{ finished.sentence }}</p>{% endif %}
               {% if finished.letter %}<p>{{ finished.letter }}</p>{% endif %}
               {% if finished.after %}{{ finished.after|linebreaks }}{% endif %}
+              {% if finished.ratings %}
+                <p><a class="finished-feedback" href="{% url 'ratings' %}">{{ finished.ratings }}</a></p>
+              {% endif %}
               {% if finished.feedback %}
                 <p><a class="finished-feedback" href="{{ finished.feedback.href }}">{{ finished.feedback.label }}</a></p>
               {% endif %}

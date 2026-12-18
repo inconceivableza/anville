@@ -13,7 +13,7 @@ import pytest
 from django.contrib.auth import get_user_model
 from django.utils import dateformat, timezone
 
-from engine.models import Response, SealedLetter
+from engine.models import Publication, Response, SealedLetter
 from tests.documents import pathway_document
 from tests.journeys.test_hub import signed_in_client  # noqa: F401  (a fixture, used by name)
 
@@ -110,3 +110,58 @@ def test_with_no_feedback_address_set_feedback_goes_to_the_address_the_sites_ema
     finish(participant, "onboarding", "calling")
 
     assert "mailto:hello@example.org" in next_panel(participant)
+
+
+# The starting and closing ratings side by side (ticket 56)
+
+RATINGS = "/ratings/"
+STARTED = {"id": "start-bible", "type": "agreement_scale", "prompt": "I understand what the Bible teaches about work.",
+           "min_label": "Strongly disagree", "max_label": "Strongly agree"}
+ONLY_AT_THE_START = {**STARTED, "id": "start-other", "prompt": "Asked only at the start."}
+
+
+def with_both_sets_of_ratings():
+    """✨ The pathway with an ending, the same question asked in its first section and its last, and one asked once."""
+    document = with_an_ending()
+    first, last = document["content"]["sections"][0], document["content"]["sections"][-1]
+    first["blocks"] += [STARTED, ONLY_AT_THE_START]
+    last["blocks"].append({**STARTED, "id": "end-bible"})
+    document["presentation"]["finished"]["ratings"] = {
+        "link": "See how your answers changed", "heading": "Then and now", "start": "At the start", "end": "At the end",
+    }
+    return document
+
+
+@pytest.fixture
+def rated(signed_in_client, load_pathway):  # noqa: F811
+    load_pathway(with_both_sets_of_ratings())
+    version = Publication.current_version()
+    for block, value in (("start-bible", 3), ("start-other", 5)):
+        assert signed_in_client.post(f"/answers/{block}/", {"value": value, "version": version.pk}).status_code in (200, 303)
+    finish(signed_in_client, "onboarding")
+    assert signed_in_client.post("/answers/end-bible/", {"value": 8, "version": version.pk}).status_code in (200, 303)
+    return signed_in_client
+
+
+@pytest.mark.django_db
+def test_once_finished_the_hub_links_to_each_starting_rating_beside_its_closing_one(rated):
+    """✨ Paired by the question itself, so a pathway's five are five and the prototype's four are four; a question
+    asked only once has no pair and is left out."""
+    finish(rated, "calling")
+
+    assert f'href="{RATINGS}"' in next_panel(rated)
+    page = rated.get(RATINGS).content.decode()
+    row = re.search(r"<tr>(?:(?!</tr>).)*I understand what the Bible teaches about work\.(?:(?!</tr>).)*</tr>", page, re.S)
+    assert row and re.findall(r"<td[^>]*>\s*(\d+)\s*</td>", row.group(0)) == ["3", "8"]
+    assert "Asked only at the start." not in page
+
+
+@pytest.mark.django_db
+def test_the_ratings_are_not_shown_side_by_side_until_everything_is_finished(rated):
+    """✨ So the first set can never anchor the second (the content owner, 24–26 Nov): before then the page leads
+    back to the hub, and nothing links to it."""
+    assert f'href="{RATINGS}"' not in rated.get("/hub/", follow=True).content.decode()
+
+    early = rated.get(RATINGS)
+
+    assert early.status_code == 302 and early.url == "/hub/"

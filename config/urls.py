@@ -48,6 +48,7 @@ from engine.views import (
     observer,
     photo,
     privacy,
+    ratings,
     spiritual_direction_enquiry,
     reopen_section,
     results,
@@ -122,6 +123,7 @@ urlpatterns = [
     path("sections/<slug:section_id>/reopen/", reopen_section, name="reopen_section"),
     path("sections/<slug:section_id>/welcome/", wizard_welcome, name="wizard_welcome"),
     path("hub/", hub, name="hub"),
+    path("ratings/", ratings, name="ratings"),
     path("hub/demo-shortcut/", demo_shortcut, name="demo_shortcut"),  # ✨ demo only (ticket 113)
     path("go-further/enquire/", spiritual_direction_enquiry, name="spiritual_direction_enquiry"),
     path("credits/", credits_page, name="credits"),

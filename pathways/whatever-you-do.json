@@ -761,6 +761,13 @@
       "sentence": "Well done for putting in the effort, we hope this was helpful to you!",
       "letter": "Your letter to your future self opens on {date}. We’ll email you that day to say it’s ready.",
       "after": "We hope that this process and the conversations with your coach and other people in your community were rewarding and will continue in the future.\n\nLet us know if you have any feedback or suggestions on how Whatever You Do could improve!",
+      "ratings": {
+        "link": "If you're interested, have a look at how you answered the questions about calling at the beginning and end of this process",
+        "heading": "Where you were, and where you are now",
+        "intro": "The five questions you answered before you began, beside your answers at the end. 1 is “Strongly disagree” and 10 is “Strongly agree”.",
+        "start": "At the start",
+        "end": "At the end"
+      },
       "feedback": "Email us your feedback",
       "share": {
         "heading": "Share Whatever You Do",

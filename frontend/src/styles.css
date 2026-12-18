@@ -4075,6 +4075,42 @@ body:not(.framed) .question-card > p + form {
   gap: var(--space-sm);
 }
 
+/* ✨ The starting ratings beside the closing ones (ticket 56): the question, then a number under each heading. */
+.ratings-pairs {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ratings-pairs th,
+.ratings-pairs td {
+  padding: var(--space-sm) var(--space-sm);
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.ratings-pairs thead th {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ratings-pairs tbody th {
+  font-weight: 400;
+}
+
+.ratings-pairs td {
+  width: 7em;
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+}
+
+.ratings-pairs tbody tr:last-child th,
+.ratings-pairs tbody tr:last-child td {
+  border-bottom: 0;
+}
+
 /* ✨ The demo notice's way to the demo shortcuts (ticket 142): in the notice's own text, its press a link in the sentence. */
 .demo-reveal-hint .link-button {
   color: inherit;
