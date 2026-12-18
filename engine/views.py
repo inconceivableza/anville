@@ -64,6 +64,7 @@ from engine.document.coach import (
     candidate_name_from_form,
     checklist_answers,
     checklist_answers_from_form,
+    MOST_DOUBTS,
     checklist_outcome,
     coach_answer_from_form,
     coach_confirmed,
@@ -1244,7 +1245,7 @@ def _checklist_step(block, to, posted, coach_kept=None):
         given = checklist_answers_from_form(questions, posted)
     except AnswerRefused as refused:
         return {"screen": "questions", "name": name, "answers": given, "refusal": str(refused)}
-    outcome = checklist_outcome(questions, given)
+    outcome = checklist_outcome(questions, given, block.get("most_doubts", MOST_DOUBTS))
     if outcome.verdict == "stop" or (outcome.verdict == "confirm" and to == "outcome"):
         return {"screen": outcome.verdict, "name": name, "answers": given, "outcome": outcome}
     # ✨ Going ahead: all Yes, or "I'm still confident" past a second thought.
@@ -1295,6 +1296,11 @@ def _checklist_screen(
         "count": apnumber(len(questions)),
         "flags": [question for question in questions if question["id"] in flagged],
         "critical_no": bool(outcome and outcome.critical_no),
+        # ✨ The second thought's own wording, where the checklist gives any (ticket 132), naming the candidate.
+        "second_thought": {
+            part: text.get(f"second_thought_{part}", "").replace("{name}", name or "")
+            for part in ("heading", "body", "go", "back")
+        },
         "confident": confident,
         "refusal": refusal,
         "coach": coach,

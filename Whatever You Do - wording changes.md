@@ -620,3 +620,12 @@ From legal advice: consent is the only reason we may hold what people have writt
   - A new point after it: **"If you would rather pause: "Your consent" also lets you pause your journey. Pausing closes it until you resume, and your coach and the people you asked to rate you can't use their links meanwhile. Everything you have written is kept, and a pause lasts until you end it."**
 - **For the people a participant asked:** nothing they read changes. Once a participant has withdrawn, their coach's link and the links of the people they asked say what a link that doesn't work says, naming nobody.
 - **For you to decide, with the adviser:** the words above; whether "pathway" or "journey" is the word on these pages (the consent page has said "pathway" since before the privacy page said "journey"); and whether we should keep any record that someone withdrew. Today nothing is kept.
+
+### Choosing a coach: "not sure" is gentler (18 December)
+
+From your feedback of 24–26 November and your answers of 18 December. Only Whatever You Do changes.
+
+- **What now gives "Try someone else"**, with no way to choose the person: a No to any of the three questions that matter most (their faith, holding their own hopes loosely, asking questions rather than handing out answers); **"Not sure" to the faith question**; two or more Nos; or four or more answers that aren't Yes.
+- **Everything else short of six Yeses** gives the amber card, which lets the participant go ahead: one No to one of the other three questions, or up to three "Not sure" answers (three used to give "Try someone else").
+- **The amber card's words.** The heading "Worth a second thought" becomes **"This may be worth a second thought"**. The answers that gave pause are listed first, each with why it matters, as before. Under them, in place of "Most of this looks right, but … gave you pause. That hesitation is usually worth listening to." and "None of this rules [name] out. …": **"The answers above indicate it's worth thinking about whether this person is a suitable potential coach for you."** The button "I'm still confident — ask [name]" becomes **"Choose [name] anyway"**; "Think about someone else" is unchanged.
+- "Try someone else" and its words are unchanged.

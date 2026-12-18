@@ -445,6 +445,10 @@ BLOCK_TYPES = {
                 "coach_invitation",
                 "coach_accepted",
                 "coach_declined",
+                "second_thought_heading",
+                "second_thought_body",
+                "second_thought_go",
+                "second_thought_back",
             ),
             text_lists=(("questions", ("question", "note", "why", "coach_note", "coach_why", "commitment")),),
             # ✨ An anchor on the checklist that opens its page would scroll past the page's title (ticket 82).

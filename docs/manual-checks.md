@@ -557,6 +557,13 @@ This replaces every earlier check of the hub's "Strengths evaluation" and "How o
 - Without JavaScript: saving from the verdict card comes back to the coach page showing "You've chosen Sam" and the link, and the page's top button leads to the hub.
 - Phone width: the verdict card's tick and its two buttons fit the card, and "You've chosen Sam"'s three buttons wrap within it.
 
+### 18 Dec: a few "not sure" answers are a second thought (ticket 132; load the pathway again first; Whatever You Do, on Walk with a coach)
+
+- Answer "Not sure" to three questions other than the first, and Yes to the rest: the amber card, headed "This may be worth a second thought", lists the three with why each matters, then "The answers above indicate it's worth thinking about whether this person is a suitable potential coach for you.", then "Choose [name] anyway" and "Think about someone else". "Choose [name] anyway" leads to "[name] sounds like the right person" without "You've said yes to all six".
+- One No to a question that isn't critical (knows you, wisdom, time), with up to two "Not sure": the same amber card.
+- "Not sure" to the first question, on their faith, with Yes to the rest: the red "Try someone else", with no way to choose them. The same for four "Not sure" answers, for two Nos, and for a No to the faith, hopes or asking-questions question.
+- The faithful port is as it was: three answers that aren't Yes give "Try someone else", and its amber card reads "Worth a second thought" with "I'm still confident — ask [name]".
+
 ## The coach's link (ticket 13c)
 
 - Saving Sam (ticket 51b) leads straight to "You've chosen Sam", saying the next step is to ask them properly, with the link shown once beneath, "Copy", "Waiting for Sam to answer. The link works until …", then the row "Make a new link", "Choose someone else", "Remove" and, beneath it, "Lost the link? Make a new one; the old one stops working." (no "Revoke link"), without reloading the page; the link box has focus. "Copy" says "Copied". A reload shows no link, only the status. After "Choose someone else" and saving, the button reads "Get a link for Sam", which shows a new link the same way.

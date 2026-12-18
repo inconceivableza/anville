@@ -19,6 +19,7 @@ from pathlib import Path
 
 import pytest
 
+from engine.document.coach import checklist_outcome
 from engine.models import Contact, Response
 from tests.documents import pathway_document
 from tests.journeys.test_answers import answer, shown
@@ -220,16 +221,14 @@ def test_one_soft_no_asks_for_a_second_thought_naming_the_answer_and_why_it_matt
     page = step(participant, "outcome", answers=answered(time="no")).content.decode()
 
     assert screen(page) == "confirm"
-    assert "Worth a second thought" in text(page)
-    assert "Most of this looks right, but one thing gave you pause." in text(page)
+    # ✨ Whatever You Do words its own second thought since ticket 132; the prototype's wording is the engine's, for a
+    # checklist that words none.
+    assert "This may be worth a second thought" in text(page)
     assert (
         "Would give you a few unhurried conversations over the next few months — you said no "
         "Good intentions and a full diary produce a coach who cancels twice and then apologises."
     ) in text(page)
-    assert (
-        "None of this rules Sam out. When Sam opens their link, they'll be asked to agree to the same six things"
-    ) in text(page)
-    assert re.search(r'<button type="submit" name="step" value="confident"[^>]*>I’m still confident — ask Sam</button>', page)
+    assert re.search(r'<button type="submit" name="step" value="confident"[^>]*>Choose Sam anyway</button>', page)
     assert re.search(r'<button type="submit" name="step" value="restart"[^>]*>Think about someone else</button>', page)
 
 
@@ -237,7 +236,6 @@ def test_one_soft_no_asks_for_a_second_thought_naming_the_answer_and_why_it_matt
 def test_two_not_sures_are_a_couple_of_things_each_named(participant):
     page = text(step(participant, "outcome", answers=answered(wisdom="maybe", coaching="maybe")))
 
-    assert "Most of this looks right, but a couple of things gave you pause." in page
     assert "Has wisdom you respect — ideally further down the road than you — you weren't sure" in page
     assert "Can ask questions rather than hand out answers — you weren't sure" in page
     assert page.index("Has wisdom you respect") < page.index("Can ask questions rather than hand out answers")
@@ -267,6 +265,58 @@ def test_too_many_doubts_say_try_someone_else_because_the_fit_is_not_right(parti
 
     assert "There’s enough here to suggest Sam may not be the right fit for this particular job." in page
     assert "isn’t really negotiable" not in page
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    "doubts, verdict",
+    [
+        ({"wisdom": "maybe", "time": "maybe", "knowsYou": "maybe"}, "confirm"),
+        ({"objectivity": "maybe", "coaching": "maybe"}, "confirm"),
+        ({"time": "no", "wisdom": "maybe", "knowsYou": "maybe"}, "confirm"),
+        ({"faith": "maybe"}, "stop"),
+        ({"wisdom": "maybe", "time": "maybe", "knowsYou": "maybe", "coaching": "maybe"}, "stop"),
+        ({"time": "no", "wisdom": "no"}, "stop"),
+        ({"objectivity": "no"}, "stop"),
+    ],
+    ids=[
+        "three not sure",
+        "not sure on a critical question other than faith",
+        "one soft no among three doubts",
+        "not sure on faith",
+        "four not sure",
+        "two nos",
+        "a critical no",
+    ],
+)
+def test_whatever_you_dos_rule_stops_only_on_a_critical_no_doubt_of_faith_two_nos_or_four_doubts(
+    participant, doubts, verdict
+):
+    """✨ Ticket 132 (the content owner, 24–26 Nov and 18 Dec): a few "not sure" answers are a second thought, which
+    can be overridden, not "Try someone else"; only on the faith question does "not sure" stop."""
+    assert screen(step(participant, "outcome", answers=answered(**doubts)).content.decode()) == verdict
+
+
+@pytest.mark.django_db
+def test_a_second_thought_lets_the_participant_choose_the_person_anyway_and_a_stop_does_not(participant):
+    doubts = answered(wisdom="maybe", time="maybe", knowsYou="maybe")
+    second_thought = step(participant, "outcome", answers=doubts).content.decode()
+
+    assert 'name="step" value="confident"' in second_thought
+    assert screen(step(participant, "confident", answers=doubts).content.decode()) == "proceed"
+    stopped = answered(faith="maybe")
+    assert 'value="confident"' not in step(participant, "outcome", answers=stopped).content.decode()
+    assert screen(step(participant, "confident", answers=stopped).content.decode()) == "stop"
+
+
+def test_a_checklist_that_sets_no_rule_of_its_own_keeps_the_prototypes():
+    """✨ As the faithful port's: three answers that are not Yes stop, and "not sure" on no question stops alone."""
+    questions = [{"id": "faith", "critical": True}, {"id": "a"}, {"id": "b"}, {"id": "c"}]
+    yes = dict.fromkeys(("faith", "a", "b", "c"), "yes")
+
+    assert checklist_outcome(questions, {**yes, "faith": "maybe"}).verdict == "confirm"
+    assert checklist_outcome(questions, {**yes, "a": "maybe", "b": "maybe"}).verdict == "confirm"
+    assert checklist_outcome(questions, {**yes, "a": "maybe", "b": "maybe", "c": "maybe"}).verdict == "stop"
 
 
 @pytest.mark.django_db

@@ -966,6 +966,15 @@
         },
         "coach_accepted": { "description": "What the coach reads once they accept. {name} is the participant's name.", "$ref": "#/$defs/text" },
         "coach_declined": { "description": "What the coach reads once they decline, said as a good outcome. {name} is the participant's name.", "$ref": "#/$defs/text" },
+        "most_doubts": {
+          "description": "The most answers other than Yes that still give a second thought, which the participant may go past; one more means trying someone else. Without it, the prototype's 2 (ticket 132).",
+          "type": "integer",
+          "minimum": 1
+        },
+        "second_thought_heading": { "description": "The heading of the second thought, in place of the engine's 'Worth a second thought' (ticket 132).", "$ref": "#/$defs/text" },
+        "second_thought_body": { "description": "What the second thought says above the answers that gave pause, in place of the engine's sentences. {name} is the candidate's name.", "$ref": "#/$defs/text" },
+        "second_thought_go": { "description": "The button that chooses the candidate anyway. {name} is the candidate's name.", "$ref": "#/$defs/text" },
+        "second_thought_back": { "description": "The button that starts again with someone else.", "$ref": "#/$defs/text" },
         "questions": {
           "description": "Asked in order as 'Do you think <name>…', then the question.",
           "type": "array",
@@ -981,6 +990,11 @@
               },
               "critical": {
                 "description": "A No to a critical question means trying someone else, whatever the other answers.",
+                "type": "boolean",
+                "default": false
+              },
+              "stops_if_unsure": {
+                "description": "A Not sure to this question means trying someone else too, as its No does (ticket 132). Elsewhere a Not sure only counts toward `most_doubts`.",
                 "type": "boolean",
                 "default": false
               },

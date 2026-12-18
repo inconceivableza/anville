@@ -367,7 +367,12 @@ def test_the_coach_step_asks_the_mock_ups_six_questions_word_for_word():
     questions = the_coach_step(the_pathway())["questions"]
 
     assert len(questions) == 6
-    assert questions == the_mock_ups_questions()
+    # ✨ But for which "Not sure" stops, which is Whatever You Do's own rule (ticket 132), on the faith question alone.
+    assert [question["id"] for question in questions if question.get("stops_if_unsure")] == ["faith"]
+    as_the_mock_up_has_them = [
+        {field: value for field, value in question.items() if field != "stops_if_unsure"} for question in questions
+    ]
+    assert as_the_mock_up_has_them == the_mock_ups_questions()
     assert [question["id"] for question in questions if question["critical"]] == ["faith", "objectivity", "coaching"]
 
 
