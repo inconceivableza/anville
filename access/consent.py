@@ -3,6 +3,7 @@
 
 from functools import wraps
 
+from django.contrib.sessions.models import Session
 from django.db import transaction
 from django.http import HttpResponse
 from django.shortcuts import redirect
@@ -15,8 +16,9 @@ from access.models import Account, Consent
 # and the privacy notice, which says the same and which the entry page's tick agrees to (ADR 0021's note of 1 Dec).
 # Raise it whenever a change to either alters what is agreed to (not for a typo), change the other to match, and
 # everyone is asked again before they continue. Version 3 leaves out group admins while no organisation is set up
-# (ADR 0021).
-CONSENT_TEXT_VERSION = 3
+# (ADR 0021). Version 4 says that withdrawing deletes everything, the account included, and that pausing is a separate
+# choice which keeps it (ticket 140, ADR 0028).
+CONSENT_TEXT_VERSION = 4
 
 
 def current_text_version():
@@ -25,8 +27,8 @@ def current_text_version():
 
 
 def current_consents():
-    """✨ Every consent to the current text that has not been withdrawn, whoever gave it."""
-    return Consent.objects.filter(text_version=current_text_version(), withdrawn_at__isnull=True)
+    """✨ Every consent to the current text whose pathway is not paused, whoever gave it."""
+    return Consent.objects.filter(text_version=current_text_version(), paused_at__isnull=True)
 
 
 def current_consent(participant):
@@ -39,11 +41,12 @@ def latest_consent(participant):
     return Consent.objects.filter(participant=participant).order_by("-given_at").first()
 
 
-def withdrawn_participants():
-    """✨ The participants whose consent is withdrawn: they withdrew and have not agreed since, as ids to filter by. A
-    consent merely out of date, to a text that has since changed, is not withdrawn (ticket 45)."""
-    standing = Consent.objects.filter(withdrawn_at__isnull=True).values("participant")
-    return Consent.objects.filter(withdrawn_at__isnull=False).exclude(participant__in=standing).values("participant")
+def paused_participants():
+    """✨ The participants whose pathway is paused: they paused and have not resumed since, as ids to filter by. A
+    consent merely out of date, to a text that has since changed, is not paused (ticket 45). Until ticket 140 this was
+    what withdrawing did; withdrawing now deletes the account, so nobody withdrawn is left to list (ADR 0028)."""
+    standing = Consent.objects.filter(paused_at__isnull=True).values("participant")
+    return Consent.objects.filter(paused_at__isnull=False).exclude(participant__in=standing).values("participant")
 
 
 def text_changed(request):
@@ -63,12 +66,32 @@ def pass_entry_page(participant, display_name):
     Consent.objects.create(participant=participant, text_version=current_text_version(), given_at=now)
 
 
-def withdraw(participant):
-    """✨ Withdraw every consent still standing. The rows stay, as the record of what was consented to and when.
+def pause(participant):
+    """✨ Pause the participant's pathway (ticket 140, ADR 0028): every consent still standing is marked paused, so
+    the pathway waits, the coach's and observers' links are closed and nothing is emailed, and everything stored is
+    kept. It ends only when the participant resumes, by agreeing again on the consent page; nothing ends it for
+    them."""
+    Consent.objects.filter(participant=participant, paused_at__isnull=True).update(paused_at=timezone.now())
 
-    Stored answers are kept for now: what withdrawal does to them is open (spec, "Legalities are parked").
+
+@transaction.atomic
+def withdraw(participant):
+    """✨ Withdraw the participant's consent, which deletes their account and everything kept because of it, at once
+    (ticket 140, ADR 0028; the legal advice of 18 Dec: consent is the only basis for holding what people have written,
+    so once it is withdrawn it is not kept).
+
+    Deleting the account takes with it, by the database's own cascade, everything that hangs from it: the name and when
+    18 or over was ticked, every consent, the responses with their answers and results, the sealed letters, the people
+    asked to rate them with their addresses, links and what they sent, the coach with their link and answer, group
+    memberships and permissions, and what sign-in keeps (email addresses, a Google account). The same person on another
+    participant's list is another row, and stays. The "Stay in touch" list belongs to no account, and stays. Then
+    every session signed in as them goes, wherever it was opened, as each could hold something they typed (ADR 0020).
     """
-    Consent.objects.filter(participant=participant, withdrawn_at__isnull=True).update(withdrawn_at=timezone.now())
+    key = str(participant.pk)
+    participant.delete()
+    for session in Session.objects.iterator():
+        if session.get_decoded().get("_auth_user_id") == key:
+            session.delete()
 
 
 def has_passed_entry_page(participant):

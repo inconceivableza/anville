@@ -92,16 +92,28 @@ Needs the Google pair set; any participant will do, with no need to load the pat
 
 - After signing up, and at a first sign-in, the entry page ("About you", ticket 92) comes before the hub, and `/consent/` leads there too until it is passed.
 - Passing it as a new participant opens onboarding, with the reason first, not the hub (in Whatever You Do, as the wizard, with no way to the hub until it is done).
-- The checks below are of the consent page itself, which asks only once the entry page is passed: withdraw from "Your consent" at the foot of the hub first.
+- The checks below are of the consent page itself, which offers "I agree" and "I do not agree" only to someone asked again after a change to the text (raise `CONSENT_TEXT_VERSION` by one locally to see it). Since 18 Dec a pause is ended by "Resume my pathway" alone.
 - "I agree" and "I do not agree" are stacked with a gap between them and look like equal choices: neither is hidden, greyed out or smaller.
 - "I do not agree" says nothing will be stored, and "Read the text again" goes back to the page.
 - Without JavaScript, both buttons work: the page is a plain form.
 - Keyboard only: Tab reaches both buttons in order, and Enter presses the focused one.
 - Phone width: the text wraps and the buttons fill the width.
 - "Your consent" sits quietly at the foot of the hub, including on the empty "Nothing to begin yet" hub.
-- Once agreed, "Go to your pathway" and "Withdraw my consent" look alike in size, stacked as the first two buttons were.
-- With a section open in one tab, withdraw in another, then type in the first tab: the page goes to the consent page rather than showing "Saved" or an error.
-- With an observer's link and the coach's link open in a private window, withdraw: both now show the same refusal as a wrong link, naming nobody, also at phone width. The observer's "withdraw" page still opens. Agree again: both links work as before.
+- Once agreed, "Go to your pathway" and "Pause my pathway" look alike in size, stacked as the first two buttons were ("Withdraw my consent" until 18 Dec; withdrawing is now the link below them).
+- With a section open in one tab, pause in another, then type in the first tab: the page goes to the consent page rather than showing "Saved" or an error.
+- With an observer's link and the coach's link open in a private window, pause: both now show the same refusal as a wrong link, naming nobody, also at phone width. The observer's "withdraw" page still opens. Resume: both links work as before.
+
+### 18 Dec: pausing, and withdrawing, which deletes (ticket 140; `migrate` and rebuild the frontend first; a participant with an answer, a coach's link and an observer who has sent; wide screen and about 375px)
+
+- Everyone is asked to agree again on their next page, as the text is version 4: under "Your choice" it says you can pause or withdraw, what each does, and that copies may remain in backups.
+- "Your consent", once agreed: "Go to your pathway", "Pause my pathway", a paragraph beginning "**Pausing** closes your pathway until you resume it.", one beginning "**Withdrawing** deletes everything you have written…", and the link "Withdraw my consent and delete my account".
+- "Pause my pathway": the page says "You paused your pathway on [today].", that everything is kept and that the links don't work until you resume, with one button, "Resume my pathway", and the link to withdraw. The hub leads back here. "Resume my pathway" opens the hub again with every answer as it was.
+- The link to withdraw: "Withdraw your consent" lists five things that are deleted, then "**This can't be undone.**", the line about backups with a link to the privacy notice, and the line about "Stay in touch". While consent stands, "Not sure? You can pause instead." and a green "Pause my pathway instead", which pauses and returns to "Your consent"; while paused, that offer is not shown.
+- "Continue" without the tick: "Tick the box to say you understand.", and nothing has changed. With the tick: "Delete everything?", "Type DELETE below to withdraw your consent and delete all your data.", a box, "Withdraw my consent and delete all my data" and a green "Keep my account".
+- Type "delete" and press: "Type DELETE, in capitals, to go on. Nothing has been deleted." "Keep my account" returns to "Your consent" with everything as it was.
+- Type DELETE and press: "Your account has been deleted", with a link to the homepage and no top bar. The hub asks you to sign in, and signing in with the old address and password fails. In another browser that was signed in as the same person, the next page asks to sign in. The coach's and the observer's links show the refusal a wrong link gets. In the admin, the user and their response are gone; an address left under "Stay in touch" is still listed.
+- Signed in as an account that can open the admin: the page says it can't be deleted from here, and offers only "Back to your consent".
+- `/privacy/`, "How to withdraw": says what withdrawing deletes, that it is asked for twice before anything is deleted, that copies may remain in backups, and that pausing is the other choice.
 
 ## The header and the pathway sidebar (every participant page)
 

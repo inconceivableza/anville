@@ -16,6 +16,10 @@
 - [ ] Each "Decision Required" of tickets 129 to 137 and 139 to 141 is put to whoever it names, the reply written into that ticket, and its status moved on from `needs-info`
 - [ ] The content owner has seen the 1 December wording changes, and the checklist's "24-26 Nov feedback" section is ticked to match
 
+**Carried from 140**
+
+- [ ] The content owner and the adviser have seen the draft wording for pausing and withdrawing (the wording changes document, 18 December), and their changes are made; with the adviser: whether any record that someone withdrew should be kept (none is), and what a pause means for consent
+
 **Carried from 130**
 
 - [ ] The content owner has confirmed with the spiritual director that enquiries may go to their own email address, before the homepage's "Go further" is published; the more formal address replaces it when there is one

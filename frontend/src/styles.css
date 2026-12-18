@@ -4025,6 +4025,52 @@ body:not(.framed) .question-card > p + form {
   gap: var(--space-sm);
 }
 
+/* ✨ Withdrawing consent (ticket 140): the list of what is deleted, the tick beside its sentence, and the box DELETE
+   is typed in, drawn as the page's other fields are. */
+.withdraw-deletes {
+  margin: 0 0 var(--space-md);
+  padding-left: var(--space-lg);
+}
+
+.withdraw-pause {
+  margin: var(--space-lg) 0;
+}
+
+.withdraw-understood {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.withdraw-understood input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 4px;
+  accent-color: var(--green-deep);
+}
+
+.withdraw-typed {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  letter-spacing: 0.06em;
+}
+
+.withdraw-typed:focus {
+  outline: 2px solid var(--green-deep);
+  outline-offset: 1px;
+}
+
+.consent-choices .consent-changed {
+  margin: 0;
+}
+
 /* ✨ "The text has changed": set apart from the text above and close to the choices it bears on, flagged as the
    coach checklist's stop is, with the words in the body colour so they stay easy to read on the pale red */
 .consent-changed {

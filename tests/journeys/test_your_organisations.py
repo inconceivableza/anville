@@ -16,7 +16,7 @@ from organisations.management.commands.seed_cohort import ADMIN_EMAIL, SEEDED_TE
 from organisations.models import Group, Membership, Organisation, Permission
 from tests.documents import pathway_document
 from tests.journeys.pages import main_of, text_of
-from tests.journeys.test_consent import answer, give_consent, today, withdraw_consent
+from tests.journeys.test_consent import answer, give_consent, today, pause_consent
 from tests.journeys.test_your_groups import a_group
 
 YOUR_ORGANISATIONS = "/organisations/"
@@ -220,7 +220,7 @@ def test_a_member_without_current_consent_shows_only_that_they_have_not_consente
     give_consent(wen)
     answer(wen, "baseline-bible", "7")
     wen.post("/sections/onboarding/complete/")
-    withdraw_consent(wen)
+    pause_consent(wen)
 
     members = members_of(client, "Autumn cohort")
 

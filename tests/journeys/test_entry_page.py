@@ -13,7 +13,7 @@ from django.contrib.auth import get_user_model
 from django.shortcuts import resolve_url
 from django.utils import timezone
 
-from access.consent import current_text_version, withdraw
+from access.consent import current_text_version, pause
 from access.forms import EntryPageForm
 from access.models import Account, Consent
 from tests.documents import pathway_document
@@ -149,11 +149,11 @@ def passed(signed_up):
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize("how", ["withdrawn", "out of date"])
+@pytest.mark.parametrize("how", ["paused", "out of date"])
 def test_once_passed_consent_is_asked_again_on_the_consent_page_and_never_the_entry_page(passed, how):
     participant = get_user_model().objects.get()
-    if how == "withdrawn":
-        withdraw(participant)
+    if how == "paused":
+        pause(participant)
     else:
         Consent.objects.update(text_version=current_text_version() - 1)
 

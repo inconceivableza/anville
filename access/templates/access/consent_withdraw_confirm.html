@@ -1,0 +1,23 @@
+{# Copyright (C) New Community Church SE London 2026. #}
+{# For licensing information see ../../../LICENSE.md #}
+{% extends "allauth/layouts/base.html" %}
+{% comment %}
+  ✨ The last step before a withdrawal deletes the account (ticket 140; the developer, 18 Dec): DELETE is typed, so
+  no slip of a press deletes anything. It carries the tick from the page before, which the server asks for again.
+  autocomplete is off, so a browser offers no earlier DELETE to pick.
+{% endcomment %}
+{% block head_title %}Delete everything?{% endblock head_title %}
+
+{% block content %}
+  <h1>Delete everything?</h1>
+  <form method="post" action="{% url 'withdraw_consent' %}" class="consent-choices">
+    {% csrf_token %}
+    <input type="hidden" name="understood" value="on">
+    <label for="typed">Type DELETE below to withdraw your consent and delete all your data.</label>
+    <input type="text" id="typed" name="typed" class="withdraw-typed" autocomplete="off" autocapitalize="characters" spellcheck="false"
+           {% if refusal %}aria-invalid="true" aria-describedby="typedRefusal"{% endif %}>
+    {% if refusal %}<p class="consent-changed" role="alert" id="typedRefusal">{{ refusal }}</p>{% endif %}
+    <button type="submit" name="step" value="delete" class="pill ghost full">Withdraw my consent and delete all my data</button>
+    <a class="pill full" href="{% url 'consent' %}">Keep my account</a>
+  </form>
+{% endblock content %}

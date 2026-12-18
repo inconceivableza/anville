@@ -1,6 +1,7 @@
 # Copyright (C) New Community Church SE London 2026.
 # For licensing information see ../LICENSE.md
 
+from django.contrib.auth import logout
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse
 from django.shortcuts import redirect, render, resolve_url
@@ -14,6 +15,7 @@ from access.consent import (
     has_passed_entry_page,
     latest_consent,
     pass_entry_page,
+    pause,
     text_changed,
     withdraw,
 )
@@ -30,7 +32,8 @@ def consent(request):
 
     Agreeing records the version of the text the page showed and when, then goes on to the page that sent the
     participant here, if it named itself as `next` on this site, or else to the start. Declining records nothing.
-    Withdrawing marks their consent withdrawn, and the pathway waits for consent again.
+    Pausing marks their consent paused, and the pathway waits until they resume by agreeing again; everything is
+    kept. Withdrawing is on a page of its own, `withdraw_consent`, since it deletes the account (ticket 140).
 
     A participant who has not passed the entry page is sent there, whatever they pressed, with the same `next`:
     consent is first given there, beside "I am 18 or over", so agreeing here cannot step round it (ADR 0021).
@@ -51,12 +54,50 @@ def consent(request):
             return render(request, "access/consent.html", page, status=400)
         Consent.objects.create(participant=request.user, text_version=version)
         return _see_other(after or "start")
-    if given is not None and decision == "withdraw":
-        withdraw(request.user)
+    if given is not None and decision == "pause":
+        pause(request.user)
         return _see_other("consent")
     if request.method == "POST":
         return _see_other("consent")
     return render(request, "access/consent.html", _page(request.user, version, given, after))
+
+
+# ✨ What must be typed, exactly, before anything is deleted (the developer, 18 Dec).
+TYPED_TO_DELETE = "DELETE"
+NOT_TICKED = "Tick the box to say you understand."
+NOT_TYPED = "Type DELETE, in capitals, to go on. Nothing has been deleted."
+
+
+@login_required
+@require_http_methods(["GET", "POST"])
+def withdraw_consent(request):
+    """✨ Withdrawing consent, which deletes the account and everything kept because of it (ticket 140, ADR 0028).
+
+    Three presses apart from the consent page's link, so nothing is deleted by a slip: the page says what will be
+    deleted and that it can't be undone, and offers the pause instead while there is a pathway to pause; "Continue"
+    needs its tick; and the last step needs DELETE typed. Each refusal deletes nothing and says so. Offered to anyone
+    signed in, whatever their consent: one who never agreed, or whose consent is paused or out of date, has an account
+    to delete too. Afterwards they are signed out, on a page that says it is done.
+
+    An account that can sign in to the admin is not deleted here: the page says to ask for it, so that a slip cannot
+    leave the service with nobody to run it.
+    """
+    step = request.POST.get("step")
+    understood = bool(request.POST.get("understood"))
+    typed = (request.POST.get("typed") or "").strip()
+    shown = {"can_pause": current_consent(request.user) is not None, "runs_the_service": request.user.is_staff}
+    if request.method == "GET" or request.user.is_staff or step not in ("understood", "delete"):
+        return render(request, "access/consent_withdraw.html", shown)
+    if not understood:
+        return render(request, "access/consent_withdraw.html", {**shown, "refusal": NOT_TICKED}, status=400)
+    if step == "understood":
+        return render(request, "access/consent_withdraw_confirm.html")
+    if typed != TYPED_TO_DELETE:
+        return render(request, "access/consent_withdraw_confirm.html", {"refusal": NOT_TYPED}, status=400)
+    participant = request.user
+    logout(request)
+    withdraw(participant)
+    return render(request, "access/consent_withdrawn.html")
 
 
 @login_required
@@ -114,14 +155,21 @@ def next_on_this_site(request):
 
 
 def _page(participant, version, given, after, *, text_changed=False):
-    """✨ The text, and where the participant stands with it: agreed, withdrawn, or agreed to an earlier version."""
+    """✨ The text, and where the participant stands with it: agreed, paused, or agreed to an earlier version."""
+    previous = latest_consent(participant)
     return {
         "version": version,
         "given": given,
-        "previous": latest_consent(participant),
+        "previous": previous,
+        # ✨ Paused with the text as it was agreed to: resuming is one press, with no text to read again.
+        "paused": not text_changed and given is None and _paused_as_agreed(previous, version),
         "next": after,
         "text_changed": text_changed,
     }
+
+
+def _paused_as_agreed(previous, version):
+    return previous is not None and previous.paused_at is not None and previous.text_version == version
 
 
 def _see_other(where):

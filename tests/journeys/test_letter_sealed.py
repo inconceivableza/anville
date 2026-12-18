@@ -20,7 +20,7 @@ from django.core.mail.backends import locmem
 from engine.letters import send_ready_letters
 from engine.models import Publication, Response, SealedLetter
 from tests.documents import letter_pathway
-from tests.journeys.test_consent import give_consent, withdraw_consent
+from tests.journeys.test_consent import give_consent, pause_consent
 
 LETTER = "Dear me, remember the harbour at dawn."
 ADDRESS = "sam@harbourfield.uk"  # ✨ at no reserved example domain, so the job does not skip it
@@ -233,8 +233,8 @@ def test_on_its_date_the_email_goes_even_if_the_letter_was_opened_that_day(seale
     assert len(run_on(OPENS_ON, hour=9)) == 1
 
 
-def consent_withdrawn_on_the_day(client):
-    on(client, at(OPENS_ON - timedelta(days=1)), withdraw_consent)
+def pathway_paused_on_the_day(client):
+    on(client, at(OPENS_ON - timedelta(days=1)), pause_consent)
     assert run_on(OPENS_ON) == []
     on(client, at(OPENS_ON + timedelta(days=2), 8), give_consent)
 
@@ -244,7 +244,7 @@ def job_not_run_on_the_day(client):
 
 
 @pytest.mark.django_db
-@pytest.mark.parametrize("missed", [consent_withdrawn_on_the_day, job_not_run_on_the_day], ids=["consent", "job off"])
+@pytest.mark.parametrize("missed", [pathway_paused_on_the_day, job_not_run_on_the_day], ids=["consent", "job off"])
 @pytest.mark.parametrize("opened", [False, True], ids=["unopened", "opened"])
 def test_an_email_missed_on_the_day_goes_later_only_if_the_letter_has_not_been_opened_since(sealed, missed, opened):
     missed(sealed)

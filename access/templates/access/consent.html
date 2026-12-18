@@ -3,8 +3,12 @@
 {% extends "allauth/layouts/base.html" %}
 {% comment %}
   ✨ The consent text (access/consent_text.html, the draft) and the participant's decision (ADR 0004): reviewing,
-  withdrawing, and agreeing again after a withdrawal or a change to the text. Consent is first given on the entry page
+  pausing and resuming, and agreeing again after a change to the text. Consent is first given on the entry page
   (ADR 0021), whose tick agrees to the privacy notice and which no longer shows this text (1 Dec).
+  Pausing and withdrawing are two separate choices (ticket 140, ADR 0028; the legal advice of 18 Dec): pausing keeps
+  everything and closes the pathway and every link, as withdrawing did until then; withdrawing deletes the account, on
+  a page of its own that says so first, and is offered here whatever the participant's consent, since anyone with
+  an account has one to delete.
 {% endcomment %}
 {% block head_title %}Your consent{% endblock head_title %}
 
@@ -20,18 +24,30 @@
     <form method="post" action="{% url 'consent' %}" class="consent-choices">
       {% csrf_token %}
       <a class="pill full" href="{% url 'hub' %}">Go to your pathway</a>
-      <button type="submit" name="decision" value="withdraw" class="pill ghost full">Withdraw my consent</button>
+      <button type="submit" name="decision" value="pause" class="pill ghost full">Pause my pathway</button>
     </form>
     <p>
-      Withdrawing closes the pathway until you agree again. Until then, your coach and the people you asked to rate
-      you can no longer use the links you gave them. For now, what you have already written is kept;
-      what happens to it when consent is withdrawn has not been decided yet.
+      <strong>Pausing</strong> closes your pathway until you resume it. Everything you have written is kept. Your coach
+      and the people you asked to rate you can’t use their links while it is paused. You can resume at any time from
+      this page.
     </p>
+  {% elif paused %}
+    <p>
+      You paused your pathway on {{ previous.paused_at|date:"j F Y" }}. Everything you have written is kept. Your coach
+      and the people you asked to rate you can’t use their links until you resume.
+    </p>
+    <form method="post" action="{% url 'consent' %}" class="consent-choices">
+      {% csrf_token %}
+      <input type="hidden" name="version" value="{{ version }}">
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <button type="submit" name="decision" value="agree" class="pill full">Resume my pathway</button>
+    </form>
   {% else %}
     {% if text_changed %}
       <p class="consent-changed" role="alert">The text has changed since you opened this page. Please read it again.</p>
-    {% elif previous.withdrawn_at %}
-      <p>You withdrew your consent on {{ previous.withdrawn_at|date:"j F Y" }}.</p>
+    {% elif previous.paused_at %}
+      {# ✨ Paused, and the text has changed since: resuming is agreeing to the text as it is now. #}
+      <p class="consent-changed">You paused your pathway on {{ previous.paused_at|date:"j F Y" }}, and the text has changed since you agreed to version {{ previous.text_version }}. Please read it again.</p>
     {% elif previous %}
       <p class="consent-changed">The text has changed since you agreed to version {{ previous.text_version }}. Please read it again.</p>
     {% endif %}
@@ -43,6 +59,12 @@
       <button type="submit" name="decision" value="decline" class="pill ghost full">I do not agree</button>
     </form>
   {% endif %}
+
+  <p>
+    <strong>Withdrawing</strong> deletes everything you have written, what other people sent about you, and your
+    account. It can’t be undone.
+  </p>
+  <p><a href="{% url 'withdraw_consent' %}">Withdraw my consent and delete my account</a></p>
 
   {# ✨ The hub needs consent and admins' pages don't, so an admin who has not consented finds the way here (spec, Shape). #}
   {% if user.organisation_permissions.exists %}<p class="hub-consent"><a href="{% url 'your_organisations' %}">Your organisations</a></p>{% endif %}

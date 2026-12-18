@@ -20,7 +20,7 @@ Including another URLconf
 
 from django.contrib import admin
 from django.urls import include, path
-from access.views import consent, entry_page
+from access.views import consent, entry_page, withdraw_consent
 from config.health import healthz
 from engine.views import (
     another_row,
@@ -71,6 +71,7 @@ urlpatterns = [
     path("healthz", healthz, name="healthz"),
     path("accounts/", include("allauth.urls")),
     path("consent/", consent, name="consent"),
+    path("consent/withdraw/", withdraw_consent, name="withdraw_consent"),
     path("about-you/", entry_page, name="entry_page"),
     path("start/", start, name="start"),
     path("answers/<slug:block_id>/", save_answer, name="save_answer"),

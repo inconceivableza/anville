@@ -11,7 +11,7 @@ from django.db.models import F, Func, Value
 from django.db.models.functions import Lower
 from django.utils import timezone
 
-from access.consent import withdrawn_participants
+from access.consent import paused_participants
 from engine.document.blocks import with_current_names
 from engine.document.contacts import EMAIL_MAX_LENGTH
 from engine.document.gates import (
@@ -471,7 +471,7 @@ class Invitation(models.Model):
     @classmethod
     def _while_consent_stands(cls):
         """✨ Every link but those of a participant whose consent is withdrawn."""
-        return cls.objects.exclude(contact__response__participant__in=withdrawn_participants())
+        return cls.objects.exclude(contact__response__participant__in=paused_participants())
 
     @classmethod
     def claim(cls, token):

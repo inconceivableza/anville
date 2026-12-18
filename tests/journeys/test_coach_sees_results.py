@@ -20,7 +20,7 @@ from tests.journeys.test_answers import CALLING, answer, participant  # noqa: F4
 from tests.journeys.test_coach_checklist import choose, step, text, the_coach_checklist
 from tests.journeys.test_coach_link import answer_as_coach, coach_link_action, issue_coach_link
 from tests.journeys.test_comparison import THREE_OBSERVERS, with_contacts
-from tests.journeys.test_consent import give_consent, withdraw_consent
+from tests.journeys.test_consent import give_consent, pause_consent
 from tests.journeys.test_invitations import observer  # noqa: F401 (a fixture, used by name as the coach)
 from tests.journeys.test_observer_responses import an_observer
 from tests.journeys.test_results import SORT, submit_sort
@@ -354,7 +354,7 @@ def test_while_the_participant_has_withdrawn_the_coach_sees_nothing_of_what_was_
     link = an_accepted_coach(signed_in, observer)
     assert share(signed_in).status_code == 303
 
-    withdraw_consent(signed_in)
+    pause_consent(signed_in)
 
     refused = observer.get(link)
     assert refused.status_code == 404
@@ -368,7 +368,7 @@ def test_consenting_again_shows_the_coach_what_was_shared_before(signed_in, part
     with_a_result(signed_in, participant)
     link = an_accepted_coach(signed_in, observer)
     assert share(signed_in).status_code == 303
-    withdraw_consent(signed_in)
+    pause_consent(signed_in)
 
     give_consent(signed_in)
 

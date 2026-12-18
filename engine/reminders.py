@@ -16,7 +16,7 @@ from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import dateformat, timezone
 
-from access.consent import withdrawn_participants
+from access.consent import paused_participants
 from access.models import name_shown_for
 from engine.document.letter import SHOWN_DATE
 from engine.document.observers import reminder_email
@@ -46,7 +46,7 @@ def send_due_reminders():
     if sending fails, so the next run tries again. Addresses at reserved example domains are passed over."""
     now = timezone.now()
     candidates = (
-        Invitation.objects.exclude(contact__response__participant__in=withdrawn_participants())
+        Invitation.objects.exclude(contact__response__participant__in=paused_participants())
         .select_related("contact__response__participant", "contact__response__version")
         .filter(
             contact__role=Contact.Role.CONTACT,

@@ -16,6 +16,11 @@
 - [ ] The staging runbook records the backup set-up and the restore as done, with the commands used and anything that differed
 - [ ] The deploy documents say what the stand-up found: the organisation must allow public packages before the package can be made public, and the deploy workflow needs the `ACME_EMAIL` variable
 
+**Carried from 140**
+
+- [ ] How long a backup is kept is decided and written down, since a withdrawn participant's data stays in each backup until it expires (ADR 0028): the page before withdrawing and the privacy notice say "until those backups expire", and the privacy notice then says how long that is. Today the newest 30 nightly dumps are kept
+- [ ] A restore never brings a withdrawn account back into use: the runbook says what is done about accounts deleted since the dump was made
+
 **Carried from 26**
 
 - [ ] The admin's list of users holds no real address beyond the testers' own, and the operator's account has none: parked on 26 until the operator's password is to hand

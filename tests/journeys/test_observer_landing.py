@@ -34,7 +34,7 @@ from tests.journeys.test_contact_list import (  # noqa: F401  (participant is a 
     take_off_the_list,
     with_a_contact_list,
 )
-from tests.journeys.test_consent import withdraw_consent
+from tests.journeys.test_consent import pause_consent
 from tests.journeys.test_hub import signed_in_client  # noqa: F401  (a fixture, used by name)
 from tests.journeys.test_invitations import (  # noqa: F401  (observer is a fixture, used by name)
     A_WRONG_TOKEN,
@@ -238,7 +238,7 @@ def test_while_the_participant_has_withdrawn_every_observers_link_is_refused_and
     unclaimed = issue_link(participant, "Priya")
     own_link = claim(observer, issue_link(participant, "Jo"))
 
-    withdraw_consent(participant)
+    pause_consent(participant)
 
     stranger = Client()
     for refused in (
@@ -260,7 +260,7 @@ def test_while_the_participant_has_withdrawn_a_link_is_refused_exactly_as_a_revo
     refused_as_revoked = observer.get(revoked).content.decode()
     link = issue_link(participant, "Jo")
 
-    withdraw_consent(participant)
+    pause_consent(participant)
 
     refused = observer.get(link)
     assert refused.status_code == 404
@@ -368,7 +368,7 @@ def tampered(address):
 
 @pytest.mark.django_db
 @pytest.mark.parametrize(
-    "ended", ["expired", "revoked", "reissued", "taken off the list", "frozen", "consent withdrawn", "tampered", "stop"]
+    "ended", ["expired", "revoked", "reissued", "taken off the list", "frozen", "paused", "tampered", "stop"]
 )
 def test_the_reminders_address_is_refused_as_a_dead_link_is_once_the_link_cannot_be_answered(
     reminded, observer, ended
@@ -385,8 +385,8 @@ def test_the_reminders_address_is_refused_as_a_dead_link_is_once_the_link_cannot
         take_off_the_list(participant, ALEX[0])
     if ended == "frozen":
         frozen(participant)
-    if ended == "consent withdrawn":
-        withdraw_consent(participant)
+    if ended == "paused":
+        pause_consent(participant)
     if ended == "tampered":
         address = tampered(address)
     if ended == "stop":  # ✨ a stop address, which is signed for the contact with another salt
