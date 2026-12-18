@@ -121,6 +121,7 @@ from engine.hub import (
 from engine.document.observers import (
     link_lifetime,
     minimum_observers,
+    invitation as observer_invitation,
     privacy_notice,
     relationship_from_form,
     relationship_question,
@@ -2539,7 +2540,13 @@ def _landing(request, invitation, action, frozen=None):
     shown = render(
         request,
         "engine/observer_landing.html",
-        {"notice": privacy_notice(document, name), "name": name, "action": action, "frozen": frozen},
+        {
+            "notice": privacy_notice(document, name),
+            "invitation": observer_invitation(document, name),
+            "name": name,
+            "action": action,
+            "frozen": frozen,
+        },
     )
     shown["Cache-Control"] = "no-store"
     return shown
@@ -2900,6 +2907,12 @@ def _observers_page(request, secret, came_by_link=False):
     context = {
         "name": name,
         "own_link": request.build_absolute_uri(reverse("observe", args=[secret])) if came_by_link else None,
+        # ✨ Where the line under the sort posts to have the link emailed (ticket 135), or None where it can't be.
+        "email_link_at": (
+            reverse("email_own_link", args=[secret])
+            if came_by_link and reminders.can_be_emailed(invitation.contact)
+            else None
+        ),
         "assessment": assessment,
         "sent": sent,
         "declined": declined,
@@ -2907,6 +2920,23 @@ def _observers_page(request, secret, came_by_link=False):
         "withdraw_at": withdraw_at,
     }
     shown = render(request, "engine/observer.html", context)
+    shown["Cache-Control"] = "no-store"
+    return shown
+
+
+@require_POST
+def email_own_link(request, token):
+    """✨ An observer asking for their own link to be emailed to them (ticket 135), from the line under their sort. It
+    goes only to the address the participant gave for them, which no page shows, and only for a link that is theirs
+    and working; anything else gets the one refusal, naming nobody. A press soon after another sends nothing more,
+    and is told the same as one that sent, so the answer says nothing of the address either way. The answer is the
+    pop-up's words alone, for htmx to put in its place, so the sort under it is left as it is."""
+    invitation = Invitation.claimed_by(token)
+    if invitation is None or not reminders.can_be_emailed(invitation.contact):
+        return _refuse_link(request)
+    reminders.email_own_link(invitation, settings.ANVILLE_SITE_URL + reverse("observe", args=[token]))
+    _, name = _asked_by(invitation)
+    shown = render(request, "engine/own_link_emailed.html", {"name": name})
     shown["Cache-Control"] = "no-store"
     return shown
 

@@ -2528,6 +2528,56 @@ body:not(.framed) .question-card > p + form {
   color: var(--ink);
 }
 
+/* ✨ A pop-up a link on the page opens (ticket 135): drawn as the contact list's dialogs are, and, where JavaScript
+   hasn't opened it, shown in place once its link is followed. */
+.popup {
+  max-width: min(620px, calc(100vw - 2 * var(--space-md)));
+  padding: var(--space-lg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.popup:modal {
+  margin: auto;
+}
+
+.popup::backdrop {
+  background: var(--hero-shade);
+}
+
+.popup:target:not([open]) {
+  display: block;
+  position: static;
+  max-width: none;
+  margin-top: var(--space-lg);
+}
+
+.popup h3 {
+  margin: 0 0 var(--space-sm);
+}
+
+.popup form {
+  margin-top: var(--space-sm);
+}
+
+/* ✨ What an observer is asked, in the page's own text and not a box (ticket 135). */
+.observer-asked {
+  margin-bottom: var(--space-lg);
+}
+
+.observer-asked p + p {
+  margin-top: var(--space-md);
+}
+
+/* ✨ The observer's own link as a quiet line under the sort (ticket 135). */
+.own-link-line {
+  margin-top: var(--space-xl);
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
 /* ✨ Centred on the page, over a backdrop: the reset at the top takes away the browser's own `margin: auto`, which
    left a modal dialog in the window's top corner (fix-2). */
 .contact-dialog:modal {

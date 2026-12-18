@@ -15,7 +15,11 @@
     {# ✨ On a demo system the title is where a press-and-hold reveals the sort's demo profiles, on a phone (ticket 113). #}
     <h2{% if assessment.demo_profiles %} data-demo-reveal-hold{% endif %}>Answering for {{ name }}</h2>
   </div>
-  {% if own_link and not declined %}
+  {% comment %}
+    ✨ The observer's own link (ticket 135): above the thanks once they have sent, as it is then how they withdraw; but
+    while the sort is still to do it is a line under it, out of the way of the task (the content owner, 24–26 Nov).
+  {% endcomment %}
+  {% if own_link and not declined and not assessment %}
     <div class="name-section invitation-link">
       <label for="own-link">Bookmark this link, it's yours:</label>
       <div class="invitation-link-row">
@@ -86,6 +90,33 @@
         <noscript><p>The sort needs JavaScript. Turn it on in your browser, then reload this page.</p></noscript>
       </form>
     {% endwith %}
+    {% if own_link %}
+      {% comment %}
+        ✨ The way back, under the sort (ticket 135): the link itself, to follow, copy or bookmark, and, where the
+        participant gave an address for this person, a pop-up that emails it there. The pop-up opens with JavaScript,
+        which the sort needs anyway, and its press is htmx's, so the sort above is not lost to a new page.
+      {% endcomment %}
+      <p class="own-link-line">
+        Need to come back later? <a href="{{ own_link }}">This link</a> will open this page up again.
+        <input type="text" id="own-link" class="sr" value="{{ own_link }}" readonly aria-label="Your own link" tabindex="-1">
+        <button type="button" class="link-button" data-copy="own-link">Copy it</button>{% if email_link_at %},
+        or <a href="#email-own-link" data-opens-dialog="email-own-link">have it emailed to you</a>{% endif %}.
+        It is yours alone, and is also where you can withdraw your answers.
+      </p>
+      {% if email_link_at %}
+        <dialog id="email-own-link" class="popup" aria-labelledby="email-own-link-title">
+          <div id="email-own-link-words">
+            <h3 id="email-own-link-title">Email me my link</h3>
+            <p>We’ll send your link to the email address {{ name }} gave us for you. We don’t show that address here, and we use it for nothing else.</p>
+            <form method="post" action="{{ email_link_at }}" hx-post="{{ email_link_at }}" hx-target="#email-own-link-words" hx-swap="innerHTML">
+              {% csrf_token %}
+              <button type="submit" class="pill">Email it to me</button>
+            </form>
+          </div>
+          <form method="dialog"><button type="submit" class="pill ghost">Close</button></form>
+        </dialog>
+      {% endif %}
+    {% endif %}
     {% if assessment.demo_profiles %}
       {% comment %}
         ✨ Demo only (ticket 113): the participant's demo profiles, each opening the sort with the cards placed as an

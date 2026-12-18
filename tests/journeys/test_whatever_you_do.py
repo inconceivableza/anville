@@ -648,6 +648,9 @@ def without_the_observers_notice(document):
     """✨ The observers' notice is this pathway's own (ticket 109), written for the two-round sort, "Haven't seen this"
     and the retake, without the draft marker the faithful port's keeps; the tests above hold what it must keep."""
     document["observers"].pop("privacy_notice")
+    # ✨ And so are the two passages that open the landing page ahead of it (ticket 135), where this pathway has them.
+    document["observers"].pop("invitation", None)
+    document["observers"].pop("in_brief", None)
     return document
 
 

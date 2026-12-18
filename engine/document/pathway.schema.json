@@ -224,6 +224,14 @@
           "type": "integer",
           "minimum": 3
         },
+        "invitation": {
+          "description": "What opens the page an observer's link leads to: who is asking, what is asked and how long it takes, with nothing of privacy (ticket 135). With it, `privacy_notice` is the fuller notice behind `in_brief`'s link, on the same page. `_words_` is italics. {name} is replaced with the participant's name. Paragraphs are separated by a blank line.",
+          "$ref": "#/$defs/text"
+        },
+        "in_brief": {
+          "description": "With `invitation`: a short word on confidentiality beneath it. `[words](privacy)` links to the privacy page and `[words](details)` opens the fuller notice, `privacy_notice`; `_words_` is italics. {name} is replaced with the participant's name.",
+          "$ref": "#/$defs/text"
+        },
         "privacy_notice": {
           "description": "What an observer is told before any question: who asked, what is stored, what the participant will and will not see, and how to withdraw. Paragraphs are separated by a blank line. {name} is replaced with the participant's name. The engine's own draft when left out.",
           "$ref": "#/$defs/text"

@@ -12,6 +12,7 @@ from datetime import timedelta
 from django.conf import settings
 from django.core import signing
 from django.core.mail import EmailMultiAlternatives
+from django.db import models
 from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import dateformat, timezone
@@ -124,6 +125,49 @@ def _reminder(invitation):
     html = render_to_string("engine/reminder_email.html", {**wording, "answer_link": answer, "stop_link": stop})
     reminder.attach_alternative(html, "text/html")
     return reminder
+
+
+# ✨ How long after an observer's own link is emailed to them before another press sends it again (ticket 135).
+OWN_LINK_EMAIL_WAIT = timedelta(minutes=10)
+
+
+def can_be_emailed(contact):
+    """✨ Whether an observer's own link can be emailed to them (ticket 135): only to the address the participant
+    gave for them, and never to a reserved example address, which no mail is sent to."""
+    return bool(contact.email) and not at_example_domain(contact.email)
+
+
+def email_own_link(invitation, own_link):
+    """✨ Email an observer their own link, at their asking (ticket 135), to the address the participant gave for
+    them and nowhere else, and say whether it went. It goes at most once in `OWN_LINK_EMAIL_WAIT`, claimed by one
+    UPDATE so two presses at once send one, and released if sending fails. The link is the one they are on, which only
+    their browser holds: only its hash is kept, so it is passed in and never stored."""
+    now = timezone.now()
+    recently = models.Q(own_link_emailed_at__gt=now - OWN_LINK_EMAIL_WAIT)
+    if Invitation.objects.filter(pk=invitation.pk).exclude(recently).update(own_link_emailed_at=now) != 1:
+        return False
+    contact = invitation.contact
+    participant = name_shown_for(contact.response.participant)
+    until = dateformat.format(timezone.localtime(invitation.expires_at), SHOWN_DATE)
+    message = EmailMultiAlternatives(
+        subject=f"Your link for answering about {participant}",
+        body=(
+            f"Hello {contact.name},\n\nYou asked for the link to the page where you are answering about {participant}. "
+            f"Here it is:\n{own_link}\n\nIt is yours alone, and works until {until}. It opens the page again, on this "
+            "device or another, and is also where you can withdraw your answers.\n\n"
+            "If you didn't ask for this, you can ignore it.\n"
+        ),
+        to=[contact.email],
+    )
+    try:
+        message.send()
+    except Exception as failure:  # ✨ any failure to send, whichever backend: released, so another press tries again
+        Invitation.objects.filter(pk=invitation.pk, own_link_emailed_at=now).update(
+            own_link_emailed_at=invitation.own_link_emailed_at
+        )
+        logger.error("An observer's own link could not be emailed: %s", type(failure).__name__)
+        return False
+    return True
 
 
 def answer_link(invitation):

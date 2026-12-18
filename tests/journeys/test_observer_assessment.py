@@ -374,7 +374,7 @@ def test_after_sending_the_claimed_link_offers_only_the_thanks_and_a_way_to_with
 
 def copy_box(page):
     """✨ The own link the page offers to copy, or None."""
-    found = re.search(r'<input type="text" id="own-link" value="http://testserver([^"]+)" readonly>', page)
+    found = re.search(r'<input type="text" id="own-link"[^>]*\bvalue="http://testserver([^"]+)"[^>]*\breadonly', page)
     return found and found.group(1)
 
 
@@ -399,8 +399,10 @@ def test_the_own_link_always_offers_itself_to_copy(participant, observer, sent):
     page = Client().get(own_link).content.decode()
 
     assert copy_box(page) == own_link
-    assert "The one you were sent no longer works" in page
-    assert "withdraw your answers later" in page  # ✨ the other reason to keep it (the developer, 29 Oct)
+    # ✨ The other reason to keep it (the developer, 29 Oct). Before sending it is a line under the sort (ticket 135),
+    # which says so in fewer words; once sent, the box above the thanks, as before.
+    assert "withdraw your answers" in page
+    assert ("The one you were sent no longer works" in page) == sent
     assert "only this once" not in page
 
 

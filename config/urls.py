@@ -43,6 +43,7 @@ from engine.views import (
     issue_invitation,
     letter_date,
     move_past_page,
+    email_own_link,
     observe,
     observer,
     photo,
@@ -104,6 +105,7 @@ urlpatterns = [
     path("observe/<str:token>/start/", start_observing, name="start_observing"),
     path("observe/<str:token>/assessment/", send_assessment, name="send_assessment_by_link"),
     path("observe/<str:token>/withdraw/", withdrawal, name="withdrawal_by_link"),
+    path("observe/<str:token>/email-link/", email_own_link, name="email_own_link"),
     # ✨ A reminder's stop link (ticket 43a), which works whatever has happened to the observer's own link.
     path("reminders/stop/<str:signed>/", stop_reminders, name="stop_reminders"),
     # ✨ A reminder's button, which gives the observer a fresh link of their own (ticket 43b).

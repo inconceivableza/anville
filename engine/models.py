@@ -437,6 +437,9 @@ class Invitation(models.Model):
     # ✨ The week of this link's own clock, counted from when it was issued, that its observer was last reminded for; 0
     # before any reminder (ticket 43a). A reissue makes a new record, so the clock starts again.
     reminded_week = models.PositiveSmallIntegerField(default=0)
+    # ✨ When the observer last had their own link emailed to them, at their asking (ticket 135), so a press repeated
+    # at once sends nothing more.
+    own_link_emailed_at = models.DateTimeField(null=True, blank=True)
 
     def works(self, now=None):
         """✨ Whether this link still works: it has not expired. A revoked link has no record to ask."""

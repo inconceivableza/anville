@@ -1,6 +1,7 @@
 {# Copyright (C) New Community Church SE London 2026. #}
 {# For licensing information see ../../../LICENSE.md #}
 {% extends "engine/base.html" %}
+{% load authored %}
 {% comment %}
   ✨ Where a working, unclaimed observer link lands, from the original prototype's welcome screen: the privacy notice
   before anything else, then the way to start, which claims the link. The prototype's name box is gone (observers type
@@ -16,9 +17,21 @@
   <div class="section-header">
     <h2>You've been invited</h2>
   </div>
-  <div class="hint-box">
-    {{ notice|linebreaks }}
-  </div>
+  {% if invitation %}
+    {% comment %}
+      ✨ What is asked first, then a short word on confidentiality (ticket 135): the fuller notice, everything an
+      observer was told before, is the dialog at the foot of the page, which "More details" opens as a pop-up; with
+      JavaScript off its link shows it in place. It is on the page before the button either way.
+    {% endcomment %}
+    <div class="observer-asked">
+      {{ invitation.asked|authored }}
+      {% if invitation.in_brief %}{{ invitation.in_brief|authored }}{% endif %}
+    </div>
+  {% else %}
+    <div class="hint-box">
+      {{ notice|linebreaks }}
+    </div>
+  {% endif %}
   {% if frozen %}
     {# ✨ Answer collection is frozen (ticket 55), so there is nothing to start. #}
     <div class="question-card">
@@ -30,5 +43,12 @@
       {% csrf_token %}
       <button type="submit" class="pill full">I'm answering for {{ name }} →</button>
     </form>
+  {% endif %}
+  {% if invitation %}
+    <dialog id="more-details" class="popup" aria-labelledby="more-details-title">
+      <h3 id="more-details-title">What happens to your answers</h3>
+      {{ notice|authored }}
+      <form method="dialog"><button type="submit" class="pill ghost">Close</button></form>
+    </dialog>
   {% endif %}
 {% endblock content %}

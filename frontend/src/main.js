@@ -262,6 +262,17 @@ document.addEventListener("input", (event) => {
   words.textContent = chosen ? OPENS_ON_IN_WORDS.format(chosen).replace(",", "") : "";
 });
 
+// ✨ A link or button naming a dialog on the page opens it as a pop-up (ticket 135): an observer's fuller notice, and
+// having their own link emailed. Without JavaScript the link's fragment shows the dialog in place (the stylesheet's
+// :target), so its words are there to read either way.
+document.addEventListener("click", (event) => {
+  const opener = event.target.closest?.("[data-opens-dialog]");
+  const dialog = opener && document.getElementById(opener.dataset.opensDialog);
+  if (!dialog?.showModal) return;
+  event.preventDefault();
+  dialog.showModal();
+});
+
 // ✨ A dialog in a contact list's row (a link just issued, or asking before someone is removed) shows open in the row
 // without JavaScript; once it has loaded, as a modal, on the page and in each row htmx sends back (fix-2).
 htmx.onLoad((content) => {

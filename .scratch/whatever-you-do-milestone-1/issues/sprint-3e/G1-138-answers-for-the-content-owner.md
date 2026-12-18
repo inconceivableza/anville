@@ -16,6 +16,10 @@
 - [ ] Each "Decision Required" of tickets 129 to 137 and 139 to 141 is put to whoever it names, the reply written into that ticket, and its status moved on from `needs-info`
 - [ ] The content owner has seen the 1 December wording changes, and the checklist's "24-26 Nov feedback" section is ticked to match
 
+**Carried from 135**
+
+- [ ] The content owner has checked the clause changed in the observer's "In brief" (the participant sees each person's answers without a name, as well as the average), and the words of the email that sends an observer their link
+
 **Carried from 137**
 
 - [ ] The content owner has rewritten or approved the invitation a finished participant can share, the share button's and feedback link's words, and given an address for feedback (until then it goes to the address the site's email comes from)
@@ -46,8 +50,8 @@ The answers, as the build stands on `feedback-1-dec`:
 
 ## Decision Required
 
-- **Is the demo shortcut's hold-to-reveal acceptable for the first testers?** _To be answered by the content owner._
-- **Should people rating someone get the quick check?** _To be answered by the content owner._
+- **Is the demo shortcut's hold-to-reveal acceptable for the first testers?** Add a brief sentence to the demo header: Hold <key> or click here for demo shortcuts.
+- **Should people rating someone get the quick check?** No
 - **Is Section 3 waiting for the coach's acceptance still right?** _To be answered by the content owner._
 - **Should the starting and closing ratings ever be shown side by side (ticket 56)?** _To be answered by the content owner._
 - **What should be analysable, by whom, and in what form** (a copied-out list, counts only, with or without names)? _To be answered by the content owner, with the developer; then checked against the legal advice._
