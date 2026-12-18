@@ -5,9 +5,12 @@ import hashlib
 import json
 import mimetypes
 from datetime import date
+from email.utils import parseaddr
 from typing import NamedTuple
+from urllib.parse import quote
 
 from django.conf import settings
+from django.utils.formats import date_format
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.humanize.templatetags.humanize import apnumber
@@ -443,10 +446,51 @@ def hub(request):
             "waiting_sentence": waiting.waiting_sentence(minimum) if waiting is not None else None,
             "waiting_way": _waiting_way(state.version.document, hub),
             "name": name_shown_for(state.response.participant) if state.response else None,
+            "finished": _finished(state, hub),
             # ✨ Demo only (ticket 113): the sections the hidden shortcut offers to open.
             "demo_shortcut": demo_shortcuts.offered(state.version.document, hub) if demo_shortcuts.tools_on() else [],
         },
     )
+
+
+def _finished(state, hub):
+    """✨ What the hub says once every counted section is complete (ticket 137), in the pathway's own words
+    (`presentation.finished`), or None while a section remains or where the pathway words none, when the hub says what
+    it always did. The day a sealed letter opens is said only while one is sealed and still shut.
+
+    Sharing and feedback are the participant's own acts: an email from their own email program, or their own
+    clipboard. The link shared is the homepage's, the same for everyone, so nothing offered names them. Feedback goes
+    to the deployment's feedback address, or else where the site's own email comes from.
+    """
+    wording = state.version.document.get("presentation", {}).get("finished")
+    if wording is None or hub.total == 0 or hub.complete < hub.total:
+        return None
+    said = {
+        part: text_for(wording[part], "participant") for part in ("heading", "sentence", "after") if part in wording
+    }
+    letter = None
+    if state.response is not None and "letter" in wording:
+        letter = state.response.sealed_letters.filter(opened_at__isnull=True).order_by("opens_on").first()
+    if letter is not None:
+        opens_on = date_format(letter.opens_on, "j F Y")
+        said["letter"] = text_for(wording["letter"], "participant").replace("{date}", opens_on)
+    address = settings.ANVILLE_FEEDBACK_EMAIL or parseaddr(settings.DEFAULT_FROM_EMAIL)[1]
+    if "feedback" in wording and address:
+        subject = quote(f"Feedback on {text_for(state.version.document['title'], 'participant')}", safe="")
+        label = text_for(wording["feedback"], "participant")
+        said["feedback"] = {"label": label, "href": f"mailto:{address}?subject={subject}"}
+    if "share" in wording:
+        share = wording["share"]
+        link = f"{settings.ANVILLE_SITE_URL}/"
+        invitation = text_for(share["invitation"], "participant").replace("{link}", link)
+        subject = text_for(share.get("email_subject", share["heading"]), "participant")
+        said["share"] = {
+            "heading": text_for(share["heading"], "participant"),
+            "link": link,
+            "invitation": invitation,
+            "email": f"mailto:?subject={quote(subject, safe='')}&body={quote(invitation, safe='')}",
+        }
+    return said
 
 
 def _comparison_next(hub, comparison):

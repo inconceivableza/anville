@@ -65,6 +65,9 @@ email:
   # The address messages come from (DEFAULT_FROM_EMAIL), Django's own included (SERVER_EMAIL). The provider is the EMAIL_URL secret; without it
   # email is fake, and each message is written to the pod's log.
   from: ""
+  # Where a participant who has finished is invited to send feedback (ANVILLE_FEEDBACK_EMAIL), by an email of their
+  # own. Empty, it goes to `from`, which someone should then read.
+  feedback: ""
   # What every message from a staging environment says, in its subject as [TEST] and at the top of its body.
   # A staging environment may reword it and may not empty it; a production environment never carries it.
   disclaimer: >-

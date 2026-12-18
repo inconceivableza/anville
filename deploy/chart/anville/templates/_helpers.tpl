@@ -73,6 +73,10 @@ from the variable before it, so the password must be safe inside a URL: letters,
 makes the table; files/backup.sh leaves its rows out of the dump. */}}
 - name: CACHE_URL
   value: dbcache://anville_cache
+{{- with .Values.email.feedback }}
+- name: ANVILLE_FEEDBACK_EMAIL
+  value: {{ . | quote }}
+{{- end }}
 {{- with .Values.email.from }}
 - name: DEFAULT_FROM_EMAIL
   value: {{ . | quote }}

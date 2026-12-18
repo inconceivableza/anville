@@ -243,6 +243,9 @@ DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="webmaster@localhost")
 # ✨ Where Django's own messages, such as errors to ADMINS, come from. Django's default, root@localhost, is one a
 # provider refuses, so unless the environment names another it is the sending address above.
 SERVER_EMAIL = env("SERVER_EMAIL", default=DEFAULT_FROM_EMAIL)
+# ✨ Where a participant who has finished is invited to send feedback (ticket 137), by an email of their own. Empty,
+# it goes to the address the site's own email comes from.
+ANVILLE_FEEDBACK_EMAIL = env("ANVILLE_FEEDBACK_EMAIL", default="")
 
 # ✨ Where the site is reached, with no trailing slash, for the links in email sent with no request to read it from:
 # the observers' reminders (ticket 43a). The chart sets it from the environment's hostname.

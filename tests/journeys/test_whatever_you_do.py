@@ -592,6 +592,8 @@ def test_the_pathway_is_the_faithful_port_with_a_fifth_rating_and_nothing_else()
     expected = without_the_observers_notice(in_the_new_words(without_the_cards(as_one_reason(expected))))
 
     pathway = without_the_coachs_wording(the_pathway())
+    # ✨ Its own ending for the finished hub (ticket 137): the faithful port keeps the engine's.
+    pathway["presentation"].pop("finished")
     ours = without_what_finishing_takes(
         without_the_comparison_signpost(
             without_the_next_step_and_photos(

@@ -754,6 +754,18 @@
   },
   "presentation": {
     "results_title": "{name}, here’s your profile",
+    "finished": {
+      "heading": "You’ve finished working through Whatever You Do.",
+      "sentence": "Well done for putting in the effort, we hope this was helpful to you!",
+      "letter": "Your letter to your future self opens on {date}. We’ll email you that day to say it’s ready.",
+      "after": "We hope that this process and the conversations with your coach and other people in your community were rewarding and will continue in the future.\n\nLet us know if you have any feedback or suggestions on how Whatever You Do could improve!",
+      "feedback": "Email us your feedback",
+      "share": {
+        "heading": "Share Whatever You Do",
+        "email_subject": "Whatever You Do: a course on discerning your calling",
+        "invitation": "I’ve just finished Whatever You Do, a course on discerning what you’re called to do, through your strengths, your story and the people who know you. I thought you might like it: {link}"
+      }
+    },
     "frameworks": [
       {
         "framework": "apest",

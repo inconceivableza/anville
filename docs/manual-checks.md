@@ -488,6 +488,14 @@ This replaces every earlier check of the hub's "Strengths evaluation" and "How o
 - Without a photo of its own from the pathway, a step is drawn over the stylesheet's photo for it (sprint-3c-r3-fix-8).
 - Phone width: the photo fills the panel without stretching, and the words stay readable.
 
+### 18 Dec: the hub once everything is finished (ticket 137; load the pathway again and rebuild the frontend first; a participant with all six sections complete and a letter sealed; wide screen and about 375px)
+
+- In place of "Nothing is waiting for you right now.": "You've finished working through Whatever You Do.", then "Well done for putting in the effort, we hope this was helpful to you!", "Your letter to your future self opens on [its day]. We'll email you that day to say it's ready.", the two paragraphs of what we hope comes next, an underlined "Email us your feedback", and a green "Share Whatever You Do". With no letter sealed, or once it has opened, the letter's sentence is not shown.
+- "Email us your feedback" opens an email to the feedback address (`email.feedback` in the environment's values, or else the address the site's email comes from) with the subject "Feedback on Whatever You Do".
+- "Share Whatever You Do" opens three ways under it, with JavaScript off too: "Share by email", which opens an email with no recipient, the subject "Whatever You Do: a course on discerning your calling" and the invitation as its body; the homepage's address with "Copy link"; and the invitation with "Copy invitation". Each Copy button reads "Copied" once pressed. Nothing names the participant.
+- At about 375px nothing runs off the side: each Copy button sits under its field.
+- A participant with a section still to do sees their next step as before, and one whose open sections are all done but who has locked ones left still sees "Nothing is waiting for you right now."
+
 ## Back to the hub and Section 1 (ticket 41b)
 
 - Completing onboarding, and later Section 1, lands on the hub with the next step's card highlighted.

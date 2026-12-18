@@ -645,3 +645,17 @@ From your feedback of 24–26 November ("Workbook 3" above "I've finished Sectio
 - **The welcome at the end of Before we begin**, "You're all set. Section 1 starts with the strengths evaluation, which takes about 7 minutes." becomes **"You're all set. How you've been designed starts with the strengths evaluation, which takes about 7 minutes."**
 - **Unchanged:** the hub and "Your pathway" still number the sections, and the notes there about what a locked section waits on still say "Section 3" and so on.
 - **For you to look at:** "…and A letter to your future self opens." reads a little oddly with its capital A; "…and the last section, your letter to your future self, opens." may read better.
+
+### The hub once everything is finished (18 December)
+
+From your feedback of 24–26 November and your answers of 18 December. It shows once all six sections are complete, in place of "Nothing is waiting for you right now. You've completed everything that's open. Check back soon." (which still shows to someone with sections left that aren't open yet).
+
+- **Heading:** **"You've finished working through Whatever You Do."**
+- **Under it:** **"Well done for putting in the effort, we hope this was helpful to you!"**
+- **If their letter is sealed and hasn't opened yet:** **"Your letter to your future self opens on [date]. We'll email you that day to say it's ready."** (ours: you asked that it say the letter will be sent and when. The email says the letter is ready and never carries it, so this says "opens" rather than "sent".)
+- **Then:** **"We hope that this process and the conversations with your coach and other people in your community were rewarding and will continue in the future."** and **"Let us know if you have any feedback or suggestions on how Whatever You Do could improve!"**
+- **A link, "Email us your feedback"** (ours), which opens an email in their own email program with the subject **"Feedback on Whatever You Do"**. Until a feedback address is set for the site, it goes to the address the site's own emails come from, so someone needs to read that.
+- **A green button, "Share Whatever You Do"** (ours), which opens three ways to share. The site sends nothing itself, and nothing shared names the participant:
+  - **"Share by email"**: opens an email with nobody filled in, the subject **"Whatever You Do: a course on discerning your calling"** and the invitation below as its body.
+  - The homepage's address, with **"Copy link"**.
+  - The invitation, with **"Copy invitation"**: **"I've just finished Whatever You Do, a course on discerning what you're called to do, through your strengths, your story and the people who know you. I thought you might like it: [the homepage's address]"**. The invitation's words are ours: please rewrite them as you would say it.

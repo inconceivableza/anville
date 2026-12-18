@@ -320,6 +320,30 @@
           "description": "The results page's title. {name} is replaced with the participant's name.",
           "$ref": "#/$defs/text"
         },
+        "finished": {
+          "description": "What the hub says in place of its next step once every section is complete (ticket 137). Without it, the engine's 'Nothing is waiting for you right now.'",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["heading"],
+          "properties": {
+            "heading": { "description": "The congratulation.", "$ref": "#/$defs/text" },
+            "sentence": { "description": "A sentence beneath the heading.", "$ref": "#/$defs/text" },
+            "letter": { "description": "Shown only while a letter is sealed and not yet open. {date} is the day it opens.", "$ref": "#/$defs/text" },
+            "after": { "description": "What the authors hope comes next. A blank line starts a new paragraph.", "$ref": "#/$defs/text" },
+            "feedback": { "description": "The words of the link that opens an email for feedback, to the deployment's feedback address. Shown only where there is an address.", "$ref": "#/$defs/text" },
+            "share": {
+              "description": "A way to share the course: by an email the participant sends themselves, by copying the homepage's link, or by copying an invitation. Nothing is sent by the site.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["heading", "invitation"],
+              "properties": {
+                "heading": { "description": "What opens the ways to share.", "$ref": "#/$defs/text" },
+                "invitation": { "description": "The invitation to copy, and the body of the email. {link} is the homepage's address.", "$ref": "#/$defs/text" },
+                "email_subject": { "description": "The subject of the email.", "$ref": "#/$defs/text" }
+              }
+            }
+          }
+        },
         "disclaimer": { "$ref": "#/$defs/text" },
         "generalist": {
           "description": "What the results page tells a participant whose result, as shown, is flat on both frameworks (measurement.tie_break): that they are a generalist. text for a sort flat on both, which asks no pairs; after_pairs for a result the tie-break's pairs re-weighted that is flat on both, with no framework separated (ADR 0018). Needed whenever the pathway has a tie-break.",
