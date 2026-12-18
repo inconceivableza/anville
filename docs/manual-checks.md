@@ -769,6 +769,12 @@ In every check in this document, read "I've finished Section N" as "I've finishe
 - The ICO link opens ico.org.uk's complaint page.
 - At about 375px, it reads in order, the lists indented, nothing cut off or scrolling sideways.
 
+### 18 Dec: the privacy page's legal bases, suppliers and rights (ticket 139)
+
+- `/privacy/` has three new parts, in this order after "What we send by email": "Why we are allowed to use it", a list of nine uses each with what allows it, the unconfirmed ones marked "to be confirmed with our adviser" as the page's other placeholders are; "Who else handles it", naming Hetzner and Mailjet, a placeholder for the mailing tool, Google apart from them, and "Outside the UK"; and, after "How to withdraw", "Your rights", a list of five with how to use them.
+- The first of the nine says "This notice and the text you agree to are version 4."
+- The page still opens with "Draft wording", and the controller, the registration number and how long things are kept are still marked "To be confirmed".
+
 ## The sort
 
 - The cards come in a different order on each visit. The counter reads "1/36" and counts up.

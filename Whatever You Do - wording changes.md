@@ -673,3 +673,21 @@ From your feedback of 24–26 November and your answers of 18 December. "Ed" sta
 - **"have it emailed to you"** opens a pop-up: heading **"Email me my link"**, then **"We'll send your link to the email address Ed gave us for you. We don't show that address here, and we use it for nothing else."**, and the buttons **"Email it to me"** and **"Close"**. Afterwards it reads **"Check your email"** and **"We've sent your link to the email address Ed gave us for you. It can take a few minutes to arrive. If it doesn't, check with Ed that they have the right address for you."**
 - **The email** (ours): subject **"Your link for answering about Ed"**; **"Hello [their name], You asked for the link to the page where you are answering about Ed. Here it is: [link] It is yours alone, and works until [date]. It opens the page again, on this device or another, and is also where you can withdraw your answers. If you didn't ask for this, you can ignore it."**
 - It isn't offered to someone Ed gave no address for, and it is sent at most once every ten minutes.
+
+### The privacy page: why we may use each thing, who handles it, and your rights (18 December)
+
+From the legal advice of 18 December. The page is still a draft, and this adds to it. Parts the adviser has not yet confirmed are marked on the page "to be confirmed with our adviser".
+
+- **A new section, "Why we are allowed to use it"**, saying for each use what the law calls its basis:
+  - What people write in the journey, and their results: their explicit consent. It also now says **"Agreeing is up to you. If you don't agree, nothing you write is stored and only your account is kept, and you can agree later."** and **"This notice and the text you agree to are version 4."** (the four things "What this means" used to say, which you asked to have here).
+  - Their account, the emails about it, and what Google sends if they sign in with Google: needed to give them the service (to be confirmed).
+  - That they said they are 18 or over: our legitimate interest in keeping the service to adults (to be confirmed).
+  - The record of what they agreed to: the law requires us to be able to show it (to be confirmed).
+  - The names and addresses of the people they ask, their coach's name, and the reminders: legitimate interests, with the right to object.
+  - What someone they asked sends about them: that person's consent (to be confirmed).
+  - That their coach accepted: the coach's explicit consent.
+  - "Stay in touch": consent, for each thing ticked.
+  - The people who run the service reaching what is stored: our legitimate interest in keeping it working (to be confirmed).
+- **"Who else handles it"** now names **Hetzner** (hosting and backups, in the European Union) and **Mailjet** (the emails the site sends itself), says **Google** handles sign-in under its own terms and not on our behalf, and keeps a marked gap for the mailing tool used for "Stay in touch", if there is one. A new paragraph, **"Outside the UK"**, says information kept in the European Union needs nothing further, as UK law treats it as adequately protected.
+- **A new section, "Your rights"**, in place of the one sentence "You can also ask the controller for a copy of what is kept about you, or to have it corrected or deleted.": a copy; correction or deletion; **restricting how it is used**; **having what you gave in a form you can take elsewhere**; and **objecting to any use that rests on our legitimate interests**; each by writing to the contact address. Then: **"Where a use rests on your consent you can withdraw it at any time, as above. That does not undo what was done before you withdrew. We answer within a month, and it costs nothing."**
+- **Still to come from you:** who the controller is and their contact address; the mailing tool, if any; confirmation from the Mailjet and Hetzner accounts of where they keep data and that their agreements are accepted; and how long things are kept.

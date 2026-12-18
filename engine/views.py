@@ -25,7 +25,7 @@ from django.views.decorators.debug import sensitive_post_parameters
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 from django.views.decorators.vary import vary_on_headers
 
-from access.consent import consent_required
+from access.consent import consent_required, current_text_version
 from access.models import name_shown_for
 from engine.document import (
     BLOCK_TYPES,
@@ -404,8 +404,9 @@ def credits_page(request):
 
 def privacy(request):
     """✨ The privacy notice (ticket 100), open to anyone: visitors, observers and coaches have no account, and a
-    participant reads it before consenting."""
-    return render(request, "engine/privacy.html")
+    participant reads it before consenting. It says which version it is, the one a consent is recorded against
+    (ticket 139)."""
+    return render(request, "engine/privacy.html", {"consent_version": current_text_version()})
 
 
 @login_required
